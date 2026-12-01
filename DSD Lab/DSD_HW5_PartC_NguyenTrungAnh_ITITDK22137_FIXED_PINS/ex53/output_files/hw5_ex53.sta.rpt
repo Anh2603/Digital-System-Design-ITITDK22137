@@ -1,0 +1,2175 @@
+TimeQuest Timing Analyzer report for hw5_ex53
+Sat Oct 31 16:11:16 2026
+Quartus II 32-bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. TimeQuest Timing Analyzer Summary
+  3. Parallel Compilation
+  4. Clocks
+  5. Slow Model Fmax Summary
+  6. Slow Model Setup Summary
+  7. Slow Model Hold Summary
+  8. Slow Model Recovery Summary
+  9. Slow Model Removal Summary
+ 10. Slow Model Minimum Pulse Width Summary
+ 11. Slow Model Minimum Pulse Width: 'KEY[0]'
+ 12. Setup Times
+ 13. Hold Times
+ 14. Clock to Output Times
+ 15. Minimum Clock to Output Times
+ 16. Propagation Delay
+ 17. Minimum Propagation Delay
+ 18. Fast Model Setup Summary
+ 19. Fast Model Hold Summary
+ 20. Fast Model Recovery Summary
+ 21. Fast Model Removal Summary
+ 22. Fast Model Minimum Pulse Width Summary
+ 23. Fast Model Minimum Pulse Width: 'KEY[0]'
+ 24. Setup Times
+ 25. Hold Times
+ 26. Clock to Output Times
+ 27. Minimum Clock to Output Times
+ 28. Propagation Delay
+ 29. Minimum Propagation Delay
+ 30. Multicorner Timing Analysis Summary
+ 31. Setup Times
+ 32. Hold Times
+ 33. Clock to Output Times
+ 34. Minimum Clock to Output Times
+ 35. Progagation Delay
+ 36. Minimum Progagation Delay
+ 37. Clock Transfers
+ 38. Report TCCS
+ 39. Report RSKM
+ 40. Unconstrained Paths
+ 41. TimeQuest Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++----------------------------------------------------------------------------------------+
+; TimeQuest Timing Analyzer Summary                                                      ;
++--------------------+-------------------------------------------------------------------+
+; Quartus II Version ; Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition ;
+; Revision Name      ; hw5_ex53                                                          ;
+; Device Family      ; Cyclone II                                                        ;
+; Device Name        ; EP2C35F672C6                                                      ;
+; Timing Models      ; Final                                                             ;
+; Delay Model        ; Combined                                                          ;
+; Rise/Fall Delays   ; Unavailable                                                       ;
++--------------------+-------------------------------------------------------------------+
+
+
+Parallel compilation was disabled, but you have multiple processors available. Enable parallel compilation to reduce compilation time.
++-------------------------------------+
+; Parallel Compilation                ;
++----------------------------+--------+
+; Processors                 ; Number ;
++----------------------------+--------+
+; Number detected on machine ; 16     ;
+; Maximum allowed            ; 1      ;
++----------------------------+--------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                             ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+------------+
+; Clock Name ; Type ; Period ; Frequency  ; Rise  ; Fall  ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets    ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+------------+
+; KEY[0]     ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { KEY[0] } ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+------------+
+
+
+---------------------------
+; Slow Model Fmax Summary ;
+---------------------------
+No paths to report.
+
+
+----------------------------
+; Slow Model Setup Summary ;
+----------------------------
+No paths to report.
+
+
+---------------------------
+; Slow Model Hold Summary ;
+---------------------------
+No paths to report.
+
+
+-------------------------------
+; Slow Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Slow Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++----------------------------------------+
+; Slow Model Minimum Pulse Width Summary ;
++--------+--------+----------------------+
+; Clock  ; Slack  ; End Point TNS        ;
++--------+--------+----------------------+
+; KEY[0] ; -1.222 ; -129.222             ;
++--------+--------+----------------------+
+
+
++--------------------------------------------------------------------------------------------------------------+
+; Slow Model Minimum Pulse Width: 'KEY[0]'                                                                     ;
++--------+--------------+----------------+------------------+--------+------------+----------------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock  ; Clock Edge ; Target                     ;
++--------+--------------+----------------+------------------+--------+------------+----------------------------+
+; -1.222 ; 1.000        ; 2.222          ; Port Rate        ; KEY[0] ; Rise       ; KEY[0]                     ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~0   ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~0   ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~1   ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~1   ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~10  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~10  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~100 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~100 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~101 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~101 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~102 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~102 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~103 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~103 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~104 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~104 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~105 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~105 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~106 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~106 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~107 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~107 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~108 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~108 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~109 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~109 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~11  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~11  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~110 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~110 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~111 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~111 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~112 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~112 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~113 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~113 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~114 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~114 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~115 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~115 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~116 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~116 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~117 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~117 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~118 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~118 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~119 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~119 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~12  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~12  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~120 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~120 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~121 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~121 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~122 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~122 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~123 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~123 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~124 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~124 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~125 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~125 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~126 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~126 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~127 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~127 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~13  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~13  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~14  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~14  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~15  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~15  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~16  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~16  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~17  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~17  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~18  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~18  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~19  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~19  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~2   ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~2   ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~20  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~20  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~21  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~21  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~22  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~22  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~23  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~23  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~24  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~24  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~25  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~25  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~26  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~26  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~27  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~27  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~28  ;
++--------+--------------+----------------+------------------+--------+------------+----------------------------+
+
+
++-----------------------------------------------------------------------+
+; Setup Times                                                           ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; SW[*]     ; KEY[0]     ; 7.587 ; 7.587 ; Fall       ; KEY[0]          ;
+;  SW[0]    ; KEY[0]     ; 3.257 ; 3.257 ; Fall       ; KEY[0]          ;
+;  SW[1]    ; KEY[0]     ; 3.144 ; 3.144 ; Fall       ; KEY[0]          ;
+;  SW[2]    ; KEY[0]     ; 2.554 ; 2.554 ; Fall       ; KEY[0]          ;
+;  SW[3]    ; KEY[0]     ; 4.951 ; 4.951 ; Fall       ; KEY[0]          ;
+;  SW[4]    ; KEY[0]     ; 3.442 ; 3.442 ; Fall       ; KEY[0]          ;
+;  SW[10]   ; KEY[0]     ; 2.474 ; 2.474 ; Fall       ; KEY[0]          ;
+;  SW[11]   ; KEY[0]     ; 2.034 ; 2.034 ; Fall       ; KEY[0]          ;
+;  SW[12]   ; KEY[0]     ; 1.894 ; 1.894 ; Fall       ; KEY[0]          ;
+;  SW[13]   ; KEY[0]     ; 6.476 ; 6.476 ; Fall       ; KEY[0]          ;
+;  SW[17]   ; KEY[0]     ; 7.587 ; 7.587 ; Fall       ; KEY[0]          ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Hold Times                                                              ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; SW[*]     ; KEY[0]     ; -0.744 ; -0.744 ; Fall       ; KEY[0]          ;
+;  SW[0]    ; KEY[0]     ; -1.261 ; -1.261 ; Fall       ; KEY[0]          ;
+;  SW[1]    ; KEY[0]     ; -0.960 ; -0.960 ; Fall       ; KEY[0]          ;
+;  SW[2]    ; KEY[0]     ; -0.744 ; -0.744 ; Fall       ; KEY[0]          ;
+;  SW[3]    ; KEY[0]     ; -2.121 ; -2.121 ; Fall       ; KEY[0]          ;
+;  SW[4]    ; KEY[0]     ; -1.847 ; -1.847 ; Fall       ; KEY[0]          ;
+;  SW[10]   ; KEY[0]     ; -0.841 ; -0.841 ; Fall       ; KEY[0]          ;
+;  SW[11]   ; KEY[0]     ; -0.978 ; -0.978 ; Fall       ; KEY[0]          ;
+;  SW[12]   ; KEY[0]     ; -1.038 ; -1.038 ; Fall       ; KEY[0]          ;
+;  SW[13]   ; KEY[0]     ; -4.856 ; -4.856 ; Fall       ; KEY[0]          ;
+;  SW[17]   ; KEY[0]     ; -5.693 ; -5.693 ; Fall       ; KEY[0]          ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Clock to Output Times                                                   ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; LEDG[*]   ; KEY[0]     ; 9.923  ; 9.923  ; Rise       ; KEY[0]          ;
+;  LEDG[8]  ; KEY[0]     ; 9.923  ; 9.923  ; Rise       ; KEY[0]          ;
+; HEX0[*]   ; KEY[0]     ; 16.887 ; 16.887 ; Fall       ; KEY[0]          ;
+;  HEX0[0]  ; KEY[0]     ; 16.160 ; 16.160 ; Fall       ; KEY[0]          ;
+;  HEX0[1]  ; KEY[0]     ; 16.887 ; 16.887 ; Fall       ; KEY[0]          ;
+;  HEX0[2]  ; KEY[0]     ; 16.749 ; 16.749 ; Fall       ; KEY[0]          ;
+;  HEX0[3]  ; KEY[0]     ; 16.342 ; 16.342 ; Fall       ; KEY[0]          ;
+;  HEX0[4]  ; KEY[0]     ; 16.163 ; 16.163 ; Fall       ; KEY[0]          ;
+;  HEX0[5]  ; KEY[0]     ; 16.807 ; 16.807 ; Fall       ; KEY[0]          ;
+;  HEX0[6]  ; KEY[0]     ; 16.073 ; 16.073 ; Fall       ; KEY[0]          ;
+; HEX1[*]   ; KEY[0]     ; 14.825 ; 14.825 ; Fall       ; KEY[0]          ;
+;  HEX1[0]  ; KEY[0]     ; 14.781 ; 14.781 ; Fall       ; KEY[0]          ;
+;  HEX1[1]  ; KEY[0]     ; 14.825 ; 14.825 ; Fall       ; KEY[0]          ;
+;  HEX1[2]  ; KEY[0]     ; 14.641 ; 14.641 ; Fall       ; KEY[0]          ;
+;  HEX1[3]  ; KEY[0]     ; 14.617 ; 14.617 ; Fall       ; KEY[0]          ;
+;  HEX1[4]  ; KEY[0]     ; 14.662 ; 14.662 ; Fall       ; KEY[0]          ;
+;  HEX1[5]  ; KEY[0]     ; 14.655 ; 14.655 ; Fall       ; KEY[0]          ;
+;  HEX1[6]  ; KEY[0]     ; 14.653 ; 14.653 ; Fall       ; KEY[0]          ;
+; LEDG[*]   ; KEY[0]     ; 9.923  ; 9.923  ; Fall       ; KEY[0]          ;
+;  LEDG[8]  ; KEY[0]     ; 9.923  ; 9.923  ; Fall       ; KEY[0]          ;
+; LEDR[*]   ; KEY[0]     ; 14.268 ; 14.268 ; Fall       ; KEY[0]          ;
+;  LEDR[0]  ; KEY[0]     ; 13.265 ; 13.265 ; Fall       ; KEY[0]          ;
+;  LEDR[1]  ; KEY[0]     ; 14.227 ; 14.227 ; Fall       ; KEY[0]          ;
+;  LEDR[2]  ; KEY[0]     ; 12.469 ; 12.469 ; Fall       ; KEY[0]          ;
+;  LEDR[3]  ; KEY[0]     ; 14.268 ; 14.268 ; Fall       ; KEY[0]          ;
+;  LEDR[4]  ; KEY[0]     ; 13.558 ; 13.558 ; Fall       ; KEY[0]          ;
+;  LEDR[5]  ; KEY[0]     ; 13.815 ; 13.815 ; Fall       ; KEY[0]          ;
+;  LEDR[6]  ; KEY[0]     ; 12.560 ; 12.560 ; Fall       ; KEY[0]          ;
+;  LEDR[7]  ; KEY[0]     ; 12.882 ; 12.882 ; Fall       ; KEY[0]          ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                           ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; LEDG[*]   ; KEY[0]     ; 9.923  ; 9.923  ; Rise       ; KEY[0]          ;
+;  LEDG[8]  ; KEY[0]     ; 9.923  ; 9.923  ; Rise       ; KEY[0]          ;
+; HEX0[*]   ; KEY[0]     ; 11.415 ; 11.415 ; Fall       ; KEY[0]          ;
+;  HEX0[0]  ; KEY[0]     ; 11.500 ; 11.500 ; Fall       ; KEY[0]          ;
+;  HEX0[1]  ; KEY[0]     ; 12.233 ; 12.233 ; Fall       ; KEY[0]          ;
+;  HEX0[2]  ; KEY[0]     ; 12.086 ; 12.086 ; Fall       ; KEY[0]          ;
+;  HEX0[3]  ; KEY[0]     ; 11.686 ; 11.686 ; Fall       ; KEY[0]          ;
+;  HEX0[4]  ; KEY[0]     ; 11.507 ; 11.507 ; Fall       ; KEY[0]          ;
+;  HEX0[5]  ; KEY[0]     ; 12.122 ; 12.122 ; Fall       ; KEY[0]          ;
+;  HEX0[6]  ; KEY[0]     ; 11.415 ; 11.415 ; Fall       ; KEY[0]          ;
+; HEX1[*]   ; KEY[0]     ; 10.051 ; 10.051 ; Fall       ; KEY[0]          ;
+;  HEX1[0]  ; KEY[0]     ; 10.245 ; 10.245 ; Fall       ; KEY[0]          ;
+;  HEX1[1]  ; KEY[0]     ; 10.258 ; 10.258 ; Fall       ; KEY[0]          ;
+;  HEX1[2]  ; KEY[0]     ; 10.078 ; 10.078 ; Fall       ; KEY[0]          ;
+;  HEX1[3]  ; KEY[0]     ; 10.051 ; 10.051 ; Fall       ; KEY[0]          ;
+;  HEX1[4]  ; KEY[0]     ; 10.108 ; 10.108 ; Fall       ; KEY[0]          ;
+;  HEX1[5]  ; KEY[0]     ; 10.089 ; 10.089 ; Fall       ; KEY[0]          ;
+;  HEX1[6]  ; KEY[0]     ; 10.095 ; 10.095 ; Fall       ; KEY[0]          ;
+; LEDG[*]   ; KEY[0]     ; 9.923  ; 9.923  ; Fall       ; KEY[0]          ;
+;  LEDG[8]  ; KEY[0]     ; 9.923  ; 9.923  ; Fall       ; KEY[0]          ;
+; LEDR[*]   ; KEY[0]     ; 9.359  ; 9.359  ; Fall       ; KEY[0]          ;
+;  LEDR[0]  ; KEY[0]     ; 10.533 ; 10.533 ; Fall       ; KEY[0]          ;
+;  LEDR[1]  ; KEY[0]     ; 10.061 ; 10.061 ; Fall       ; KEY[0]          ;
+;  LEDR[2]  ; KEY[0]     ; 9.706  ; 9.706  ; Fall       ; KEY[0]          ;
+;  LEDR[3]  ; KEY[0]     ; 10.125 ; 10.125 ; Fall       ; KEY[0]          ;
+;  LEDR[4]  ; KEY[0]     ; 9.860  ; 9.860  ; Fall       ; KEY[0]          ;
+;  LEDR[5]  ; KEY[0]     ; 9.359  ; 9.359  ; Fall       ; KEY[0]          ;
+;  LEDR[6]  ; KEY[0]     ; 10.225 ; 10.225 ; Fall       ; KEY[0]          ;
+;  LEDR[7]  ; KEY[0]     ; 9.825  ; 9.825  ; Fall       ; KEY[0]          ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++--------------------------------------------------------------+
+; Propagation Delay                                            ;
++------------+-------------+--------+--------+--------+--------+
+; Input Port ; Output Port ; RR     ; RF     ; FR     ; FF     ;
++------------+-------------+--------+--------+--------+--------+
+; KEY[3]     ; HEX0[0]     ; 14.324 ; 14.324 ; 14.324 ; 14.324 ;
+; KEY[3]     ; HEX0[1]     ; 15.051 ; 15.051 ; 15.051 ; 15.051 ;
+; KEY[3]     ; HEX0[2]     ; 12.591 ; 14.913 ; 14.913 ; 12.591 ;
+; KEY[3]     ; HEX0[3]     ; 14.506 ; 14.506 ; 14.506 ; 14.506 ;
+; KEY[3]     ; HEX0[4]     ; 14.327 ; 12.012 ; 12.012 ; 14.327 ;
+; KEY[3]     ; HEX0[5]     ; 14.971 ; 14.971 ; 14.971 ; 14.971 ;
+; KEY[3]     ; HEX0[6]     ; 14.237 ; 14.237 ; 14.237 ; 14.237 ;
+; KEY[3]     ; HEX1[0]     ; 10.549 ; 10.549 ; 10.549 ; 10.549 ;
+; KEY[3]     ; HEX1[1]     ; 10.561 ; 10.534 ; 10.534 ; 10.561 ;
+; KEY[3]     ; HEX1[2]     ; 10.353 ; 10.353 ; 10.353 ; 10.353 ;
+; KEY[3]     ; HEX1[3]     ; 10.354 ; 10.354 ; 10.354 ; 10.354 ;
+; KEY[3]     ; HEX1[4]     ; 10.409 ; 10.409 ; 10.409 ; 10.409 ;
+; KEY[3]     ; HEX1[5]     ; 10.392 ; 10.392 ; 10.392 ; 10.392 ;
+; KEY[3]     ; HEX1[6]     ; 10.397 ; 10.397 ; 10.397 ; 10.397 ;
+; KEY[3]     ; HEX2[1]     ; 8.332  ;        ;        ; 8.332  ;
+; KEY[3]     ; HEX2[2]     ; 8.372  ;        ;        ; 8.372  ;
+; KEY[3]     ; HEX3[0]     ; 8.337  ;        ;        ; 8.337  ;
+; KEY[3]     ; HEX3[1]     ; 8.293  ;        ;        ; 8.293  ;
+; KEY[3]     ; HEX3[3]     ; 8.293  ;        ;        ; 8.293  ;
+; KEY[3]     ; HEX3[4]     ; 8.293  ;        ;        ; 8.293  ;
+; KEY[3]     ; HEX3[6]     ; 8.256  ;        ;        ; 8.256  ;
+; KEY[3]     ; HEX4[0]     ; 12.860 ;        ;        ; 12.860 ;
+; KEY[3]     ; HEX4[1]     ; 12.905 ;        ;        ; 12.905 ;
+; KEY[3]     ; HEX4[2]     ;        ; 12.814 ; 12.814 ;        ;
+; KEY[3]     ; HEX4[3]     ; 14.225 ;        ;        ; 14.225 ;
+; KEY[3]     ; HEX4[4]     ; 13.250 ;        ;        ; 13.250 ;
+; KEY[3]     ; HEX4[5]     ;        ; 14.615 ; 14.615 ;        ;
+; KEY[3]     ; HEX4[6]     ; 12.813 ;        ;        ; 12.813 ;
+; KEY[3]     ; HEX5[0]     ; 11.380 ;        ;        ; 11.380 ;
+; KEY[3]     ; HEX5[3]     ; 11.095 ;        ;        ; 11.095 ;
+; KEY[3]     ; HEX5[4]     ; 11.075 ;        ;        ; 11.075 ;
+; KEY[3]     ; HEX5[5]     ; 11.075 ;        ;        ; 11.075 ;
+; KEY[3]     ; HEX6[0]     ; 12.102 ;        ;        ; 12.102 ;
+; KEY[3]     ; HEX6[1]     ; 14.674 ;        ;        ; 14.674 ;
+; KEY[3]     ; HEX6[2]     ; 13.176 ;        ;        ; 13.176 ;
+; KEY[3]     ; HEX6[3]     ; 13.389 ;        ;        ; 13.389 ;
+; KEY[3]     ; HEX6[4]     ; 11.491 ;        ;        ; 11.491 ;
+; KEY[3]     ; HEX6[5]     ; 14.356 ;        ;        ; 14.356 ;
+; KEY[3]     ; HEX6[6]     ;        ; 11.683 ; 11.683 ;        ;
+; KEY[3]     ; HEX7[0]     ; 15.585 ;        ;        ; 15.585 ;
+; KEY[3]     ; HEX7[3]     ; 15.555 ;        ;        ; 15.555 ;
+; KEY[3]     ; HEX7[4]     ; 15.555 ;        ;        ; 15.555 ;
+; KEY[3]     ; HEX7[5]     ; 15.304 ;        ;        ; 15.304 ;
+; SW[0]      ; HEX0[0]     ; 15.296 ; 15.296 ; 15.296 ; 15.296 ;
+; SW[0]      ; HEX0[1]     ; 16.058 ; 16.058 ; 16.058 ; 16.058 ;
+; SW[0]      ; HEX0[2]     ; 15.914 ; 15.914 ; 15.914 ; 15.914 ;
+; SW[0]      ; HEX0[3]     ; 15.507 ; 15.507 ; 15.507 ; 15.507 ;
+; SW[0]      ; HEX0[4]     ; 15.296 ; 15.296 ; 15.296 ; 15.296 ;
+; SW[0]      ; HEX0[5]     ; 15.942 ; 15.942 ; 15.942 ; 15.942 ;
+; SW[0]      ; HEX0[6]     ; 15.240 ; 15.240 ; 15.240 ; 15.240 ;
+; SW[0]      ; HEX6[0]     ; 8.384  ; 8.384  ; 8.384  ; 8.384  ;
+; SW[0]      ; HEX6[1]     ; 10.953 ; 10.953 ; 10.953 ; 10.953 ;
+; SW[0]      ; HEX6[2]     ;        ; 9.460  ; 9.460  ;        ;
+; SW[0]      ; HEX6[3]     ; 9.669  ; 9.669  ; 9.669  ; 9.669  ;
+; SW[0]      ; HEX6[4]     ; 7.766  ;        ;        ; 7.766  ;
+; SW[0]      ; HEX6[5]     ; 10.667 ;        ;        ; 10.667 ;
+; SW[0]      ; HEX6[6]     ; 7.985  ; 7.985  ; 7.985  ; 7.985  ;
+; SW[0]      ; LEDR[0]     ; 13.148 ; 13.148 ; 13.148 ; 13.148 ;
+; SW[0]      ; LEDR[1]     ; 12.659 ; 12.659 ; 12.659 ; 12.659 ;
+; SW[0]      ; LEDR[2]     ; 12.559 ; 12.559 ; 12.559 ; 12.559 ;
+; SW[0]      ; LEDR[3]     ; 13.565 ; 13.565 ; 13.565 ; 13.565 ;
+; SW[1]      ; HEX0[0]     ; 15.037 ; 15.037 ; 15.037 ; 15.037 ;
+; SW[1]      ; HEX0[1]     ; 15.799 ; 15.799 ; 15.799 ; 15.799 ;
+; SW[1]      ; HEX0[2]     ; 15.655 ; 15.655 ; 15.655 ; 15.655 ;
+; SW[1]      ; HEX0[3]     ; 15.248 ; 15.248 ; 15.248 ; 15.248 ;
+; SW[1]      ; HEX0[4]     ; 15.037 ; 15.037 ; 15.037 ; 15.037 ;
+; SW[1]      ; HEX0[5]     ; 15.683 ; 15.683 ; 15.683 ; 15.683 ;
+; SW[1]      ; HEX0[6]     ; 14.981 ; 14.981 ; 14.981 ; 14.981 ;
+; SW[1]      ; HEX6[0]     ; 8.232  ; 8.232  ; 8.232  ; 8.232  ;
+; SW[1]      ; HEX6[1]     ; 10.798 ; 10.798 ; 10.798 ; 10.798 ;
+; SW[1]      ; HEX6[2]     ; 9.301  ;        ;        ; 9.301  ;
+; SW[1]      ; HEX6[3]     ; 9.517  ; 9.517  ; 9.517  ; 9.517  ;
+; SW[1]      ; HEX6[4]     ;        ; 7.613  ; 7.613  ;        ;
+; SW[1]      ; HEX6[5]     ; 10.507 ; 10.507 ; 10.507 ; 10.507 ;
+; SW[1]      ; HEX6[6]     ; 7.830  ; 7.830  ; 7.830  ; 7.830  ;
+; SW[1]      ; LEDR[0]     ; 12.836 ; 12.836 ; 12.836 ; 12.836 ;
+; SW[1]      ; LEDR[1]     ; 12.950 ; 12.950 ; 12.950 ; 12.950 ;
+; SW[1]      ; LEDR[2]     ; 12.247 ; 12.247 ; 12.247 ; 12.247 ;
+; SW[1]      ; LEDR[3]     ; 13.306 ; 13.306 ; 13.306 ; 13.306 ;
+; SW[2]      ; HEX0[0]     ; 14.403 ; 14.403 ; 14.403 ; 14.403 ;
+; SW[2]      ; HEX0[1]     ; 15.130 ; 15.130 ; 15.130 ; 15.130 ;
+; SW[2]      ; HEX0[2]     ; 14.992 ; 14.992 ; 14.992 ; 14.992 ;
+; SW[2]      ; HEX0[3]     ; 14.585 ; 14.585 ; 14.585 ; 14.585 ;
+; SW[2]      ; HEX0[4]     ; 14.406 ; 14.406 ; 14.406 ; 14.406 ;
+; SW[2]      ; HEX0[5]     ; 15.050 ; 15.050 ; 15.050 ; 15.050 ;
+; SW[2]      ; HEX0[6]     ; 14.316 ; 14.316 ; 14.316 ; 14.316 ;
+; SW[2]      ; HEX6[0]     ; 8.461  ; 8.461  ; 8.461  ; 8.461  ;
+; SW[2]      ; HEX6[1]     ; 11.035 ;        ;        ; 11.035 ;
+; SW[2]      ; HEX6[2]     ; 9.550  ; 9.550  ; 9.550  ; 9.550  ;
+; SW[2]      ; HEX6[3]     ; 9.744  ; 9.744  ; 9.744  ; 9.744  ;
+; SW[2]      ; HEX6[4]     ; 7.841  ; 7.841  ; 7.841  ; 7.841  ;
+; SW[2]      ; HEX6[5]     ; 10.756 ; 10.756 ; 10.756 ; 10.756 ;
+; SW[2]      ; HEX6[6]     ; 8.076  ; 8.076  ; 8.076  ; 8.076  ;
+; SW[2]      ; LEDR[0]     ; 12.366 ; 12.366 ; 12.366 ; 12.366 ;
+; SW[2]      ; LEDR[1]     ; 12.470 ; 12.470 ; 12.470 ; 12.470 ;
+; SW[2]      ; LEDR[2]     ; 11.056 ; 11.056 ; 11.056 ; 11.056 ;
+; SW[2]      ; LEDR[3]     ; 12.355 ; 12.355 ; 12.355 ; 12.355 ;
+; SW[3]      ; HEX0[0]     ; 15.636 ; 15.636 ; 15.636 ; 15.636 ;
+; SW[3]      ; HEX0[1]     ; 16.363 ; 16.363 ; 16.363 ; 16.363 ;
+; SW[3]      ; HEX0[2]     ; 16.225 ; 16.225 ; 16.225 ; 16.225 ;
+; SW[3]      ; HEX0[3]     ; 15.818 ; 15.818 ; 15.818 ; 15.818 ;
+; SW[3]      ; HEX0[4]     ; 15.639 ; 15.639 ; 15.639 ; 15.639 ;
+; SW[3]      ; HEX0[5]     ; 16.283 ; 16.283 ; 16.283 ; 16.283 ;
+; SW[3]      ; HEX0[6]     ; 15.549 ; 15.549 ; 15.549 ; 15.549 ;
+; SW[3]      ; HEX6[0]     ; 10.878 ; 10.878 ; 10.878 ; 10.878 ;
+; SW[3]      ; HEX6[1]     ; 13.443 ; 13.443 ; 13.443 ; 13.443 ;
+; SW[3]      ; HEX6[2]     ; 11.946 ; 11.946 ; 11.946 ; 11.946 ;
+; SW[3]      ; HEX6[3]     ; 12.136 ; 12.136 ; 12.136 ; 12.136 ;
+; SW[3]      ; HEX6[4]     ;        ; 10.260 ; 10.260 ;        ;
+; SW[3]      ; HEX6[5]     ; 13.154 ; 13.154 ; 13.154 ; 13.154 ;
+; SW[3]      ; HEX6[6]     ; 10.477 ; 10.477 ; 10.477 ; 10.477 ;
+; SW[3]      ; LEDR[0]     ; 13.863 ; 13.863 ; 13.863 ; 13.863 ;
+; SW[3]      ; LEDR[1]     ; 13.703 ; 13.703 ; 13.703 ; 13.703 ;
+; SW[3]      ; LEDR[2]     ; 12.553 ; 12.553 ; 12.553 ; 12.553 ;
+; SW[3]      ; LEDR[3]     ; 13.587 ; 13.587 ; 13.587 ; 13.587 ;
+; SW[4]      ; HEX0[0]     ; 11.292 ; 11.292 ; 11.292 ; 11.292 ;
+; SW[4]      ; HEX0[1]     ; 12.019 ; 12.019 ; 12.019 ; 12.019 ;
+; SW[4]      ; HEX0[2]     ; 11.881 ; 11.881 ; 11.881 ; 11.881 ;
+; SW[4]      ; HEX0[3]     ; 11.474 ; 11.474 ; 11.474 ; 11.474 ;
+; SW[4]      ; HEX0[4]     ; 11.295 ; 11.295 ; 11.295 ; 11.295 ;
+; SW[4]      ; HEX0[5]     ; 11.939 ; 11.939 ; 11.939 ; 11.939 ;
+; SW[4]      ; HEX0[6]     ; 11.205 ; 11.205 ; 11.205 ; 11.205 ;
+; SW[4]      ; HEX7[0]     ; 11.865 ;        ;        ; 11.865 ;
+; SW[4]      ; HEX7[3]     ; 11.835 ;        ;        ; 11.835 ;
+; SW[4]      ; HEX7[4]     ; 11.835 ;        ;        ; 11.835 ;
+; SW[4]      ; HEX7[5]     ; 11.584 ;        ;        ; 11.584 ;
+; SW[4]      ; LEDR[0]     ; 6.483  ; 6.483  ; 6.483  ; 6.483  ;
+; SW[4]      ; LEDR[1]     ; 9.360  ; 9.360  ; 9.360  ; 9.360  ;
+; SW[4]      ; LEDR[2]     ; 6.771  ; 6.771  ; 6.771  ; 6.771  ;
+; SW[4]      ; LEDR[3]     ; 6.761  ; 6.761  ; 6.761  ; 6.761  ;
+; SW[5]      ; HEX1[0]     ; 14.282 ; 14.282 ; 14.282 ; 14.282 ;
+; SW[5]      ; HEX1[1]     ; 14.294 ; 14.294 ; 14.294 ; 14.294 ;
+; SW[5]      ; HEX1[2]     ; 14.114 ; 14.114 ; 14.114 ; 14.114 ;
+; SW[5]      ; HEX1[3]     ; 14.087 ; 14.087 ; 14.087 ; 14.087 ;
+; SW[5]      ; HEX1[4]     ; 14.150 ; 14.150 ; 14.150 ; 14.150 ;
+; SW[5]      ; HEX1[5]     ; 14.128 ; 14.128 ; 14.128 ; 14.128 ;
+; SW[5]      ; HEX1[6]     ; 14.134 ; 14.134 ; 14.134 ; 14.134 ;
+; SW[5]      ; HEX4[0]     ; 10.417 ; 10.417 ; 10.417 ; 10.417 ;
+; SW[5]      ; HEX4[1]     ; 10.436 ; 10.436 ; 10.436 ; 10.436 ;
+; SW[5]      ; HEX4[2]     ;        ; 10.347 ; 10.347 ;        ;
+; SW[5]      ; HEX4[3]     ; 11.685 ; 11.685 ; 11.685 ; 11.685 ;
+; SW[5]      ; HEX4[4]     ; 10.713 ;        ;        ; 10.713 ;
+; SW[5]      ; HEX4[5]     ; 12.036 ;        ;        ; 12.036 ;
+; SW[5]      ; HEX4[6]     ; 10.241 ; 10.241 ; 10.241 ; 10.241 ;
+; SW[5]      ; LEDR[4]     ; 13.751 ; 13.751 ; 13.751 ; 13.751 ;
+; SW[5]      ; LEDR[5]     ; 12.583 ; 12.583 ; 12.583 ; 12.583 ;
+; SW[5]      ; LEDR[6]     ; 12.658 ; 12.658 ; 12.658 ; 12.658 ;
+; SW[5]      ; LEDR[7]     ; 12.973 ; 12.973 ; 12.973 ; 12.973 ;
+; SW[6]      ; HEX1[0]     ; 13.932 ; 13.932 ; 13.932 ; 13.932 ;
+; SW[6]      ; HEX1[1]     ; 13.944 ; 13.944 ; 13.944 ; 13.944 ;
+; SW[6]      ; HEX1[2]     ; 13.764 ; 13.764 ; 13.764 ; 13.764 ;
+; SW[6]      ; HEX1[3]     ; 13.737 ; 13.737 ; 13.737 ; 13.737 ;
+; SW[6]      ; HEX1[4]     ; 13.800 ; 13.800 ; 13.800 ; 13.800 ;
+; SW[6]      ; HEX1[5]     ; 13.778 ; 13.778 ; 13.778 ; 13.778 ;
+; SW[6]      ; HEX1[6]     ; 13.784 ; 13.784 ; 13.784 ; 13.784 ;
+; SW[6]      ; HEX4[0]     ; 10.051 ; 10.051 ; 10.051 ; 10.051 ;
+; SW[6]      ; HEX4[1]     ; 10.070 ; 10.070 ; 10.070 ; 10.070 ;
+; SW[6]      ; HEX4[2]     ; 10.002 ;        ;        ; 10.002 ;
+; SW[6]      ; HEX4[3]     ; 12.018 ; 12.018 ; 12.018 ; 12.018 ;
+; SW[6]      ; HEX4[4]     ;        ; 11.050 ; 11.050 ;        ;
+; SW[6]      ; HEX4[5]     ; 11.931 ; 11.931 ; 11.931 ; 11.931 ;
+; SW[6]      ; HEX4[6]     ; 10.135 ; 10.135 ; 10.135 ; 10.135 ;
+; SW[6]      ; LEDR[4]     ; 13.401 ; 13.401 ; 13.401 ; 13.401 ;
+; SW[6]      ; LEDR[5]     ; 12.779 ; 12.779 ; 12.779 ; 12.779 ;
+; SW[6]      ; LEDR[6]     ; 12.854 ; 12.854 ; 12.854 ; 12.854 ;
+; SW[6]      ; LEDR[7]     ; 12.896 ; 12.896 ; 12.896 ; 12.896 ;
+; SW[7]      ; HEX1[0]     ; 13.468 ; 13.468 ; 13.468 ; 13.468 ;
+; SW[7]      ; HEX1[1]     ; 13.480 ; 13.480 ; 13.480 ; 13.480 ;
+; SW[7]      ; HEX1[2]     ; 13.287 ; 13.287 ; 13.287 ; 13.287 ;
+; SW[7]      ; HEX1[3]     ; 13.273 ; 13.273 ; 13.273 ; 13.273 ;
+; SW[7]      ; HEX1[4]     ; 13.328 ; 13.328 ; 13.328 ; 13.328 ;
+; SW[7]      ; HEX1[5]     ; 13.311 ; 13.311 ; 13.311 ; 13.311 ;
+; SW[7]      ; HEX1[6]     ; 13.316 ; 13.316 ; 13.316 ; 13.316 ;
+; SW[7]      ; HEX4[0]     ; 10.094 ; 10.094 ; 10.094 ; 10.094 ;
+; SW[7]      ; HEX4[1]     ; 10.111 ;        ;        ; 10.111 ;
+; SW[7]      ; HEX4[2]     ; 10.048 ; 10.048 ; 10.048 ; 10.048 ;
+; SW[7]      ; HEX4[3]     ; 11.570 ; 11.570 ; 11.570 ; 11.570 ;
+; SW[7]      ; HEX4[4]     ; 10.599 ; 10.599 ; 10.599 ; 10.599 ;
+; SW[7]      ; HEX4[5]     ; 11.560 ; 11.560 ; 11.560 ; 11.560 ;
+; SW[7]      ; HEX4[6]     ; 9.762  ; 9.762  ; 9.762  ; 9.762  ;
+; SW[7]      ; LEDR[4]     ; 12.917 ; 12.917 ; 12.917 ; 12.917 ;
+; SW[7]      ; LEDR[5]     ; 12.206 ; 12.206 ; 12.206 ; 12.206 ;
+; SW[7]      ; LEDR[6]     ; 12.797 ; 12.797 ; 12.797 ; 12.797 ;
+; SW[7]      ; LEDR[7]     ; 12.811 ; 12.811 ; 12.811 ; 12.811 ;
+; SW[8]      ; HEX1[0]     ; 13.211 ; 13.211 ; 13.211 ; 13.211 ;
+; SW[8]      ; HEX1[1]     ; 13.223 ; 13.223 ; 13.223 ; 13.223 ;
+; SW[8]      ; HEX1[2]     ; 13.015 ; 13.015 ; 13.015 ; 13.015 ;
+; SW[8]      ; HEX1[3]     ; 13.016 ; 13.016 ; 13.016 ; 13.016 ;
+; SW[8]      ; HEX1[4]     ; 13.071 ; 13.071 ; 13.071 ; 13.071 ;
+; SW[8]      ; HEX1[5]     ; 13.054 ; 13.054 ; 13.054 ; 13.054 ;
+; SW[8]      ; HEX1[6]     ; 13.059 ; 13.059 ; 13.059 ; 13.059 ;
+; SW[8]      ; HEX4[0]     ; 10.155 ; 10.155 ; 10.155 ; 10.155 ;
+; SW[8]      ; HEX4[1]     ; 10.168 ; 10.168 ; 10.168 ; 10.168 ;
+; SW[8]      ; HEX4[2]     ; 10.100 ; 10.100 ; 10.100 ; 10.100 ;
+; SW[8]      ; HEX4[3]     ; 11.434 ; 11.434 ; 11.434 ; 11.434 ;
+; SW[8]      ; HEX4[4]     ;        ; 10.498 ; 10.498 ;        ;
+; SW[8]      ; HEX4[5]     ; 11.444 ; 11.444 ; 11.444 ; 11.444 ;
+; SW[8]      ; HEX4[6]     ; 9.639  ; 9.639  ; 9.639  ; 9.639  ;
+; SW[8]      ; LEDR[4]     ; 12.342 ; 12.342 ; 12.342 ; 12.342 ;
+; SW[8]      ; LEDR[5]     ; 11.960 ; 11.960 ; 11.960 ; 11.960 ;
+; SW[8]      ; LEDR[6]     ; 12.540 ; 12.540 ; 12.540 ; 12.540 ;
+; SW[8]      ; LEDR[7]     ; 12.538 ; 12.538 ; 12.538 ; 12.538 ;
+; SW[9]      ; HEX1[0]     ; 8.987  ; 8.987  ; 8.987  ; 8.987  ;
+; SW[9]      ; HEX1[1]     ; 9.031  ; 9.031  ; 9.031  ; 9.031  ;
+; SW[9]      ; HEX1[2]     ; 8.847  ; 8.847  ; 8.847  ; 8.847  ;
+; SW[9]      ; HEX1[3]     ; 8.823  ; 8.823  ; 8.823  ; 8.823  ;
+; SW[9]      ; HEX1[4]     ; 8.868  ; 8.868  ; 8.868  ; 8.868  ;
+; SW[9]      ; HEX1[5]     ; 8.861  ; 8.861  ; 8.861  ; 8.861  ;
+; SW[9]      ; HEX1[6]     ; 8.859  ; 8.859  ; 8.859  ; 8.859  ;
+; SW[9]      ; HEX5[0]     ; 9.735  ;        ;        ; 9.735  ;
+; SW[9]      ; HEX5[3]     ; 9.450  ;        ;        ; 9.450  ;
+; SW[9]      ; HEX5[4]     ; 9.430  ;        ;        ; 9.430  ;
+; SW[9]      ; HEX5[5]     ; 9.430  ;        ;        ; 9.430  ;
+; SW[9]      ; LEDR[4]     ; 8.191  ; 8.191  ; 8.191  ; 8.191  ;
+; SW[9]      ; LEDR[5]     ; 8.303  ; 8.303  ; 8.303  ; 8.303  ;
+; SW[9]      ; LEDR[6]     ; 8.209  ; 8.209  ; 8.209  ; 8.209  ;
+; SW[9]      ; LEDR[7]     ; 8.140  ; 8.140  ; 8.140  ; 8.140  ;
+; SW[17]     ; LEDG[0]     ; 10.485 ;        ;        ; 10.485 ;
++------------+-------------+--------+--------+--------+--------+
+
+
++--------------------------------------------------------------+
+; Minimum Propagation Delay                                    ;
++------------+-------------+--------+--------+--------+--------+
+; Input Port ; Output Port ; RR     ; RF     ; FR     ; FF     ;
++------------+-------------+--------+--------+--------+--------+
+; KEY[3]     ; HEX0[0]     ; 11.704 ; 11.704 ; 11.704 ; 11.704 ;
+; KEY[3]     ; HEX0[1]     ; 12.432 ; 12.432 ; 12.432 ; 12.432 ;
+; KEY[3]     ; HEX0[2]     ; 12.292 ; 12.561 ; 12.561 ; 12.292 ;
+; KEY[3]     ; HEX0[3]     ; 11.877 ; 11.877 ; 11.877 ; 11.877 ;
+; KEY[3]     ; HEX0[4]     ; 12.012 ; 11.708 ; 11.708 ; 12.012 ;
+; KEY[3]     ; HEX0[5]     ; 12.589 ; 12.351 ; 12.351 ; 12.589 ;
+; KEY[3]     ; HEX0[6]     ; 11.609 ; 11.609 ; 11.609 ; 11.609 ;
+; KEY[3]     ; HEX1[0]     ; 10.235 ; 10.235 ; 10.235 ; 10.235 ;
+; KEY[3]     ; HEX1[1]     ; 10.248 ; 10.248 ; 10.248 ; 10.248 ;
+; KEY[3]     ; HEX1[2]     ; 10.068 ; 10.068 ; 10.068 ; 10.068 ;
+; KEY[3]     ; HEX1[3]     ; 10.041 ; 10.041 ; 10.041 ; 10.041 ;
+; KEY[3]     ; HEX1[4]     ; 10.371 ; 10.098 ; 10.098 ; 10.371 ;
+; KEY[3]     ; HEX1[5]     ; 10.079 ; 10.079 ; 10.079 ; 10.079 ;
+; KEY[3]     ; HEX1[6]     ; 10.085 ; 10.085 ; 10.085 ; 10.085 ;
+; KEY[3]     ; HEX2[1]     ; 8.332  ;        ;        ; 8.332  ;
+; KEY[3]     ; HEX2[2]     ; 8.372  ;        ;        ; 8.372  ;
+; KEY[3]     ; HEX3[0]     ; 8.337  ;        ;        ; 8.337  ;
+; KEY[3]     ; HEX3[1]     ; 8.293  ;        ;        ; 8.293  ;
+; KEY[3]     ; HEX3[3]     ; 8.293  ;        ;        ; 8.293  ;
+; KEY[3]     ; HEX3[4]     ; 8.293  ;        ;        ; 8.293  ;
+; KEY[3]     ; HEX3[6]     ; 8.256  ;        ;        ; 8.256  ;
+; KEY[3]     ; HEX4[0]     ; 12.860 ;        ;        ; 12.860 ;
+; KEY[3]     ; HEX4[1]     ; 12.905 ;        ;        ; 12.905 ;
+; KEY[3]     ; HEX4[2]     ;        ; 12.814 ; 12.814 ;        ;
+; KEY[3]     ; HEX4[3]     ; 14.225 ;        ;        ; 14.225 ;
+; KEY[3]     ; HEX4[4]     ; 13.250 ;        ;        ; 13.250 ;
+; KEY[3]     ; HEX4[5]     ;        ; 14.615 ; 14.615 ;        ;
+; KEY[3]     ; HEX4[6]     ; 12.813 ;        ;        ; 12.813 ;
+; KEY[3]     ; HEX5[0]     ; 11.380 ;        ;        ; 11.380 ;
+; KEY[3]     ; HEX5[3]     ; 11.095 ;        ;        ; 11.095 ;
+; KEY[3]     ; HEX5[4]     ; 11.075 ;        ;        ; 11.075 ;
+; KEY[3]     ; HEX5[5]     ; 11.075 ;        ;        ; 11.075 ;
+; KEY[3]     ; HEX6[0]     ; 12.102 ;        ;        ; 12.102 ;
+; KEY[3]     ; HEX6[1]     ; 14.674 ;        ;        ; 14.674 ;
+; KEY[3]     ; HEX6[2]     ; 13.176 ;        ;        ; 13.176 ;
+; KEY[3]     ; HEX6[3]     ; 13.389 ;        ;        ; 13.389 ;
+; KEY[3]     ; HEX6[4]     ; 11.491 ;        ;        ; 11.491 ;
+; KEY[3]     ; HEX6[5]     ; 14.356 ;        ;        ; 14.356 ;
+; KEY[3]     ; HEX6[6]     ;        ; 11.683 ; 11.683 ;        ;
+; KEY[3]     ; HEX7[0]     ; 15.585 ;        ;        ; 15.585 ;
+; KEY[3]     ; HEX7[3]     ; 15.555 ;        ;        ; 15.555 ;
+; KEY[3]     ; HEX7[4]     ; 15.555 ;        ;        ; 15.555 ;
+; KEY[3]     ; HEX7[5]     ; 15.304 ;        ;        ; 15.304 ;
+; SW[0]      ; HEX0[0]     ; 11.267 ; 11.267 ; 11.267 ; 11.267 ;
+; SW[0]      ; HEX0[1]     ; 12.029 ; 12.029 ; 12.029 ; 12.029 ;
+; SW[0]      ; HEX0[2]     ; 11.885 ; 11.885 ; 11.885 ; 11.885 ;
+; SW[0]      ; HEX0[3]     ; 11.478 ; 11.478 ; 11.478 ; 11.478 ;
+; SW[0]      ; HEX0[4]     ; 11.267 ; 11.267 ; 11.267 ; 11.267 ;
+; SW[0]      ; HEX0[5]     ; 11.913 ; 11.913 ; 11.913 ; 11.913 ;
+; SW[0]      ; HEX0[6]     ; 11.211 ; 11.211 ; 11.211 ; 11.211 ;
+; SW[0]      ; HEX6[0]     ; 8.384  ; 8.384  ; 8.384  ; 8.384  ;
+; SW[0]      ; HEX6[1]     ; 10.953 ; 10.953 ; 10.953 ; 10.953 ;
+; SW[0]      ; HEX6[2]     ;        ; 9.460  ; 9.460  ;        ;
+; SW[0]      ; HEX6[3]     ; 9.669  ; 9.669  ; 9.669  ; 9.669  ;
+; SW[0]      ; HEX6[4]     ; 7.766  ;        ;        ; 7.766  ;
+; SW[0]      ; HEX6[5]     ; 10.667 ;        ;        ; 10.667 ;
+; SW[0]      ; HEX6[6]     ; 7.985  ; 7.985  ; 7.985  ; 7.985  ;
+; SW[0]      ; LEDR[0]     ; 10.235 ; 10.235 ; 10.235 ; 10.235 ;
+; SW[0]      ; LEDR[1]     ; 9.527  ; 9.527  ; 9.527  ; 9.527  ;
+; SW[0]      ; LEDR[2]     ; 9.980  ; 9.980  ; 9.980  ; 9.980  ;
+; SW[0]      ; LEDR[3]     ; 9.773  ; 9.773  ; 9.773  ; 9.773  ;
+; SW[1]      ; HEX0[0]     ; 10.914 ; 10.914 ; 10.914 ; 10.914 ;
+; SW[1]      ; HEX0[1]     ; 11.647 ; 11.647 ; 11.647 ; 11.647 ;
+; SW[1]      ; HEX0[2]     ; 11.500 ; 11.500 ; 11.500 ; 11.500 ;
+; SW[1]      ; HEX0[3]     ; 11.100 ; 11.100 ; 11.100 ; 11.100 ;
+; SW[1]      ; HEX0[4]     ; 10.921 ; 10.921 ; 10.921 ; 10.921 ;
+; SW[1]      ; HEX0[5]     ; 11.536 ; 11.536 ; 11.536 ; 11.536 ;
+; SW[1]      ; HEX0[6]     ; 10.829 ; 10.829 ; 10.829 ; 10.829 ;
+; SW[1]      ; HEX6[0]     ; 8.232  ; 8.232  ; 8.232  ; 8.232  ;
+; SW[1]      ; HEX6[1]     ; 10.798 ; 10.798 ; 10.798 ; 10.798 ;
+; SW[1]      ; HEX6[2]     ; 9.301  ;        ;        ; 9.301  ;
+; SW[1]      ; HEX6[3]     ; 9.517  ; 9.517  ; 9.517  ; 9.517  ;
+; SW[1]      ; HEX6[4]     ;        ; 7.613  ; 7.613  ;        ;
+; SW[1]      ; HEX6[5]     ; 10.507 ; 10.507 ; 10.507 ; 10.507 ;
+; SW[1]      ; HEX6[6]     ; 7.830  ; 7.830  ; 7.830  ; 7.830  ;
+; SW[1]      ; LEDR[0]     ; 9.797  ; 9.797  ; 9.797  ; 9.797  ;
+; SW[1]      ; LEDR[1]     ; 9.914  ; 9.914  ; 9.914  ; 9.914  ;
+; SW[1]      ; LEDR[2]     ; 9.120  ; 9.120  ; 9.120  ; 9.120  ;
+; SW[1]      ; LEDR[3]     ; 10.249 ; 10.249 ; 10.249 ; 10.249 ;
+; SW[2]      ; HEX0[0]     ; 10.604 ; 10.604 ; 10.604 ; 10.604 ;
+; SW[2]      ; HEX0[1]     ; 11.331 ; 11.331 ; 11.331 ; 11.331 ;
+; SW[2]      ; HEX0[2]     ; 11.193 ; 11.193 ; 11.193 ; 11.193 ;
+; SW[2]      ; HEX0[3]     ; 10.786 ; 10.786 ; 10.786 ; 10.786 ;
+; SW[2]      ; HEX0[4]     ; 10.607 ; 10.607 ; 10.607 ; 10.607 ;
+; SW[2]      ; HEX0[5]     ; 11.251 ; 11.251 ; 11.251 ; 11.251 ;
+; SW[2]      ; HEX0[6]     ; 10.517 ; 10.517 ; 10.517 ; 10.517 ;
+; SW[2]      ; HEX6[0]     ; 8.461  ; 8.461  ; 8.461  ; 8.461  ;
+; SW[2]      ; HEX6[1]     ; 11.035 ;        ;        ; 11.035 ;
+; SW[2]      ; HEX6[2]     ; 9.550  ; 9.550  ; 9.550  ; 9.550  ;
+; SW[2]      ; HEX6[3]     ; 9.744  ; 9.744  ; 9.744  ; 9.744  ;
+; SW[2]      ; HEX6[4]     ; 7.841  ; 7.841  ; 7.841  ; 7.841  ;
+; SW[2]      ; HEX6[5]     ; 10.756 ; 10.756 ; 10.756 ; 10.756 ;
+; SW[2]      ; HEX6[6]     ; 8.076  ; 8.076  ; 8.076  ; 8.076  ;
+; SW[2]      ; LEDR[0]     ; 10.234 ; 10.234 ; 10.234 ; 10.234 ;
+; SW[2]      ; LEDR[1]     ; 8.671  ; 8.671  ; 8.671  ; 8.671  ;
+; SW[2]      ; LEDR[2]     ; 9.595  ; 9.595  ; 9.595  ; 9.595  ;
+; SW[2]      ; LEDR[3]     ; 8.914  ; 8.914  ; 8.914  ; 8.914  ;
+; SW[3]      ; HEX0[0]     ; 12.075 ; 12.075 ; 12.075 ; 12.075 ;
+; SW[3]      ; HEX0[1]     ; 12.803 ; 12.803 ; 12.803 ; 12.803 ;
+; SW[3]      ; HEX0[2]     ; 12.663 ; 12.663 ; 12.663 ; 12.663 ;
+; SW[3]      ; HEX0[3]     ; 12.248 ; 12.248 ; 12.248 ; 12.248 ;
+; SW[3]      ; HEX0[4]     ; 12.079 ; 12.079 ; 12.079 ; 12.079 ;
+; SW[3]      ; HEX0[5]     ; 12.722 ; 12.722 ; 12.722 ; 12.722 ;
+; SW[3]      ; HEX0[6]     ; 11.980 ; 11.980 ; 11.980 ; 11.980 ;
+; SW[3]      ; HEX6[0]     ; 10.878 ; 10.878 ; 10.878 ; 10.878 ;
+; SW[3]      ; HEX6[1]     ; 13.443 ; 13.443 ; 13.443 ; 13.443 ;
+; SW[3]      ; HEX6[2]     ; 11.946 ; 11.946 ; 11.946 ; 11.946 ;
+; SW[3]      ; HEX6[3]     ; 12.136 ; 12.136 ; 12.136 ; 12.136 ;
+; SW[3]      ; HEX6[4]     ;        ; 10.260 ; 10.260 ;        ;
+; SW[3]      ; HEX6[5]     ; 13.154 ; 13.154 ; 13.154 ; 13.154 ;
+; SW[3]      ; HEX6[6]     ; 10.477 ; 10.477 ; 10.477 ; 10.477 ;
+; SW[3]      ; LEDR[0]     ; 10.857 ; 10.857 ; 10.857 ; 10.857 ;
+; SW[3]      ; LEDR[1]     ; 10.831 ; 10.831 ; 10.831 ; 10.831 ;
+; SW[3]      ; LEDR[2]     ; 10.499 ; 10.499 ; 10.499 ; 10.499 ;
+; SW[3]      ; LEDR[3]     ; 11.812 ; 11.812 ; 11.812 ; 11.812 ;
+; SW[4]      ; HEX0[0]     ; 8.008  ; 8.008  ; 8.008  ; 8.008  ;
+; SW[4]      ; HEX0[1]     ; 8.736  ; 8.736  ; 8.736  ; 8.736  ;
+; SW[4]      ; HEX0[2]     ; 8.596  ; 8.596  ; 8.596  ; 8.596  ;
+; SW[4]      ; HEX0[3]     ; 8.181  ; 8.181  ; 8.181  ; 8.181  ;
+; SW[4]      ; HEX0[4]     ; 8.012  ; 8.012  ; 8.012  ; 8.012  ;
+; SW[4]      ; HEX0[5]     ; 8.655  ; 8.655  ; 8.655  ; 8.655  ;
+; SW[4]      ; HEX0[6]     ; 7.913  ; 7.913  ; 7.913  ; 7.913  ;
+; SW[4]      ; HEX7[0]     ; 11.865 ;        ;        ; 11.865 ;
+; SW[4]      ; HEX7[3]     ; 11.835 ;        ;        ; 11.835 ;
+; SW[4]      ; HEX7[4]     ; 11.835 ;        ;        ; 11.835 ;
+; SW[4]      ; HEX7[5]     ; 11.584 ;        ;        ; 11.584 ;
+; SW[4]      ; LEDR[0]     ; 6.483  ; 6.483  ; 6.483  ; 6.483  ;
+; SW[4]      ; LEDR[1]     ; 9.360  ; 9.360  ; 9.360  ; 9.360  ;
+; SW[4]      ; LEDR[2]     ; 6.771  ; 6.771  ; 6.771  ; 6.771  ;
+; SW[4]      ; LEDR[3]     ; 6.761  ; 6.761  ; 6.761  ; 6.761  ;
+; SW[5]      ; HEX1[0]     ; 10.399 ; 10.399 ; 10.399 ; 10.399 ;
+; SW[5]      ; HEX1[1]     ; 10.412 ; 10.412 ; 10.412 ; 10.412 ;
+; SW[5]      ; HEX1[2]     ; 10.232 ; 10.232 ; 10.232 ; 10.232 ;
+; SW[5]      ; HEX1[3]     ; 10.205 ; 10.205 ; 10.205 ; 10.205 ;
+; SW[5]      ; HEX1[4]     ; 10.262 ; 10.262 ; 10.262 ; 10.262 ;
+; SW[5]      ; HEX1[5]     ; 10.243 ; 10.243 ; 10.243 ; 10.243 ;
+; SW[5]      ; HEX1[6]     ; 10.249 ; 10.249 ; 10.249 ; 10.249 ;
+; SW[5]      ; HEX4[0]     ; 10.417 ; 10.417 ; 10.417 ; 10.417 ;
+; SW[5]      ; HEX4[1]     ; 10.436 ; 10.436 ; 10.436 ; 10.436 ;
+; SW[5]      ; HEX4[2]     ;        ; 10.347 ; 10.347 ;        ;
+; SW[5]      ; HEX4[3]     ; 11.685 ; 11.685 ; 11.685 ; 11.685 ;
+; SW[5]      ; HEX4[4]     ; 10.713 ;        ;        ; 10.713 ;
+; SW[5]      ; HEX4[5]     ; 12.036 ;        ;        ; 12.036 ;
+; SW[5]      ; HEX4[6]     ; 10.241 ; 10.241 ; 10.241 ; 10.241 ;
+; SW[5]      ; LEDR[4]     ; 10.349 ; 10.349 ; 10.349 ; 10.349 ;
+; SW[5]      ; LEDR[5]     ; 9.731  ; 9.731  ; 9.731  ; 9.731  ;
+; SW[5]      ; LEDR[6]     ; 10.430 ; 10.430 ; 10.430 ; 10.430 ;
+; SW[5]      ; LEDR[7]     ; 9.978  ; 9.978  ; 9.978  ; 9.978  ;
+; SW[6]      ; HEX1[0]     ; 9.930  ; 9.930  ; 9.930  ; 9.930  ;
+; SW[6]      ; HEX1[1]     ; 9.942  ; 9.942  ; 9.942  ; 9.942  ;
+; SW[6]      ; HEX1[2]     ; 9.762  ; 9.762  ; 9.762  ; 9.762  ;
+; SW[6]      ; HEX1[3]     ; 9.735  ; 9.735  ; 9.735  ; 9.735  ;
+; SW[6]      ; HEX1[4]     ; 9.798  ; 9.798  ; 9.798  ; 9.798  ;
+; SW[6]      ; HEX1[5]     ; 9.776  ; 9.776  ; 9.776  ; 9.776  ;
+; SW[6]      ; HEX1[6]     ; 9.782  ; 9.782  ; 9.782  ; 9.782  ;
+; SW[6]      ; HEX4[0]     ; 10.051 ; 10.051 ; 10.051 ; 10.051 ;
+; SW[6]      ; HEX4[1]     ; 10.070 ; 10.070 ; 10.070 ; 10.070 ;
+; SW[6]      ; HEX4[2]     ; 10.002 ;        ;        ; 10.002 ;
+; SW[6]      ; HEX4[3]     ; 12.018 ; 12.018 ; 12.018 ; 12.018 ;
+; SW[6]      ; HEX4[4]     ;        ; 11.050 ; 11.050 ;        ;
+; SW[6]      ; HEX4[5]     ; 11.931 ; 11.931 ; 11.931 ; 11.931 ;
+; SW[6]      ; HEX4[6]     ; 10.135 ; 10.135 ; 10.135 ; 10.135 ;
+; SW[6]      ; LEDR[4]     ; 9.392  ; 9.392  ; 9.392  ; 9.392  ;
+; SW[6]      ; LEDR[5]     ; 10.358 ; 10.358 ; 10.358 ; 10.358 ;
+; SW[6]      ; LEDR[6]     ; 9.684  ; 9.684  ; 9.684  ; 9.684  ;
+; SW[6]      ; LEDR[7]     ; 10.404 ; 10.404 ; 10.404 ; 10.404 ;
+; SW[7]      ; HEX1[0]     ; 10.304 ; 10.304 ; 10.304 ; 10.304 ;
+; SW[7]      ; HEX1[1]     ; 10.317 ; 10.317 ; 10.317 ; 10.317 ;
+; SW[7]      ; HEX1[2]     ; 10.137 ; 10.137 ; 10.137 ; 10.137 ;
+; SW[7]      ; HEX1[3]     ; 10.110 ; 10.110 ; 10.110 ; 10.110 ;
+; SW[7]      ; HEX1[4]     ; 10.167 ; 10.167 ; 10.167 ; 10.167 ;
+; SW[7]      ; HEX1[5]     ; 10.148 ; 10.148 ; 10.148 ; 10.148 ;
+; SW[7]      ; HEX1[6]     ; 10.154 ; 10.154 ; 10.154 ; 10.154 ;
+; SW[7]      ; HEX4[0]     ; 10.094 ; 10.094 ; 10.094 ; 10.094 ;
+; SW[7]      ; HEX4[1]     ; 10.111 ;        ;        ; 10.111 ;
+; SW[7]      ; HEX4[2]     ; 10.048 ; 10.048 ; 10.048 ; 10.048 ;
+; SW[7]      ; HEX4[3]     ; 11.570 ; 11.570 ; 11.570 ; 11.570 ;
+; SW[7]      ; HEX4[4]     ; 10.599 ; 10.599 ; 10.599 ; 10.599 ;
+; SW[7]      ; HEX4[5]     ; 11.560 ; 11.560 ; 11.560 ; 11.560 ;
+; SW[7]      ; HEX4[6]     ; 9.762  ; 9.762  ; 9.762  ; 9.762  ;
+; SW[7]      ; LEDR[4]     ; 11.165 ; 11.165 ; 11.165 ; 11.165 ;
+; SW[7]      ; LEDR[5]     ; 9.931  ; 9.931  ; 9.931  ; 9.931  ;
+; SW[7]      ; LEDR[6]     ; 10.467 ; 10.467 ; 10.467 ; 10.467 ;
+; SW[7]      ; LEDR[7]     ; 9.884  ; 9.884  ; 9.884  ; 9.884  ;
+; SW[8]      ; HEX1[0]     ; 10.342 ; 10.342 ; 10.342 ; 10.342 ;
+; SW[8]      ; HEX1[1]     ; 10.354 ; 10.354 ; 10.354 ; 10.354 ;
+; SW[8]      ; HEX1[2]     ; 10.164 ; 10.164 ; 10.164 ; 10.164 ;
+; SW[8]      ; HEX1[3]     ; 10.147 ; 10.147 ; 10.147 ; 10.147 ;
+; SW[8]      ; HEX1[4]     ; 10.210 ; 10.210 ; 10.210 ; 10.210 ;
+; SW[8]      ; HEX1[5]     ; 10.188 ; 10.188 ; 10.188 ; 10.188 ;
+; SW[8]      ; HEX1[6]     ; 10.194 ; 10.194 ; 10.194 ; 10.194 ;
+; SW[8]      ; HEX4[0]     ; 10.155 ; 10.155 ; 10.155 ; 10.155 ;
+; SW[8]      ; HEX4[1]     ; 10.168 ; 10.168 ; 10.168 ; 10.168 ;
+; SW[8]      ; HEX4[2]     ; 10.100 ; 10.100 ; 10.100 ; 10.100 ;
+; SW[8]      ; HEX4[3]     ; 11.434 ; 11.434 ; 11.434 ; 11.434 ;
+; SW[8]      ; HEX4[4]     ;        ; 10.498 ; 10.498 ;        ;
+; SW[8]      ; HEX4[5]     ; 11.444 ; 11.444 ; 11.444 ; 11.444 ;
+; SW[8]      ; HEX4[6]     ; 9.639  ; 9.639  ; 9.639  ; 9.639  ;
+; SW[8]      ; LEDR[4]     ; 9.811  ; 9.811  ; 9.811  ; 9.811  ;
+; SW[8]      ; LEDR[5]     ; 10.300 ; 10.300 ; 10.300 ; 10.300 ;
+; SW[8]      ; LEDR[6]     ; 9.382  ; 9.382  ; 9.382  ; 9.382  ;
+; SW[8]      ; LEDR[7]     ; 11.126 ; 11.126 ; 11.126 ; 11.126 ;
+; SW[9]      ; HEX1[0]     ; 8.596  ; 8.596  ; 8.596  ; 8.596  ;
+; SW[9]      ; HEX1[1]     ; 8.609  ; 8.609  ; 8.609  ; 8.609  ;
+; SW[9]      ; HEX1[2]     ; 8.429  ; 8.429  ; 8.429  ; 8.429  ;
+; SW[9]      ; HEX1[3]     ; 8.402  ; 8.402  ; 8.402  ; 8.402  ;
+; SW[9]      ; HEX1[4]     ; 8.459  ; 8.459  ; 8.459  ; 8.459  ;
+; SW[9]      ; HEX1[5]     ; 8.440  ; 8.440  ; 8.440  ; 8.440  ;
+; SW[9]      ; HEX1[6]     ; 8.446  ; 8.446  ; 8.446  ; 8.446  ;
+; SW[9]      ; HEX5[0]     ; 9.735  ;        ;        ; 9.735  ;
+; SW[9]      ; HEX5[3]     ; 9.450  ;        ;        ; 9.450  ;
+; SW[9]      ; HEX5[4]     ; 9.430  ;        ;        ; 9.430  ;
+; SW[9]      ; HEX5[5]     ; 9.430  ;        ;        ; 9.430  ;
+; SW[9]      ; LEDR[4]     ; 8.191  ; 8.191  ; 8.191  ; 8.191  ;
+; SW[9]      ; LEDR[5]     ; 8.303  ; 8.303  ; 8.303  ; 8.303  ;
+; SW[9]      ; LEDR[6]     ; 8.209  ; 8.209  ; 8.209  ; 8.209  ;
+; SW[9]      ; LEDR[7]     ; 8.140  ; 8.140  ; 8.140  ; 8.140  ;
+; SW[17]     ; LEDG[0]     ; 10.485 ;        ;        ; 10.485 ;
++------------+-------------+--------+--------+--------+--------+
+
+
+----------------------------
+; Fast Model Setup Summary ;
+----------------------------
+No paths to report.
+
+
+---------------------------
+; Fast Model Hold Summary ;
+---------------------------
+No paths to report.
+
+
+-------------------------------
+; Fast Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Fast Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++----------------------------------------+
+; Fast Model Minimum Pulse Width Summary ;
++--------+--------+----------------------+
+; Clock  ; Slack  ; End Point TNS        ;
++--------+--------+----------------------+
+; KEY[0] ; -1.222 ; -129.222             ;
++--------+--------+----------------------+
+
+
++--------------------------------------------------------------------------------------------------------------+
+; Fast Model Minimum Pulse Width: 'KEY[0]'                                                                     ;
++--------+--------------+----------------+------------------+--------+------------+----------------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock  ; Clock Edge ; Target                     ;
++--------+--------------+----------------+------------------+--------+------------+----------------------------+
+; -1.222 ; 1.000        ; 2.222          ; Port Rate        ; KEY[0] ; Rise       ; KEY[0]                     ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~0   ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~0   ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~1   ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~1   ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~10  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~10  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~100 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~100 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~101 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~101 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~102 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~102 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~103 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~103 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~104 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~104 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~105 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~105 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~106 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~106 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~107 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~107 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~108 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~108 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~109 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~109 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~11  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~11  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~110 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~110 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~111 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~111 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~112 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~112 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~113 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~113 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~114 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~114 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~115 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~115 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~116 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~116 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~117 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~117 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~118 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~118 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~119 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~119 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~12  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~12  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~120 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~120 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~121 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~121 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~122 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~122 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~123 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~123 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~124 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~124 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~125 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~125 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~126 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~126 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~127 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~127 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~13  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~13  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~14  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~14  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~15  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~15  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~16  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~16  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~17  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~17  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~18  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~18  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~19  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~19  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~2   ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~2   ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~20  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~20  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~21  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~21  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~22  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~22  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~23  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~23  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~24  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~24  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~25  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~25  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~26  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~26  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~27  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~27  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; dpram_ar_behav:dut|ram~28  ;
++--------+--------------+----------------+------------------+--------+------------+----------------------------+
+
+
++-----------------------------------------------------------------------+
+; Setup Times                                                           ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; SW[*]     ; KEY[0]     ; 4.205 ; 4.205 ; Fall       ; KEY[0]          ;
+;  SW[0]    ; KEY[0]     ; 1.453 ; 1.453 ; Fall       ; KEY[0]          ;
+;  SW[1]    ; KEY[0]     ; 1.452 ; 1.452 ; Fall       ; KEY[0]          ;
+;  SW[2]    ; KEY[0]     ; 1.114 ; 1.114 ; Fall       ; KEY[0]          ;
+;  SW[3]    ; KEY[0]     ; 2.387 ; 2.387 ; Fall       ; KEY[0]          ;
+;  SW[4]    ; KEY[0]     ; 1.691 ; 1.691 ; Fall       ; KEY[0]          ;
+;  SW[10]   ; KEY[0]     ; 1.176 ; 1.176 ; Fall       ; KEY[0]          ;
+;  SW[11]   ; KEY[0]     ; 0.936 ; 0.936 ; Fall       ; KEY[0]          ;
+;  SW[12]   ; KEY[0]     ; 0.895 ; 0.895 ; Fall       ; KEY[0]          ;
+;  SW[13]   ; KEY[0]     ; 3.646 ; 3.646 ; Fall       ; KEY[0]          ;
+;  SW[17]   ; KEY[0]     ; 4.205 ; 4.205 ; Fall       ; KEY[0]          ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Hold Times                                                              ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; SW[*]     ; KEY[0]     ; -0.264 ; -0.264 ; Fall       ; KEY[0]          ;
+;  SW[0]    ; KEY[0]     ; -0.545 ; -0.545 ; Fall       ; KEY[0]          ;
+;  SW[1]    ; KEY[0]     ; -0.354 ; -0.354 ; Fall       ; KEY[0]          ;
+;  SW[2]    ; KEY[0]     ; -0.264 ; -0.264 ; Fall       ; KEY[0]          ;
+;  SW[3]    ; KEY[0]     ; -1.071 ; -1.071 ; Fall       ; KEY[0]          ;
+;  SW[4]    ; KEY[0]     ; -0.904 ; -0.904 ; Fall       ; KEY[0]          ;
+;  SW[10]   ; KEY[0]     ; -0.397 ; -0.397 ; Fall       ; KEY[0]          ;
+;  SW[11]   ; KEY[0]     ; -0.431 ; -0.431 ; Fall       ; KEY[0]          ;
+;  SW[12]   ; KEY[0]     ; -0.479 ; -0.479 ; Fall       ; KEY[0]          ;
+;  SW[13]   ; KEY[0]     ; -2.879 ; -2.879 ; Fall       ; KEY[0]          ;
+;  SW[17]   ; KEY[0]     ; -3.333 ; -3.333 ; Fall       ; KEY[0]          ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Clock to Output Times                                                 ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; LEDG[*]   ; KEY[0]     ; 5.718 ; 5.718 ; Rise       ; KEY[0]          ;
+;  LEDG[8]  ; KEY[0]     ; 5.718 ; 5.718 ; Rise       ; KEY[0]          ;
+; HEX0[*]   ; KEY[0]     ; 8.187 ; 8.187 ; Fall       ; KEY[0]          ;
+;  HEX0[0]  ; KEY[0]     ; 7.901 ; 7.901 ; Fall       ; KEY[0]          ;
+;  HEX0[1]  ; KEY[0]     ; 8.187 ; 8.187 ; Fall       ; KEY[0]          ;
+;  HEX0[2]  ; KEY[0]     ; 8.102 ; 8.102 ; Fall       ; KEY[0]          ;
+;  HEX0[3]  ; KEY[0]     ; 7.972 ; 7.972 ; Fall       ; KEY[0]          ;
+;  HEX0[4]  ; KEY[0]     ; 7.898 ; 7.898 ; Fall       ; KEY[0]          ;
+;  HEX0[5]  ; KEY[0]     ; 8.135 ; 8.135 ; Fall       ; KEY[0]          ;
+;  HEX0[6]  ; KEY[0]     ; 7.863 ; 7.863 ; Fall       ; KEY[0]          ;
+; HEX1[*]   ; KEY[0]     ; 7.250 ; 7.250 ; Fall       ; KEY[0]          ;
+;  HEX1[0]  ; KEY[0]     ; 7.241 ; 7.241 ; Fall       ; KEY[0]          ;
+;  HEX1[1]  ; KEY[0]     ; 7.250 ; 7.250 ; Fall       ; KEY[0]          ;
+;  HEX1[2]  ; KEY[0]     ; 7.111 ; 7.111 ; Fall       ; KEY[0]          ;
+;  HEX1[3]  ; KEY[0]     ; 7.094 ; 7.094 ; Fall       ; KEY[0]          ;
+;  HEX1[4]  ; KEY[0]     ; 7.123 ; 7.123 ; Fall       ; KEY[0]          ;
+;  HEX1[5]  ; KEY[0]     ; 7.120 ; 7.120 ; Fall       ; KEY[0]          ;
+;  HEX1[6]  ; KEY[0]     ; 7.119 ; 7.119 ; Fall       ; KEY[0]          ;
+; LEDG[*]   ; KEY[0]     ; 5.718 ; 5.718 ; Fall       ; KEY[0]          ;
+;  LEDG[8]  ; KEY[0]     ; 5.718 ; 5.718 ; Fall       ; KEY[0]          ;
+; LEDR[*]   ; KEY[0]     ; 6.962 ; 6.962 ; Fall       ; KEY[0]          ;
+;  LEDR[0]  ; KEY[0]     ; 6.490 ; 6.490 ; Fall       ; KEY[0]          ;
+;  LEDR[1]  ; KEY[0]     ; 6.947 ; 6.947 ; Fall       ; KEY[0]          ;
+;  LEDR[2]  ; KEY[0]     ; 6.179 ; 6.179 ; Fall       ; KEY[0]          ;
+;  LEDR[3]  ; KEY[0]     ; 6.962 ; 6.962 ; Fall       ; KEY[0]          ;
+;  LEDR[4]  ; KEY[0]     ; 6.670 ; 6.670 ; Fall       ; KEY[0]          ;
+;  LEDR[5]  ; KEY[0]     ; 6.832 ; 6.832 ; Fall       ; KEY[0]          ;
+;  LEDR[6]  ; KEY[0]     ; 6.209 ; 6.209 ; Fall       ; KEY[0]          ;
+;  LEDR[7]  ; KEY[0]     ; 6.356 ; 6.356 ; Fall       ; KEY[0]          ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Minimum Clock to Output Times                                         ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; LEDG[*]   ; KEY[0]     ; 5.718 ; 5.718 ; Rise       ; KEY[0]          ;
+;  LEDG[8]  ; KEY[0]     ; 5.718 ; 5.718 ; Rise       ; KEY[0]          ;
+; HEX0[*]   ; KEY[0]     ; 5.835 ; 5.835 ; Fall       ; KEY[0]          ;
+;  HEX0[0]  ; KEY[0]     ; 5.870 ; 5.870 ; Fall       ; KEY[0]          ;
+;  HEX0[1]  ; KEY[0]     ; 6.157 ; 6.157 ; Fall       ; KEY[0]          ;
+;  HEX0[2]  ; KEY[0]     ; 6.074 ; 6.074 ; Fall       ; KEY[0]          ;
+;  HEX0[3]  ; KEY[0]     ; 5.945 ; 5.945 ; Fall       ; KEY[0]          ;
+;  HEX0[4]  ; KEY[0]     ; 5.866 ; 5.866 ; Fall       ; KEY[0]          ;
+;  HEX0[5]  ; KEY[0]     ; 6.103 ; 6.103 ; Fall       ; KEY[0]          ;
+;  HEX0[6]  ; KEY[0]     ; 5.835 ; 5.835 ; Fall       ; KEY[0]          ;
+; HEX1[*]   ; KEY[0]     ; 5.081 ; 5.081 ; Fall       ; KEY[0]          ;
+;  HEX1[0]  ; KEY[0]     ; 5.231 ; 5.231 ; Fall       ; KEY[0]          ;
+;  HEX1[1]  ; KEY[0]     ; 5.239 ; 5.239 ; Fall       ; KEY[0]          ;
+;  HEX1[2]  ; KEY[0]     ; 5.100 ; 5.100 ; Fall       ; KEY[0]          ;
+;  HEX1[3]  ; KEY[0]     ; 5.081 ; 5.081 ; Fall       ; KEY[0]          ;
+;  HEX1[4]  ; KEY[0]     ; 5.121 ; 5.121 ; Fall       ; KEY[0]          ;
+;  HEX1[5]  ; KEY[0]     ; 5.109 ; 5.109 ; Fall       ; KEY[0]          ;
+;  HEX1[6]  ; KEY[0]     ; 5.117 ; 5.117 ; Fall       ; KEY[0]          ;
+; LEDG[*]   ; KEY[0]     ; 5.718 ; 5.718 ; Fall       ; KEY[0]          ;
+;  LEDG[8]  ; KEY[0]     ; 5.718 ; 5.718 ; Fall       ; KEY[0]          ;
+; LEDR[*]   ; KEY[0]     ; 4.877 ; 4.877 ; Fall       ; KEY[0]          ;
+;  LEDR[0]  ; KEY[0]     ; 5.375 ; 5.375 ; Fall       ; KEY[0]          ;
+;  LEDR[1]  ; KEY[0]     ; 5.146 ; 5.146 ; Fall       ; KEY[0]          ;
+;  LEDR[2]  ; KEY[0]     ; 5.022 ; 5.022 ; Fall       ; KEY[0]          ;
+;  LEDR[3]  ; KEY[0]     ; 5.166 ; 5.166 ; Fall       ; KEY[0]          ;
+;  LEDR[4]  ; KEY[0]     ; 5.046 ; 5.046 ; Fall       ; KEY[0]          ;
+;  LEDR[5]  ; KEY[0]     ; 4.877 ; 4.877 ; Fall       ; KEY[0]          ;
+;  LEDR[6]  ; KEY[0]     ; 5.222 ; 5.222 ; Fall       ; KEY[0]          ;
+;  LEDR[7]  ; KEY[0]     ; 5.046 ; 5.046 ; Fall       ; KEY[0]          ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++----------------------------------------------------------+
+; Propagation Delay                                        ;
++------------+-------------+-------+-------+-------+-------+
+; Input Port ; Output Port ; RR    ; RF    ; FR    ; FF    ;
++------------+-------------+-------+-------+-------+-------+
+; KEY[3]     ; HEX0[0]     ; 7.787 ; 7.787 ; 7.787 ; 7.787 ;
+; KEY[3]     ; HEX0[1]     ; 8.073 ; 8.073 ; 8.073 ; 8.073 ;
+; KEY[3]     ; HEX0[2]     ; 6.806 ; 7.988 ; 7.988 ; 6.806 ;
+; KEY[3]     ; HEX0[3]     ; 7.858 ; 7.858 ; 7.858 ; 7.858 ;
+; KEY[3]     ; HEX0[4]     ; 7.784 ; 6.598 ; 6.598 ; 7.784 ;
+; KEY[3]     ; HEX0[5]     ; 8.021 ; 8.021 ; 8.021 ; 8.021 ;
+; KEY[3]     ; HEX0[6]     ; 7.749 ; 7.749 ; 7.749 ; 7.749 ;
+; KEY[3]     ; HEX1[0]     ; 5.836 ; 5.836 ; 5.836 ; 5.836 ;
+; KEY[3]     ; HEX1[1]     ; 5.845 ; 5.845 ; 5.845 ; 5.845 ;
+; KEY[3]     ; HEX1[2]     ; 5.697 ; 5.706 ; 5.706 ; 5.697 ;
+; KEY[3]     ; HEX1[3]     ; 5.689 ; 5.689 ; 5.689 ; 5.689 ;
+; KEY[3]     ; HEX1[4]     ; 5.718 ; 5.713 ; 5.713 ; 5.718 ;
+; KEY[3]     ; HEX1[5]     ; 5.715 ; 5.715 ; 5.715 ; 5.715 ;
+; KEY[3]     ; HEX1[6]     ; 5.714 ; 5.714 ; 5.714 ; 5.714 ;
+; KEY[3]     ; HEX2[1]     ; 4.793 ;       ;       ; 4.793 ;
+; KEY[3]     ; HEX2[2]     ; 4.833 ;       ;       ; 4.833 ;
+; KEY[3]     ; HEX3[0]     ; 4.797 ;       ;       ; 4.797 ;
+; KEY[3]     ; HEX3[1]     ; 4.780 ;       ;       ; 4.780 ;
+; KEY[3]     ; HEX3[3]     ; 4.780 ;       ;       ; 4.780 ;
+; KEY[3]     ; HEX3[4]     ; 4.780 ;       ;       ; 4.780 ;
+; KEY[3]     ; HEX3[6]     ; 4.745 ;       ;       ; 4.745 ;
+; KEY[3]     ; HEX4[0]     ; 7.019 ;       ;       ; 7.019 ;
+; KEY[3]     ; HEX4[1]     ; 7.050 ;       ;       ; 7.050 ;
+; KEY[3]     ; HEX4[2]     ;       ; 7.047 ; 7.047 ;       ;
+; KEY[3]     ; HEX4[3]     ; 7.720 ;       ;       ; 7.720 ;
+; KEY[3]     ; HEX4[4]     ; 7.250 ;       ;       ; 7.250 ;
+; KEY[3]     ; HEX4[5]     ;       ; 7.906 ; 7.906 ;       ;
+; KEY[3]     ; HEX4[6]     ; 6.977 ;       ;       ; 6.977 ;
+; KEY[3]     ; HEX5[0]     ; 6.278 ;       ;       ; 6.278 ;
+; KEY[3]     ; HEX5[3]     ; 6.150 ;       ;       ; 6.150 ;
+; KEY[3]     ; HEX5[4]     ; 6.130 ;       ;       ; 6.130 ;
+; KEY[3]     ; HEX5[5]     ; 6.130 ;       ;       ; 6.130 ;
+; KEY[3]     ; HEX6[0]     ; 6.679 ;       ;       ; 6.679 ;
+; KEY[3]     ; HEX6[1]     ; 7.932 ;       ;       ; 7.932 ;
+; KEY[3]     ; HEX6[2]     ; 7.246 ;       ;       ; 7.246 ;
+; KEY[3]     ; HEX6[3]     ; 7.391 ;       ;       ; 7.391 ;
+; KEY[3]     ; HEX6[4]     ; 6.395 ;       ;       ; 6.395 ;
+; KEY[3]     ; HEX6[5]     ; 7.914 ;       ;       ; 7.914 ;
+; KEY[3]     ; HEX6[6]     ;       ; 6.458 ; 6.458 ;       ;
+; KEY[3]     ; HEX7[0]     ; 8.226 ;       ;       ; 8.226 ;
+; KEY[3]     ; HEX7[3]     ; 8.196 ;       ;       ; 8.196 ;
+; KEY[3]     ; HEX7[4]     ; 8.196 ;       ;       ; 8.196 ;
+; KEY[3]     ; HEX7[5]     ; 8.102 ;       ;       ; 8.102 ;
+; SW[0]      ; HEX0[0]     ; 7.421 ; 7.421 ; 7.421 ; 7.421 ;
+; SW[0]      ; HEX0[1]     ; 7.708 ; 7.708 ; 7.708 ; 7.708 ;
+; SW[0]      ; HEX0[2]     ; 7.623 ; 7.623 ; 7.623 ; 7.623 ;
+; SW[0]      ; HEX0[3]     ; 7.493 ; 7.493 ; 7.493 ; 7.493 ;
+; SW[0]      ; HEX0[4]     ; 7.415 ; 7.415 ; 7.415 ; 7.415 ;
+; SW[0]      ; HEX0[5]     ; 7.654 ; 7.654 ; 7.654 ; 7.654 ;
+; SW[0]      ; HEX0[6]     ; 7.383 ; 7.383 ; 7.383 ; 7.383 ;
+; SW[0]      ; HEX6[0]     ; 4.268 ; 4.268 ; 4.268 ; 4.268 ;
+; SW[0]      ; HEX6[1]     ; 5.518 ; 5.518 ; 5.518 ; 5.518 ;
+; SW[0]      ; HEX6[2]     ;       ; 4.836 ; 4.836 ;       ;
+; SW[0]      ; HEX6[3]     ; 4.975 ; 4.975 ; 4.975 ; 4.975 ;
+; SW[0]      ; HEX6[4]     ; 3.980 ;       ;       ; 3.980 ;
+; SW[0]      ; HEX6[5]     ; 5.510 ;       ;       ; 5.510 ;
+; SW[0]      ; HEX6[6]     ; 4.049 ; 4.049 ; 4.049 ; 4.049 ;
+; SW[0]      ; LEDR[0]     ; 6.404 ; 6.404 ; 6.404 ; 6.404 ;
+; SW[0]      ; LEDR[1]     ; 6.166 ; 6.166 ; 6.166 ; 6.166 ;
+; SW[0]      ; LEDR[2]     ; 6.116 ; 6.116 ; 6.116 ; 6.116 ;
+; SW[0]      ; LEDR[3]     ; 6.566 ; 6.566 ; 6.566 ; 6.566 ;
+; SW[1]      ; HEX0[0]     ; 7.301 ; 7.301 ; 7.301 ; 7.301 ;
+; SW[1]      ; HEX0[1]     ; 7.588 ; 7.588 ; 7.588 ; 7.588 ;
+; SW[1]      ; HEX0[2]     ; 7.503 ; 7.503 ; 7.503 ; 7.503 ;
+; SW[1]      ; HEX0[3]     ; 7.373 ; 7.373 ; 7.373 ; 7.373 ;
+; SW[1]      ; HEX0[4]     ; 7.295 ; 7.295 ; 7.295 ; 7.295 ;
+; SW[1]      ; HEX0[5]     ; 7.534 ; 7.534 ; 7.534 ; 7.534 ;
+; SW[1]      ; HEX0[6]     ; 7.263 ; 7.263 ; 7.263 ; 7.263 ;
+; SW[1]      ; HEX6[0]     ; 4.192 ; 4.192 ; 4.192 ; 4.192 ;
+; SW[1]      ; HEX6[1]     ; 5.443 ; 5.443 ; 5.443 ; 5.443 ;
+; SW[1]      ; HEX6[2]     ; 4.758 ;       ;       ; 4.758 ;
+; SW[1]      ; HEX6[3]     ; 4.901 ; 4.901 ; 4.901 ; 4.901 ;
+; SW[1]      ; HEX6[4]     ;       ; 3.902 ; 3.902 ;       ;
+; SW[1]      ; HEX6[5]     ; 5.431 ; 5.431 ; 5.431 ; 5.431 ;
+; SW[1]      ; HEX6[6]     ; 3.972 ; 3.972 ; 3.972 ; 3.972 ;
+; SW[1]      ; LEDR[0]     ; 6.267 ; 6.267 ; 6.267 ; 6.267 ;
+; SW[1]      ; LEDR[1]     ; 6.295 ; 6.295 ; 6.295 ; 6.295 ;
+; SW[1]      ; LEDR[2]     ; 5.975 ; 5.975 ; 5.975 ; 5.975 ;
+; SW[1]      ; LEDR[3]     ; 6.446 ; 6.446 ; 6.446 ; 6.446 ;
+; SW[2]      ; HEX0[0]     ; 6.971 ; 6.971 ; 6.971 ; 6.971 ;
+; SW[2]      ; HEX0[1]     ; 7.257 ; 7.257 ; 7.257 ; 7.257 ;
+; SW[2]      ; HEX0[2]     ; 7.172 ; 7.172 ; 7.172 ; 7.172 ;
+; SW[2]      ; HEX0[3]     ; 7.042 ; 7.042 ; 7.042 ; 7.042 ;
+; SW[2]      ; HEX0[4]     ; 6.968 ; 6.968 ; 6.968 ; 6.968 ;
+; SW[2]      ; HEX0[5]     ; 7.205 ; 7.205 ; 7.205 ; 7.205 ;
+; SW[2]      ; HEX0[6]     ; 6.933 ; 6.933 ; 6.933 ; 6.933 ;
+; SW[2]      ; HEX6[0]     ; 4.281 ; 4.281 ; 4.281 ; 4.281 ;
+; SW[2]      ; HEX6[1]     ; 5.538 ;       ;       ; 5.538 ;
+; SW[2]      ; HEX6[2]     ; 4.860 ; 4.860 ; 4.860 ; 4.860 ;
+; SW[2]      ; HEX6[3]     ; 4.991 ; 4.991 ; 4.991 ; 4.991 ;
+; SW[2]      ; HEX6[4]     ; 3.992 ; 3.992 ; 3.992 ; 3.992 ;
+; SW[2]      ; HEX6[5]     ; 5.532 ; 5.532 ; 5.532 ; 5.532 ;
+; SW[2]      ; HEX6[6]     ; 4.069 ; 4.069 ; 4.069 ; 4.069 ;
+; SW[2]      ; LEDR[0]     ; 5.976 ; 5.976 ; 5.976 ; 5.976 ;
+; SW[2]      ; LEDR[1]     ; 6.017 ; 6.017 ; 6.017 ; 6.017 ;
+; SW[2]      ; LEDR[2]     ; 5.433 ; 5.433 ; 5.433 ; 5.433 ;
+; SW[2]      ; LEDR[3]     ; 5.984 ; 5.984 ; 5.984 ; 5.984 ;
+; SW[3]      ; HEX0[0]     ; 7.699 ; 7.699 ; 7.699 ; 7.699 ;
+; SW[3]      ; HEX0[1]     ; 7.985 ; 7.985 ; 7.985 ; 7.985 ;
+; SW[3]      ; HEX0[2]     ; 7.900 ; 7.900 ; 7.900 ; 7.900 ;
+; SW[3]      ; HEX0[3]     ; 7.770 ; 7.770 ; 7.770 ; 7.770 ;
+; SW[3]      ; HEX0[4]     ; 7.696 ; 7.696 ; 7.696 ; 7.696 ;
+; SW[3]      ; HEX0[5]     ; 7.933 ; 7.933 ; 7.933 ; 7.933 ;
+; SW[3]      ; HEX0[6]     ; 7.661 ; 7.661 ; 7.661 ; 7.661 ;
+; SW[3]      ; HEX6[0]     ; 5.574 ; 5.574 ; 5.574 ; 5.574 ;
+; SW[3]      ; HEX6[1]     ; 6.819 ; 6.819 ; 6.819 ; 6.819 ;
+; SW[3]      ; HEX6[2]     ; 6.133 ; 6.133 ; 6.133 ; 6.133 ;
+; SW[3]      ; HEX6[3]     ; 6.277 ; 6.277 ; 6.277 ; 6.277 ;
+; SW[3]      ; HEX6[4]     ;       ; 5.278 ; 5.278 ;       ;
+; SW[3]      ; HEX6[5]     ; 6.806 ; 6.806 ; 6.806 ; 6.806 ;
+; SW[3]      ; HEX6[6]     ; 5.346 ; 5.346 ; 5.346 ; 5.346 ;
+; SW[3]      ; LEDR[0]     ; 6.815 ; 6.815 ; 6.815 ; 6.815 ;
+; SW[3]      ; LEDR[1]     ; 6.745 ; 6.745 ; 6.745 ; 6.745 ;
+; SW[3]      ; LEDR[2]     ; 6.277 ; 6.277 ; 6.277 ; 6.277 ;
+; SW[3]      ; LEDR[3]     ; 6.711 ; 6.711 ; 6.711 ; 6.711 ;
+; SW[4]      ; HEX0[0]     ; 5.783 ; 5.783 ; 5.783 ; 5.783 ;
+; SW[4]      ; HEX0[1]     ; 6.069 ; 6.069 ; 6.069 ; 6.069 ;
+; SW[4]      ; HEX0[2]     ; 5.984 ; 5.984 ; 5.984 ; 5.984 ;
+; SW[4]      ; HEX0[3]     ; 5.854 ; 5.854 ; 5.854 ; 5.854 ;
+; SW[4]      ; HEX0[4]     ; 5.780 ; 5.780 ; 5.780 ; 5.780 ;
+; SW[4]      ; HEX0[5]     ; 6.017 ; 6.017 ; 6.017 ; 6.017 ;
+; SW[4]      ; HEX0[6]     ; 5.745 ; 5.745 ; 5.745 ; 5.745 ;
+; SW[4]      ; HEX7[0]     ; 5.900 ;       ;       ; 5.900 ;
+; SW[4]      ; HEX7[3]     ; 5.870 ;       ;       ; 5.870 ;
+; SW[4]      ; HEX7[4]     ; 5.870 ;       ;       ; 5.870 ;
+; SW[4]      ; HEX7[5]     ; 5.776 ;       ;       ; 5.776 ;
+; SW[4]      ; LEDR[0]     ; 3.407 ; 3.407 ; 3.407 ; 3.407 ;
+; SW[4]      ; LEDR[1]     ; 4.831 ; 4.831 ; 4.831 ; 4.831 ;
+; SW[4]      ; LEDR[2]     ; 3.526 ; 3.526 ; 3.526 ; 3.526 ;
+; SW[4]      ; LEDR[3]     ; 3.504 ; 3.504 ; 3.504 ; 3.504 ;
+; SW[5]      ; HEX1[0]     ; 6.962 ; 6.962 ; 6.962 ; 6.962 ;
+; SW[5]      ; HEX1[1]     ; 6.968 ; 6.968 ; 6.968 ; 6.968 ;
+; SW[5]      ; HEX1[2]     ; 6.829 ; 6.829 ; 6.829 ; 6.829 ;
+; SW[5]      ; HEX1[3]     ; 6.810 ; 6.810 ; 6.810 ; 6.810 ;
+; SW[5]      ; HEX1[4]     ; 6.864 ; 6.864 ; 6.864 ; 6.864 ;
+; SW[5]      ; HEX1[5]     ; 6.843 ; 6.843 ; 6.843 ; 6.843 ;
+; SW[5]      ; HEX1[6]     ; 6.855 ; 6.855 ; 6.855 ; 6.855 ;
+; SW[5]      ; HEX4[0]     ; 5.312 ; 5.312 ; 5.312 ; 5.312 ;
+; SW[5]      ; HEX4[1]     ; 5.325 ; 5.325 ; 5.325 ; 5.325 ;
+; SW[5]      ; HEX4[2]     ;       ; 5.306 ; 5.306 ;       ;
+; SW[5]      ; HEX4[3]     ; 5.967 ; 5.967 ; 5.967 ; 5.967 ;
+; SW[5]      ; HEX4[4]     ; 5.502 ;       ;       ; 5.502 ;
+; SW[5]      ; HEX4[5]     ; 6.139 ;       ;       ; 6.139 ;
+; SW[5]      ; HEX4[6]     ; 5.213 ; 5.213 ; 5.213 ; 5.213 ;
+; SW[5]      ; LEDR[4]     ; 6.755 ; 6.755 ; 6.755 ; 6.755 ;
+; SW[5]      ; LEDR[5]     ; 6.247 ; 6.247 ; 6.247 ; 6.247 ;
+; SW[5]      ; LEDR[6]     ; 6.247 ; 6.247 ; 6.247 ; 6.247 ;
+; SW[5]      ; LEDR[7]     ; 6.403 ; 6.403 ; 6.403 ; 6.403 ;
+; SW[6]      ; HEX1[0]     ; 6.786 ; 6.786 ; 6.786 ; 6.786 ;
+; SW[6]      ; HEX1[1]     ; 6.792 ; 6.792 ; 6.792 ; 6.792 ;
+; SW[6]      ; HEX1[2]     ; 6.653 ; 6.653 ; 6.653 ; 6.653 ;
+; SW[6]      ; HEX1[3]     ; 6.634 ; 6.634 ; 6.634 ; 6.634 ;
+; SW[6]      ; HEX1[4]     ; 6.688 ; 6.688 ; 6.688 ; 6.688 ;
+; SW[6]      ; HEX1[5]     ; 6.667 ; 6.667 ; 6.667 ; 6.667 ;
+; SW[6]      ; HEX1[6]     ; 6.679 ; 6.679 ; 6.679 ; 6.679 ;
+; SW[6]      ; HEX4[0]     ; 5.137 ; 5.137 ; 5.137 ; 5.137 ;
+; SW[6]      ; HEX4[1]     ; 5.158 ; 5.158 ; 5.158 ; 5.158 ;
+; SW[6]      ; HEX4[2]     ; 5.135 ;       ;       ; 5.135 ;
+; SW[6]      ; HEX4[3]     ; 6.121 ; 6.121 ; 6.121 ; 6.121 ;
+; SW[6]      ; HEX4[4]     ;       ; 5.656 ; 5.656 ;       ;
+; SW[6]      ; HEX4[5]     ; 6.083 ; 6.083 ; 6.083 ; 6.083 ;
+; SW[6]      ; HEX4[6]     ; 5.157 ; 5.157 ; 5.157 ; 5.157 ;
+; SW[6]      ; LEDR[4]     ; 6.579 ; 6.579 ; 6.579 ; 6.579 ;
+; SW[6]      ; LEDR[5]     ; 6.317 ; 6.317 ; 6.317 ; 6.317 ;
+; SW[6]      ; LEDR[6]     ; 6.320 ; 6.320 ; 6.320 ; 6.320 ;
+; SW[6]      ; LEDR[7]     ; 6.344 ; 6.344 ; 6.344 ; 6.344 ;
+; SW[7]      ; HEX1[0]     ; 6.562 ; 6.562 ; 6.562 ; 6.562 ;
+; SW[7]      ; HEX1[1]     ; 6.571 ; 6.571 ; 6.571 ; 6.571 ;
+; SW[7]      ; HEX1[2]     ; 6.439 ; 6.439 ; 6.439 ; 6.439 ;
+; SW[7]      ; HEX1[3]     ; 6.413 ; 6.413 ; 6.413 ; 6.413 ;
+; SW[7]      ; HEX1[4]     ; 6.455 ; 6.455 ; 6.455 ; 6.455 ;
+; SW[7]      ; HEX1[5]     ; 6.448 ; 6.448 ; 6.448 ; 6.448 ;
+; SW[7]      ; HEX1[6]     ; 6.449 ; 6.449 ; 6.449 ; 6.449 ;
+; SW[7]      ; HEX4[0]     ; 5.113 ; 5.113 ; 5.113 ; 5.113 ;
+; SW[7]      ; HEX4[1]     ; 5.132 ;       ;       ; 5.132 ;
+; SW[7]      ; HEX4[2]     ; 5.112 ; 5.112 ; 5.112 ; 5.112 ;
+; SW[7]      ; HEX4[3]     ; 5.876 ; 5.876 ; 5.876 ; 5.876 ;
+; SW[7]      ; HEX4[4]     ; 5.409 ; 5.409 ; 5.409 ; 5.409 ;
+; SW[7]      ; HEX4[5]     ; 5.876 ; 5.876 ; 5.876 ; 5.876 ;
+; SW[7]      ; HEX4[6]     ; 4.949 ; 4.949 ; 4.949 ; 4.949 ;
+; SW[7]      ; LEDR[4]     ; 6.338 ; 6.338 ; 6.338 ; 6.338 ;
+; SW[7]      ; LEDR[5]     ; 6.022 ; 6.022 ; 6.022 ; 6.022 ;
+; SW[7]      ; LEDR[6]     ; 6.276 ; 6.276 ; 6.276 ; 6.276 ;
+; SW[7]      ; LEDR[7]     ; 6.272 ; 6.272 ; 6.272 ; 6.272 ;
+; SW[8]      ; HEX1[0]     ; 6.441 ; 6.441 ; 6.441 ; 6.441 ;
+; SW[8]      ; HEX1[1]     ; 6.450 ; 6.450 ; 6.450 ; 6.450 ;
+; SW[8]      ; HEX1[2]     ; 6.318 ; 6.318 ; 6.318 ; 6.318 ;
+; SW[8]      ; HEX1[3]     ; 6.292 ; 6.292 ; 6.292 ; 6.292 ;
+; SW[8]      ; HEX1[4]     ; 6.334 ; 6.334 ; 6.334 ; 6.334 ;
+; SW[8]      ; HEX1[5]     ; 6.327 ; 6.327 ; 6.327 ; 6.327 ;
+; SW[8]      ; HEX1[6]     ; 6.328 ; 6.328 ; 6.328 ; 6.328 ;
+; SW[8]      ; HEX4[0]     ; 5.135 ; 5.135 ; 5.135 ; 5.135 ;
+; SW[8]      ; HEX4[1]     ; 5.151 ; 5.151 ; 5.151 ; 5.151 ;
+; SW[8]      ; HEX4[2]     ; 5.126 ; 5.126 ; 5.126 ; 5.126 ;
+; SW[8]      ; HEX4[3]     ; 5.826 ; 5.826 ; 5.826 ; 5.826 ;
+; SW[8]      ; HEX4[4]     ;       ; 5.368 ; 5.368 ;       ;
+; SW[8]      ; HEX4[5]     ; 5.824 ; 5.824 ; 5.824 ; 5.824 ;
+; SW[8]      ; HEX4[6]     ; 4.889 ; 4.889 ; 4.889 ; 4.889 ;
+; SW[8]      ; LEDR[4]     ; 6.082 ; 6.082 ; 6.082 ; 6.082 ;
+; SW[8]      ; LEDR[5]     ; 5.912 ; 5.912 ; 5.912 ; 5.912 ;
+; SW[8]      ; LEDR[6]     ; 6.155 ; 6.155 ; 6.155 ; 6.155 ;
+; SW[8]      ; LEDR[7]     ; 6.125 ; 6.125 ; 6.125 ; 6.125 ;
+; SW[9]      ; HEX1[0]     ; 4.725 ; 4.725 ; 4.725 ; 4.725 ;
+; SW[9]      ; HEX1[1]     ; 4.734 ; 4.734 ; 4.734 ; 4.734 ;
+; SW[9]      ; HEX1[2]     ; 4.595 ; 4.595 ; 4.595 ; 4.595 ;
+; SW[9]      ; HEX1[3]     ; 4.578 ; 4.578 ; 4.578 ; 4.578 ;
+; SW[9]      ; HEX1[4]     ; 4.607 ; 4.607 ; 4.607 ; 4.607 ;
+; SW[9]      ; HEX1[5]     ; 4.604 ; 4.604 ; 4.604 ; 4.604 ;
+; SW[9]      ; HEX1[6]     ; 4.603 ; 4.603 ; 4.603 ; 4.603 ;
+; SW[9]      ; HEX5[0]     ; 5.152 ;       ;       ; 5.152 ;
+; SW[9]      ; HEX5[3]     ; 5.024 ;       ;       ; 5.024 ;
+; SW[9]      ; HEX5[4]     ; 5.004 ;       ;       ; 5.004 ;
+; SW[9]      ; HEX5[5]     ; 5.004 ;       ;       ; 5.004 ;
+; SW[9]      ; LEDR[4]     ; 4.379 ; 4.379 ; 4.379 ; 4.379 ;
+; SW[9]      ; LEDR[5]     ; 4.447 ; 4.447 ; 4.447 ; 4.447 ;
+; SW[9]      ; LEDR[6]     ; 4.384 ; 4.384 ; 4.384 ; 4.384 ;
+; SW[9]      ; LEDR[7]     ; 4.345 ; 4.345 ; 4.345 ; 4.345 ;
+; SW[17]     ; LEDG[0]     ; 5.952 ;       ;       ; 5.952 ;
++------------+-------------+-------+-------+-------+-------+
+
+
++----------------------------------------------------------+
+; Minimum Propagation Delay                                ;
++------------+-------------+-------+-------+-------+-------+
+; Input Port ; Output Port ; RR    ; RF    ; FR    ; FF    ;
++------------+-------------+-------+-------+-------+-------+
+; KEY[3]     ; HEX0[0]     ; 6.483 ; 6.483 ; 6.483 ; 6.483 ;
+; KEY[3]     ; HEX0[1]     ; 6.765 ; 6.765 ; 6.765 ; 6.765 ;
+; KEY[3]     ; HEX0[2]     ; 6.681 ; 6.775 ; 6.775 ; 6.681 ;
+; KEY[3]     ; HEX0[3]     ; 6.545 ; 6.545 ; 6.545 ; 6.545 ;
+; KEY[3]     ; HEX0[4]     ; 6.598 ; 6.478 ; 6.478 ; 6.598 ;
+; KEY[3]     ; HEX0[5]     ; 6.806 ; 6.717 ; 6.717 ; 6.806 ;
+; KEY[3]     ; HEX0[6]     ; 6.437 ; 6.437 ; 6.437 ; 6.437 ;
+; KEY[3]     ; HEX1[0]     ; 5.689 ; 5.689 ; 5.689 ; 5.689 ;
+; KEY[3]     ; HEX1[1]     ; 5.697 ; 5.697 ; 5.697 ; 5.697 ;
+; KEY[3]     ; HEX1[2]     ; 5.558 ; 5.558 ; 5.558 ; 5.558 ;
+; KEY[3]     ; HEX1[3]     ; 5.539 ; 5.539 ; 5.539 ; 5.539 ;
+; KEY[3]     ; HEX1[4]     ; 5.713 ; 5.584 ; 5.584 ; 5.713 ;
+; KEY[3]     ; HEX1[5]     ; 5.567 ; 5.567 ; 5.567 ; 5.567 ;
+; KEY[3]     ; HEX1[6]     ; 5.578 ; 5.578 ; 5.578 ; 5.578 ;
+; KEY[3]     ; HEX2[1]     ; 4.793 ;       ;       ; 4.793 ;
+; KEY[3]     ; HEX2[2]     ; 4.833 ;       ;       ; 4.833 ;
+; KEY[3]     ; HEX3[0]     ; 4.797 ;       ;       ; 4.797 ;
+; KEY[3]     ; HEX3[1]     ; 4.780 ;       ;       ; 4.780 ;
+; KEY[3]     ; HEX3[3]     ; 4.780 ;       ;       ; 4.780 ;
+; KEY[3]     ; HEX3[4]     ; 4.780 ;       ;       ; 4.780 ;
+; KEY[3]     ; HEX3[6]     ; 4.745 ;       ;       ; 4.745 ;
+; KEY[3]     ; HEX4[0]     ; 7.019 ;       ;       ; 7.019 ;
+; KEY[3]     ; HEX4[1]     ; 7.050 ;       ;       ; 7.050 ;
+; KEY[3]     ; HEX4[2]     ;       ; 7.047 ; 7.047 ;       ;
+; KEY[3]     ; HEX4[3]     ; 7.720 ;       ;       ; 7.720 ;
+; KEY[3]     ; HEX4[4]     ; 7.250 ;       ;       ; 7.250 ;
+; KEY[3]     ; HEX4[5]     ;       ; 7.906 ; 7.906 ;       ;
+; KEY[3]     ; HEX4[6]     ; 6.977 ;       ;       ; 6.977 ;
+; KEY[3]     ; HEX5[0]     ; 6.278 ;       ;       ; 6.278 ;
+; KEY[3]     ; HEX5[3]     ; 6.150 ;       ;       ; 6.150 ;
+; KEY[3]     ; HEX5[4]     ; 6.130 ;       ;       ; 6.130 ;
+; KEY[3]     ; HEX5[5]     ; 6.130 ;       ;       ; 6.130 ;
+; KEY[3]     ; HEX6[0]     ; 6.679 ;       ;       ; 6.679 ;
+; KEY[3]     ; HEX6[1]     ; 7.932 ;       ;       ; 7.932 ;
+; KEY[3]     ; HEX6[2]     ; 7.246 ;       ;       ; 7.246 ;
+; KEY[3]     ; HEX6[3]     ; 7.391 ;       ;       ; 7.391 ;
+; KEY[3]     ; HEX6[4]     ; 6.395 ;       ;       ; 6.395 ;
+; KEY[3]     ; HEX6[5]     ; 7.914 ;       ;       ; 7.914 ;
+; KEY[3]     ; HEX6[6]     ;       ; 6.458 ; 6.458 ;       ;
+; KEY[3]     ; HEX7[0]     ; 8.226 ;       ;       ; 8.226 ;
+; KEY[3]     ; HEX7[3]     ; 8.196 ;       ;       ; 8.196 ;
+; KEY[3]     ; HEX7[4]     ; 8.196 ;       ;       ; 8.196 ;
+; KEY[3]     ; HEX7[5]     ; 8.102 ;       ;       ; 8.102 ;
+; SW[0]      ; HEX0[0]     ; 5.644 ; 5.644 ; 5.644 ; 5.644 ;
+; SW[0]      ; HEX0[1]     ; 5.931 ; 5.931 ; 5.931 ; 5.931 ;
+; SW[0]      ; HEX0[2]     ; 5.846 ; 5.846 ; 5.846 ; 5.846 ;
+; SW[0]      ; HEX0[3]     ; 5.716 ; 5.716 ; 5.716 ; 5.716 ;
+; SW[0]      ; HEX0[4]     ; 5.638 ; 5.638 ; 5.638 ; 5.638 ;
+; SW[0]      ; HEX0[5]     ; 5.877 ; 5.877 ; 5.877 ; 5.877 ;
+; SW[0]      ; HEX0[6]     ; 5.606 ; 5.606 ; 5.606 ; 5.606 ;
+; SW[0]      ; HEX6[0]     ; 4.268 ; 4.268 ; 4.268 ; 4.268 ;
+; SW[0]      ; HEX6[1]     ; 5.518 ; 5.518 ; 5.518 ; 5.518 ;
+; SW[0]      ; HEX6[2]     ;       ; 4.836 ; 4.836 ;       ;
+; SW[0]      ; HEX6[3]     ; 4.975 ; 4.975 ; 4.975 ; 4.975 ;
+; SW[0]      ; HEX6[4]     ; 3.980 ;       ;       ; 3.980 ;
+; SW[0]      ; HEX6[5]     ; 5.510 ;       ;       ; 5.510 ;
+; SW[0]      ; HEX6[6]     ; 4.049 ; 4.049 ; 4.049 ; 4.049 ;
+; SW[0]      ; LEDR[0]     ; 5.101 ; 5.101 ; 5.101 ; 5.101 ;
+; SW[0]      ; LEDR[1]     ; 4.788 ; 4.788 ; 4.788 ; 4.788 ;
+; SW[0]      ; LEDR[2]     ; 5.008 ; 5.008 ; 5.008 ; 5.008 ;
+; SW[0]      ; LEDR[3]     ; 4.906 ; 4.906 ; 4.906 ; 4.906 ;
+; SW[1]      ; HEX0[0]     ; 5.472 ; 5.472 ; 5.472 ; 5.472 ;
+; SW[1]      ; HEX0[1]     ; 5.759 ; 5.759 ; 5.759 ; 5.759 ;
+; SW[1]      ; HEX0[2]     ; 5.676 ; 5.676 ; 5.676 ; 5.676 ;
+; SW[1]      ; HEX0[3]     ; 5.547 ; 5.547 ; 5.547 ; 5.547 ;
+; SW[1]      ; HEX0[4]     ; 5.468 ; 5.468 ; 5.468 ; 5.468 ;
+; SW[1]      ; HEX0[5]     ; 5.705 ; 5.705 ; 5.705 ; 5.705 ;
+; SW[1]      ; HEX0[6]     ; 5.437 ; 5.437 ; 5.437 ; 5.437 ;
+; SW[1]      ; HEX6[0]     ; 4.192 ; 4.192 ; 4.192 ; 4.192 ;
+; SW[1]      ; HEX6[1]     ; 5.443 ; 5.443 ; 5.443 ; 5.443 ;
+; SW[1]      ; HEX6[2]     ; 4.758 ;       ;       ; 4.758 ;
+; SW[1]      ; HEX6[3]     ; 4.901 ; 4.901 ; 4.901 ; 4.901 ;
+; SW[1]      ; HEX6[4]     ;       ; 3.902 ; 3.902 ;       ;
+; SW[1]      ; HEX6[5]     ; 5.431 ; 5.431 ; 5.431 ; 5.431 ;
+; SW[1]      ; HEX6[6]     ; 3.972 ; 3.972 ; 3.972 ; 3.972 ;
+; SW[1]      ; LEDR[0]     ; 4.921 ; 4.921 ; 4.921 ; 4.921 ;
+; SW[1]      ; LEDR[1]     ; 4.909 ; 4.909 ; 4.909 ; 4.909 ;
+; SW[1]      ; LEDR[2]     ; 4.624 ; 4.624 ; 4.624 ; 4.624 ;
+; SW[1]      ; LEDR[3]     ; 5.086 ; 5.086 ; 5.086 ; 5.086 ;
+; SW[2]      ; HEX0[0]     ; 5.344 ; 5.344 ; 5.344 ; 5.344 ;
+; SW[2]      ; HEX0[1]     ; 5.631 ; 5.631 ; 5.631 ; 5.631 ;
+; SW[2]      ; HEX0[2]     ; 5.546 ; 5.546 ; 5.546 ; 5.546 ;
+; SW[2]      ; HEX0[3]     ; 5.416 ; 5.416 ; 5.416 ; 5.416 ;
+; SW[2]      ; HEX0[4]     ; 5.338 ; 5.338 ; 5.338 ; 5.338 ;
+; SW[2]      ; HEX0[5]     ; 5.577 ; 5.577 ; 5.577 ; 5.577 ;
+; SW[2]      ; HEX0[6]     ; 5.306 ; 5.306 ; 5.306 ; 5.306 ;
+; SW[2]      ; HEX6[0]     ; 4.281 ; 4.281 ; 4.281 ; 4.281 ;
+; SW[2]      ; HEX6[1]     ; 5.538 ;       ;       ; 5.538 ;
+; SW[2]      ; HEX6[2]     ; 4.860 ; 4.860 ; 4.860 ; 4.860 ;
+; SW[2]      ; HEX6[3]     ; 4.991 ; 4.991 ; 4.991 ; 4.991 ;
+; SW[2]      ; HEX6[4]     ; 3.992 ; 3.992 ; 3.992 ; 3.992 ;
+; SW[2]      ; HEX6[5]     ; 5.532 ; 5.532 ; 5.532 ; 5.532 ;
+; SW[2]      ; HEX6[6]     ; 4.069 ; 4.069 ; 4.069 ; 4.069 ;
+; SW[2]      ; LEDR[0]     ; 5.086 ; 5.086 ; 5.086 ; 5.086 ;
+; SW[2]      ; LEDR[1]     ; 4.397 ; 4.397 ; 4.397 ; 4.397 ;
+; SW[2]      ; LEDR[2]     ; 4.787 ; 4.787 ; 4.787 ; 4.787 ;
+; SW[2]      ; LEDR[3]     ; 4.489 ; 4.489 ; 4.489 ; 4.489 ;
+; SW[3]      ; HEX0[0]     ; 6.150 ; 6.150 ; 6.150 ; 6.150 ;
+; SW[3]      ; HEX0[1]     ; 6.432 ; 6.432 ; 6.432 ; 6.432 ;
+; SW[3]      ; HEX0[2]     ; 6.348 ; 6.348 ; 6.348 ; 6.348 ;
+; SW[3]      ; HEX0[3]     ; 6.212 ; 6.212 ; 6.212 ; 6.212 ;
+; SW[3]      ; HEX0[4]     ; 6.145 ; 6.145 ; 6.145 ; 6.145 ;
+; SW[3]      ; HEX0[5]     ; 6.384 ; 6.384 ; 6.384 ; 6.384 ;
+; SW[3]      ; HEX0[6]     ; 6.104 ; 6.104 ; 6.104 ; 6.104 ;
+; SW[3]      ; HEX6[0]     ; 5.574 ; 5.574 ; 5.574 ; 5.574 ;
+; SW[3]      ; HEX6[1]     ; 6.819 ; 6.819 ; 6.819 ; 6.819 ;
+; SW[3]      ; HEX6[2]     ; 6.133 ; 6.133 ; 6.133 ; 6.133 ;
+; SW[3]      ; HEX6[3]     ; 6.277 ; 6.277 ; 6.277 ; 6.277 ;
+; SW[3]      ; HEX6[4]     ;       ; 5.278 ; 5.278 ;       ;
+; SW[3]      ; HEX6[5]     ; 6.806 ; 6.806 ; 6.806 ; 6.806 ;
+; SW[3]      ; HEX6[6]     ; 5.346 ; 5.346 ; 5.346 ; 5.346 ;
+; SW[3]      ; LEDR[0]     ; 5.552 ; 5.552 ; 5.552 ; 5.552 ;
+; SW[3]      ; LEDR[1]     ; 5.502 ; 5.502 ; 5.502 ; 5.502 ;
+; SW[3]      ; LEDR[2]     ; 5.395 ; 5.395 ; 5.395 ; 5.395 ;
+; SW[3]      ; LEDR[3]     ; 5.947 ; 5.947 ; 5.947 ; 5.947 ;
+; SW[4]      ; HEX0[0]     ; 4.130 ; 4.130 ; 4.130 ; 4.130 ;
+; SW[4]      ; HEX0[1]     ; 4.412 ; 4.412 ; 4.412 ; 4.412 ;
+; SW[4]      ; HEX0[2]     ; 4.328 ; 4.328 ; 4.328 ; 4.328 ;
+; SW[4]      ; HEX0[3]     ; 4.192 ; 4.192 ; 4.192 ; 4.192 ;
+; SW[4]      ; HEX0[4]     ; 4.125 ; 4.125 ; 4.125 ; 4.125 ;
+; SW[4]      ; HEX0[5]     ; 4.364 ; 4.364 ; 4.364 ; 4.364 ;
+; SW[4]      ; HEX0[6]     ; 4.084 ; 4.084 ; 4.084 ; 4.084 ;
+; SW[4]      ; HEX7[0]     ; 5.900 ;       ;       ; 5.900 ;
+; SW[4]      ; HEX7[3]     ; 5.870 ;       ;       ; 5.870 ;
+; SW[4]      ; HEX7[4]     ; 5.870 ;       ;       ; 5.870 ;
+; SW[4]      ; HEX7[5]     ; 5.776 ;       ;       ; 5.776 ;
+; SW[4]      ; LEDR[0]     ; 3.407 ; 3.407 ; 3.407 ; 3.407 ;
+; SW[4]      ; LEDR[1]     ; 4.831 ; 4.831 ; 4.831 ; 4.831 ;
+; SW[4]      ; LEDR[2]     ; 3.526 ; 3.526 ; 3.526 ; 3.526 ;
+; SW[4]      ; LEDR[3]     ; 3.504 ; 3.504 ; 3.504 ; 3.504 ;
+; SW[5]      ; HEX1[0]     ; 5.267 ; 5.267 ; 5.267 ; 5.267 ;
+; SW[5]      ; HEX1[1]     ; 5.275 ; 5.275 ; 5.275 ; 5.275 ;
+; SW[5]      ; HEX1[2]     ; 5.136 ; 5.136 ; 5.136 ; 5.136 ;
+; SW[5]      ; HEX1[3]     ; 5.117 ; 5.117 ; 5.117 ; 5.117 ;
+; SW[5]      ; HEX1[4]     ; 5.162 ; 5.162 ; 5.162 ; 5.162 ;
+; SW[5]      ; HEX1[5]     ; 5.145 ; 5.145 ; 5.145 ; 5.145 ;
+; SW[5]      ; HEX1[6]     ; 5.156 ; 5.156 ; 5.156 ; 5.156 ;
+; SW[5]      ; HEX4[0]     ; 5.312 ; 5.312 ; 5.312 ; 5.312 ;
+; SW[5]      ; HEX4[1]     ; 5.325 ; 5.325 ; 5.325 ; 5.325 ;
+; SW[5]      ; HEX4[2]     ;       ; 5.306 ; 5.306 ;       ;
+; SW[5]      ; HEX4[3]     ; 5.967 ; 5.967 ; 5.967 ; 5.967 ;
+; SW[5]      ; HEX4[4]     ; 5.502 ;       ;       ; 5.502 ;
+; SW[5]      ; HEX4[5]     ; 6.139 ;       ;       ; 6.139 ;
+; SW[5]      ; HEX4[6]     ; 5.213 ; 5.213 ; 5.213 ; 5.213 ;
+; SW[5]      ; LEDR[4]     ; 5.228 ; 5.228 ; 5.228 ; 5.228 ;
+; SW[5]      ; LEDR[5]     ; 5.002 ; 5.002 ; 5.002 ; 5.002 ;
+; SW[5]      ; LEDR[6]     ; 5.281 ; 5.281 ; 5.281 ; 5.281 ;
+; SW[5]      ; LEDR[7]     ; 5.081 ; 5.081 ; 5.081 ; 5.081 ;
+; SW[6]      ; HEX1[0]     ; 5.047 ; 5.047 ; 5.047 ; 5.047 ;
+; SW[6]      ; HEX1[1]     ; 5.053 ; 5.053 ; 5.053 ; 5.053 ;
+; SW[6]      ; HEX1[2]     ; 4.914 ; 4.914 ; 4.914 ; 4.914 ;
+; SW[6]      ; HEX1[3]     ; 4.895 ; 4.895 ; 4.895 ; 4.895 ;
+; SW[6]      ; HEX1[4]     ; 4.949 ; 4.949 ; 4.949 ; 4.949 ;
+; SW[6]      ; HEX1[5]     ; 4.928 ; 4.928 ; 4.928 ; 4.928 ;
+; SW[6]      ; HEX1[6]     ; 4.940 ; 4.940 ; 4.940 ; 4.940 ;
+; SW[6]      ; HEX4[0]     ; 5.137 ; 5.137 ; 5.137 ; 5.137 ;
+; SW[6]      ; HEX4[1]     ; 5.158 ; 5.158 ; 5.158 ; 5.158 ;
+; SW[6]      ; HEX4[2]     ; 5.135 ;       ;       ; 5.135 ;
+; SW[6]      ; HEX4[3]     ; 6.121 ; 6.121 ; 6.121 ; 6.121 ;
+; SW[6]      ; HEX4[4]     ;       ; 5.656 ; 5.656 ;       ;
+; SW[6]      ; HEX4[5]     ; 6.083 ; 6.083 ; 6.083 ; 6.083 ;
+; SW[6]      ; HEX4[6]     ; 5.157 ; 5.157 ; 5.157 ; 5.157 ;
+; SW[6]      ; LEDR[4]     ; 4.836 ; 4.836 ; 4.836 ; 4.836 ;
+; SW[6]      ; LEDR[5]     ; 5.241 ; 5.241 ; 5.241 ; 5.241 ;
+; SW[6]      ; LEDR[6]     ; 4.960 ; 4.960 ; 4.960 ; 4.960 ;
+; SW[6]      ; LEDR[7]     ; 5.249 ; 5.249 ; 5.249 ; 5.249 ;
+; SW[7]      ; HEX1[0]     ; 5.172 ; 5.172 ; 5.172 ; 5.172 ;
+; SW[7]      ; HEX1[1]     ; 5.180 ; 5.180 ; 5.180 ; 5.180 ;
+; SW[7]      ; HEX1[2]     ; 5.041 ; 5.041 ; 5.041 ; 5.041 ;
+; SW[7]      ; HEX1[3]     ; 5.022 ; 5.022 ; 5.022 ; 5.022 ;
+; SW[7]      ; HEX1[4]     ; 5.067 ; 5.067 ; 5.067 ; 5.067 ;
+; SW[7]      ; HEX1[5]     ; 5.050 ; 5.050 ; 5.050 ; 5.050 ;
+; SW[7]      ; HEX1[6]     ; 5.061 ; 5.061 ; 5.061 ; 5.061 ;
+; SW[7]      ; HEX4[0]     ; 5.113 ; 5.113 ; 5.113 ; 5.113 ;
+; SW[7]      ; HEX4[1]     ; 5.132 ;       ;       ; 5.132 ;
+; SW[7]      ; HEX4[2]     ; 5.112 ; 5.112 ; 5.112 ; 5.112 ;
+; SW[7]      ; HEX4[3]     ; 5.876 ; 5.876 ; 5.876 ; 5.876 ;
+; SW[7]      ; HEX4[4]     ; 5.409 ; 5.409 ; 5.409 ; 5.409 ;
+; SW[7]      ; HEX4[5]     ; 5.876 ; 5.876 ; 5.876 ; 5.876 ;
+; SW[7]      ; HEX4[6]     ; 4.949 ; 4.949 ; 4.949 ; 4.949 ;
+; SW[7]      ; LEDR[4]     ; 5.584 ; 5.584 ; 5.584 ; 5.584 ;
+; SW[7]      ; LEDR[5]     ; 5.011 ; 5.011 ; 5.011 ; 5.011 ;
+; SW[7]      ; LEDR[6]     ; 5.251 ; 5.251 ; 5.251 ; 5.251 ;
+; SW[7]      ; LEDR[7]     ; 4.987 ; 4.987 ; 4.987 ; 4.987 ;
+; SW[8]      ; HEX1[0]     ; 5.151 ; 5.151 ; 5.151 ; 5.151 ;
+; SW[8]      ; HEX1[1]     ; 5.157 ; 5.157 ; 5.157 ; 5.157 ;
+; SW[8]      ; HEX1[2]     ; 5.018 ; 5.018 ; 5.018 ; 5.018 ;
+; SW[8]      ; HEX1[3]     ; 4.999 ; 4.999 ; 4.999 ; 4.999 ;
+; SW[8]      ; HEX1[4]     ; 5.053 ; 5.053 ; 5.053 ; 5.053 ;
+; SW[8]      ; HEX1[5]     ; 5.032 ; 5.032 ; 5.032 ; 5.032 ;
+; SW[8]      ; HEX1[6]     ; 5.044 ; 5.044 ; 5.044 ; 5.044 ;
+; SW[8]      ; HEX4[0]     ; 5.135 ; 5.135 ; 5.135 ; 5.135 ;
+; SW[8]      ; HEX4[1]     ; 5.151 ; 5.151 ; 5.151 ; 5.151 ;
+; SW[8]      ; HEX4[2]     ; 5.126 ; 5.126 ; 5.126 ; 5.126 ;
+; SW[8]      ; HEX4[3]     ; 5.826 ; 5.826 ; 5.826 ; 5.826 ;
+; SW[8]      ; HEX4[4]     ;       ; 5.368 ; 5.368 ;       ;
+; SW[8]      ; HEX4[5]     ; 5.824 ; 5.824 ; 5.824 ; 5.824 ;
+; SW[8]      ; HEX4[6]     ; 4.889 ; 4.889 ; 4.889 ; 4.889 ;
+; SW[8]      ; LEDR[4]     ; 4.944 ; 4.944 ; 4.944 ; 4.944 ;
+; SW[8]      ; LEDR[5]     ; 5.183 ; 5.183 ; 5.183 ; 5.183 ;
+; SW[8]      ; LEDR[6]     ; 4.771 ; 4.771 ; 4.771 ; 4.771 ;
+; SW[8]      ; LEDR[7]     ; 5.551 ; 5.551 ; 5.551 ; 5.551 ;
+; SW[9]      ; HEX1[0]     ; 4.539 ; 4.539 ; 4.539 ; 4.539 ;
+; SW[9]      ; HEX1[1]     ; 4.547 ; 4.547 ; 4.547 ; 4.547 ;
+; SW[9]      ; HEX1[2]     ; 4.408 ; 4.408 ; 4.408 ; 4.408 ;
+; SW[9]      ; HEX1[3]     ; 4.389 ; 4.389 ; 4.389 ; 4.389 ;
+; SW[9]      ; HEX1[4]     ; 4.434 ; 4.434 ; 4.434 ; 4.434 ;
+; SW[9]      ; HEX1[5]     ; 4.417 ; 4.417 ; 4.417 ; 4.417 ;
+; SW[9]      ; HEX1[6]     ; 4.428 ; 4.428 ; 4.428 ; 4.428 ;
+; SW[9]      ; HEX5[0]     ; 5.152 ;       ;       ; 5.152 ;
+; SW[9]      ; HEX5[3]     ; 5.024 ;       ;       ; 5.024 ;
+; SW[9]      ; HEX5[4]     ; 5.004 ;       ;       ; 5.004 ;
+; SW[9]      ; HEX5[5]     ; 5.004 ;       ;       ; 5.004 ;
+; SW[9]      ; LEDR[4]     ; 4.379 ; 4.379 ; 4.379 ; 4.379 ;
+; SW[9]      ; LEDR[5]     ; 4.447 ; 4.447 ; 4.447 ; 4.447 ;
+; SW[9]      ; LEDR[6]     ; 4.384 ; 4.384 ; 4.384 ; 4.384 ;
+; SW[9]      ; LEDR[7]     ; 4.345 ; 4.345 ; 4.345 ; 4.345 ;
+; SW[17]     ; LEDG[0]     ; 5.952 ;       ;       ; 5.952 ;
++------------+-------------+-------+-------+-------+-------+
+
+
++----------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                        ;
++------------------+-------+------+----------+---------+---------------------+
+; Clock            ; Setup ; Hold ; Recovery ; Removal ; Minimum Pulse Width ;
++------------------+-------+------+----------+---------+---------------------+
+; Worst-case Slack ; N/A   ; N/A  ; N/A      ; N/A     ; -1.222              ;
+;  KEY[0]          ; N/A   ; N/A  ; N/A      ; N/A     ; -1.222              ;
+; Design-wide TNS  ; 0.0   ; 0.0  ; 0.0      ; 0.0     ; -129.222            ;
+;  KEY[0]          ; N/A   ; N/A  ; N/A      ; N/A     ; -129.222            ;
++------------------+-------+------+----------+---------+---------------------+
+
+
++-----------------------------------------------------------------------+
+; Setup Times                                                           ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; SW[*]     ; KEY[0]     ; 7.587 ; 7.587 ; Fall       ; KEY[0]          ;
+;  SW[0]    ; KEY[0]     ; 3.257 ; 3.257 ; Fall       ; KEY[0]          ;
+;  SW[1]    ; KEY[0]     ; 3.144 ; 3.144 ; Fall       ; KEY[0]          ;
+;  SW[2]    ; KEY[0]     ; 2.554 ; 2.554 ; Fall       ; KEY[0]          ;
+;  SW[3]    ; KEY[0]     ; 4.951 ; 4.951 ; Fall       ; KEY[0]          ;
+;  SW[4]    ; KEY[0]     ; 3.442 ; 3.442 ; Fall       ; KEY[0]          ;
+;  SW[10]   ; KEY[0]     ; 2.474 ; 2.474 ; Fall       ; KEY[0]          ;
+;  SW[11]   ; KEY[0]     ; 2.034 ; 2.034 ; Fall       ; KEY[0]          ;
+;  SW[12]   ; KEY[0]     ; 1.894 ; 1.894 ; Fall       ; KEY[0]          ;
+;  SW[13]   ; KEY[0]     ; 6.476 ; 6.476 ; Fall       ; KEY[0]          ;
+;  SW[17]   ; KEY[0]     ; 7.587 ; 7.587 ; Fall       ; KEY[0]          ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Hold Times                                                              ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; SW[*]     ; KEY[0]     ; -0.264 ; -0.264 ; Fall       ; KEY[0]          ;
+;  SW[0]    ; KEY[0]     ; -0.545 ; -0.545 ; Fall       ; KEY[0]          ;
+;  SW[1]    ; KEY[0]     ; -0.354 ; -0.354 ; Fall       ; KEY[0]          ;
+;  SW[2]    ; KEY[0]     ; -0.264 ; -0.264 ; Fall       ; KEY[0]          ;
+;  SW[3]    ; KEY[0]     ; -1.071 ; -1.071 ; Fall       ; KEY[0]          ;
+;  SW[4]    ; KEY[0]     ; -0.904 ; -0.904 ; Fall       ; KEY[0]          ;
+;  SW[10]   ; KEY[0]     ; -0.397 ; -0.397 ; Fall       ; KEY[0]          ;
+;  SW[11]   ; KEY[0]     ; -0.431 ; -0.431 ; Fall       ; KEY[0]          ;
+;  SW[12]   ; KEY[0]     ; -0.479 ; -0.479 ; Fall       ; KEY[0]          ;
+;  SW[13]   ; KEY[0]     ; -2.879 ; -2.879 ; Fall       ; KEY[0]          ;
+;  SW[17]   ; KEY[0]     ; -3.333 ; -3.333 ; Fall       ; KEY[0]          ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Clock to Output Times                                                   ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; LEDG[*]   ; KEY[0]     ; 9.923  ; 9.923  ; Rise       ; KEY[0]          ;
+;  LEDG[8]  ; KEY[0]     ; 9.923  ; 9.923  ; Rise       ; KEY[0]          ;
+; HEX0[*]   ; KEY[0]     ; 16.887 ; 16.887 ; Fall       ; KEY[0]          ;
+;  HEX0[0]  ; KEY[0]     ; 16.160 ; 16.160 ; Fall       ; KEY[0]          ;
+;  HEX0[1]  ; KEY[0]     ; 16.887 ; 16.887 ; Fall       ; KEY[0]          ;
+;  HEX0[2]  ; KEY[0]     ; 16.749 ; 16.749 ; Fall       ; KEY[0]          ;
+;  HEX0[3]  ; KEY[0]     ; 16.342 ; 16.342 ; Fall       ; KEY[0]          ;
+;  HEX0[4]  ; KEY[0]     ; 16.163 ; 16.163 ; Fall       ; KEY[0]          ;
+;  HEX0[5]  ; KEY[0]     ; 16.807 ; 16.807 ; Fall       ; KEY[0]          ;
+;  HEX0[6]  ; KEY[0]     ; 16.073 ; 16.073 ; Fall       ; KEY[0]          ;
+; HEX1[*]   ; KEY[0]     ; 14.825 ; 14.825 ; Fall       ; KEY[0]          ;
+;  HEX1[0]  ; KEY[0]     ; 14.781 ; 14.781 ; Fall       ; KEY[0]          ;
+;  HEX1[1]  ; KEY[0]     ; 14.825 ; 14.825 ; Fall       ; KEY[0]          ;
+;  HEX1[2]  ; KEY[0]     ; 14.641 ; 14.641 ; Fall       ; KEY[0]          ;
+;  HEX1[3]  ; KEY[0]     ; 14.617 ; 14.617 ; Fall       ; KEY[0]          ;
+;  HEX1[4]  ; KEY[0]     ; 14.662 ; 14.662 ; Fall       ; KEY[0]          ;
+;  HEX1[5]  ; KEY[0]     ; 14.655 ; 14.655 ; Fall       ; KEY[0]          ;
+;  HEX1[6]  ; KEY[0]     ; 14.653 ; 14.653 ; Fall       ; KEY[0]          ;
+; LEDG[*]   ; KEY[0]     ; 9.923  ; 9.923  ; Fall       ; KEY[0]          ;
+;  LEDG[8]  ; KEY[0]     ; 9.923  ; 9.923  ; Fall       ; KEY[0]          ;
+; LEDR[*]   ; KEY[0]     ; 14.268 ; 14.268 ; Fall       ; KEY[0]          ;
+;  LEDR[0]  ; KEY[0]     ; 13.265 ; 13.265 ; Fall       ; KEY[0]          ;
+;  LEDR[1]  ; KEY[0]     ; 14.227 ; 14.227 ; Fall       ; KEY[0]          ;
+;  LEDR[2]  ; KEY[0]     ; 12.469 ; 12.469 ; Fall       ; KEY[0]          ;
+;  LEDR[3]  ; KEY[0]     ; 14.268 ; 14.268 ; Fall       ; KEY[0]          ;
+;  LEDR[4]  ; KEY[0]     ; 13.558 ; 13.558 ; Fall       ; KEY[0]          ;
+;  LEDR[5]  ; KEY[0]     ; 13.815 ; 13.815 ; Fall       ; KEY[0]          ;
+;  LEDR[6]  ; KEY[0]     ; 12.560 ; 12.560 ; Fall       ; KEY[0]          ;
+;  LEDR[7]  ; KEY[0]     ; 12.882 ; 12.882 ; Fall       ; KEY[0]          ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Minimum Clock to Output Times                                         ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; LEDG[*]   ; KEY[0]     ; 5.718 ; 5.718 ; Rise       ; KEY[0]          ;
+;  LEDG[8]  ; KEY[0]     ; 5.718 ; 5.718 ; Rise       ; KEY[0]          ;
+; HEX0[*]   ; KEY[0]     ; 5.835 ; 5.835 ; Fall       ; KEY[0]          ;
+;  HEX0[0]  ; KEY[0]     ; 5.870 ; 5.870 ; Fall       ; KEY[0]          ;
+;  HEX0[1]  ; KEY[0]     ; 6.157 ; 6.157 ; Fall       ; KEY[0]          ;
+;  HEX0[2]  ; KEY[0]     ; 6.074 ; 6.074 ; Fall       ; KEY[0]          ;
+;  HEX0[3]  ; KEY[0]     ; 5.945 ; 5.945 ; Fall       ; KEY[0]          ;
+;  HEX0[4]  ; KEY[0]     ; 5.866 ; 5.866 ; Fall       ; KEY[0]          ;
+;  HEX0[5]  ; KEY[0]     ; 6.103 ; 6.103 ; Fall       ; KEY[0]          ;
+;  HEX0[6]  ; KEY[0]     ; 5.835 ; 5.835 ; Fall       ; KEY[0]          ;
+; HEX1[*]   ; KEY[0]     ; 5.081 ; 5.081 ; Fall       ; KEY[0]          ;
+;  HEX1[0]  ; KEY[0]     ; 5.231 ; 5.231 ; Fall       ; KEY[0]          ;
+;  HEX1[1]  ; KEY[0]     ; 5.239 ; 5.239 ; Fall       ; KEY[0]          ;
+;  HEX1[2]  ; KEY[0]     ; 5.100 ; 5.100 ; Fall       ; KEY[0]          ;
+;  HEX1[3]  ; KEY[0]     ; 5.081 ; 5.081 ; Fall       ; KEY[0]          ;
+;  HEX1[4]  ; KEY[0]     ; 5.121 ; 5.121 ; Fall       ; KEY[0]          ;
+;  HEX1[5]  ; KEY[0]     ; 5.109 ; 5.109 ; Fall       ; KEY[0]          ;
+;  HEX1[6]  ; KEY[0]     ; 5.117 ; 5.117 ; Fall       ; KEY[0]          ;
+; LEDG[*]   ; KEY[0]     ; 5.718 ; 5.718 ; Fall       ; KEY[0]          ;
+;  LEDG[8]  ; KEY[0]     ; 5.718 ; 5.718 ; Fall       ; KEY[0]          ;
+; LEDR[*]   ; KEY[0]     ; 4.877 ; 4.877 ; Fall       ; KEY[0]          ;
+;  LEDR[0]  ; KEY[0]     ; 5.375 ; 5.375 ; Fall       ; KEY[0]          ;
+;  LEDR[1]  ; KEY[0]     ; 5.146 ; 5.146 ; Fall       ; KEY[0]          ;
+;  LEDR[2]  ; KEY[0]     ; 5.022 ; 5.022 ; Fall       ; KEY[0]          ;
+;  LEDR[3]  ; KEY[0]     ; 5.166 ; 5.166 ; Fall       ; KEY[0]          ;
+;  LEDR[4]  ; KEY[0]     ; 5.046 ; 5.046 ; Fall       ; KEY[0]          ;
+;  LEDR[5]  ; KEY[0]     ; 4.877 ; 4.877 ; Fall       ; KEY[0]          ;
+;  LEDR[6]  ; KEY[0]     ; 5.222 ; 5.222 ; Fall       ; KEY[0]          ;
+;  LEDR[7]  ; KEY[0]     ; 5.046 ; 5.046 ; Fall       ; KEY[0]          ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++--------------------------------------------------------------+
+; Progagation Delay                                            ;
++------------+-------------+--------+--------+--------+--------+
+; Input Port ; Output Port ; RR     ; RF     ; FR     ; FF     ;
++------------+-------------+--------+--------+--------+--------+
+; KEY[3]     ; HEX0[0]     ; 14.324 ; 14.324 ; 14.324 ; 14.324 ;
+; KEY[3]     ; HEX0[1]     ; 15.051 ; 15.051 ; 15.051 ; 15.051 ;
+; KEY[3]     ; HEX0[2]     ; 12.591 ; 14.913 ; 14.913 ; 12.591 ;
+; KEY[3]     ; HEX0[3]     ; 14.506 ; 14.506 ; 14.506 ; 14.506 ;
+; KEY[3]     ; HEX0[4]     ; 14.327 ; 12.012 ; 12.012 ; 14.327 ;
+; KEY[3]     ; HEX0[5]     ; 14.971 ; 14.971 ; 14.971 ; 14.971 ;
+; KEY[3]     ; HEX0[6]     ; 14.237 ; 14.237 ; 14.237 ; 14.237 ;
+; KEY[3]     ; HEX1[0]     ; 10.549 ; 10.549 ; 10.549 ; 10.549 ;
+; KEY[3]     ; HEX1[1]     ; 10.561 ; 10.534 ; 10.534 ; 10.561 ;
+; KEY[3]     ; HEX1[2]     ; 10.353 ; 10.353 ; 10.353 ; 10.353 ;
+; KEY[3]     ; HEX1[3]     ; 10.354 ; 10.354 ; 10.354 ; 10.354 ;
+; KEY[3]     ; HEX1[4]     ; 10.409 ; 10.409 ; 10.409 ; 10.409 ;
+; KEY[3]     ; HEX1[5]     ; 10.392 ; 10.392 ; 10.392 ; 10.392 ;
+; KEY[3]     ; HEX1[6]     ; 10.397 ; 10.397 ; 10.397 ; 10.397 ;
+; KEY[3]     ; HEX2[1]     ; 8.332  ;        ;        ; 8.332  ;
+; KEY[3]     ; HEX2[2]     ; 8.372  ;        ;        ; 8.372  ;
+; KEY[3]     ; HEX3[0]     ; 8.337  ;        ;        ; 8.337  ;
+; KEY[3]     ; HEX3[1]     ; 8.293  ;        ;        ; 8.293  ;
+; KEY[3]     ; HEX3[3]     ; 8.293  ;        ;        ; 8.293  ;
+; KEY[3]     ; HEX3[4]     ; 8.293  ;        ;        ; 8.293  ;
+; KEY[3]     ; HEX3[6]     ; 8.256  ;        ;        ; 8.256  ;
+; KEY[3]     ; HEX4[0]     ; 12.860 ;        ;        ; 12.860 ;
+; KEY[3]     ; HEX4[1]     ; 12.905 ;        ;        ; 12.905 ;
+; KEY[3]     ; HEX4[2]     ;        ; 12.814 ; 12.814 ;        ;
+; KEY[3]     ; HEX4[3]     ; 14.225 ;        ;        ; 14.225 ;
+; KEY[3]     ; HEX4[4]     ; 13.250 ;        ;        ; 13.250 ;
+; KEY[3]     ; HEX4[5]     ;        ; 14.615 ; 14.615 ;        ;
+; KEY[3]     ; HEX4[6]     ; 12.813 ;        ;        ; 12.813 ;
+; KEY[3]     ; HEX5[0]     ; 11.380 ;        ;        ; 11.380 ;
+; KEY[3]     ; HEX5[3]     ; 11.095 ;        ;        ; 11.095 ;
+; KEY[3]     ; HEX5[4]     ; 11.075 ;        ;        ; 11.075 ;
+; KEY[3]     ; HEX5[5]     ; 11.075 ;        ;        ; 11.075 ;
+; KEY[3]     ; HEX6[0]     ; 12.102 ;        ;        ; 12.102 ;
+; KEY[3]     ; HEX6[1]     ; 14.674 ;        ;        ; 14.674 ;
+; KEY[3]     ; HEX6[2]     ; 13.176 ;        ;        ; 13.176 ;
+; KEY[3]     ; HEX6[3]     ; 13.389 ;        ;        ; 13.389 ;
+; KEY[3]     ; HEX6[4]     ; 11.491 ;        ;        ; 11.491 ;
+; KEY[3]     ; HEX6[5]     ; 14.356 ;        ;        ; 14.356 ;
+; KEY[3]     ; HEX6[6]     ;        ; 11.683 ; 11.683 ;        ;
+; KEY[3]     ; HEX7[0]     ; 15.585 ;        ;        ; 15.585 ;
+; KEY[3]     ; HEX7[3]     ; 15.555 ;        ;        ; 15.555 ;
+; KEY[3]     ; HEX7[4]     ; 15.555 ;        ;        ; 15.555 ;
+; KEY[3]     ; HEX7[5]     ; 15.304 ;        ;        ; 15.304 ;
+; SW[0]      ; HEX0[0]     ; 15.296 ; 15.296 ; 15.296 ; 15.296 ;
+; SW[0]      ; HEX0[1]     ; 16.058 ; 16.058 ; 16.058 ; 16.058 ;
+; SW[0]      ; HEX0[2]     ; 15.914 ; 15.914 ; 15.914 ; 15.914 ;
+; SW[0]      ; HEX0[3]     ; 15.507 ; 15.507 ; 15.507 ; 15.507 ;
+; SW[0]      ; HEX0[4]     ; 15.296 ; 15.296 ; 15.296 ; 15.296 ;
+; SW[0]      ; HEX0[5]     ; 15.942 ; 15.942 ; 15.942 ; 15.942 ;
+; SW[0]      ; HEX0[6]     ; 15.240 ; 15.240 ; 15.240 ; 15.240 ;
+; SW[0]      ; HEX6[0]     ; 8.384  ; 8.384  ; 8.384  ; 8.384  ;
+; SW[0]      ; HEX6[1]     ; 10.953 ; 10.953 ; 10.953 ; 10.953 ;
+; SW[0]      ; HEX6[2]     ;        ; 9.460  ; 9.460  ;        ;
+; SW[0]      ; HEX6[3]     ; 9.669  ; 9.669  ; 9.669  ; 9.669  ;
+; SW[0]      ; HEX6[4]     ; 7.766  ;        ;        ; 7.766  ;
+; SW[0]      ; HEX6[5]     ; 10.667 ;        ;        ; 10.667 ;
+; SW[0]      ; HEX6[6]     ; 7.985  ; 7.985  ; 7.985  ; 7.985  ;
+; SW[0]      ; LEDR[0]     ; 13.148 ; 13.148 ; 13.148 ; 13.148 ;
+; SW[0]      ; LEDR[1]     ; 12.659 ; 12.659 ; 12.659 ; 12.659 ;
+; SW[0]      ; LEDR[2]     ; 12.559 ; 12.559 ; 12.559 ; 12.559 ;
+; SW[0]      ; LEDR[3]     ; 13.565 ; 13.565 ; 13.565 ; 13.565 ;
+; SW[1]      ; HEX0[0]     ; 15.037 ; 15.037 ; 15.037 ; 15.037 ;
+; SW[1]      ; HEX0[1]     ; 15.799 ; 15.799 ; 15.799 ; 15.799 ;
+; SW[1]      ; HEX0[2]     ; 15.655 ; 15.655 ; 15.655 ; 15.655 ;
+; SW[1]      ; HEX0[3]     ; 15.248 ; 15.248 ; 15.248 ; 15.248 ;
+; SW[1]      ; HEX0[4]     ; 15.037 ; 15.037 ; 15.037 ; 15.037 ;
+; SW[1]      ; HEX0[5]     ; 15.683 ; 15.683 ; 15.683 ; 15.683 ;
+; SW[1]      ; HEX0[6]     ; 14.981 ; 14.981 ; 14.981 ; 14.981 ;
+; SW[1]      ; HEX6[0]     ; 8.232  ; 8.232  ; 8.232  ; 8.232  ;
+; SW[1]      ; HEX6[1]     ; 10.798 ; 10.798 ; 10.798 ; 10.798 ;
+; SW[1]      ; HEX6[2]     ; 9.301  ;        ;        ; 9.301  ;
+; SW[1]      ; HEX6[3]     ; 9.517  ; 9.517  ; 9.517  ; 9.517  ;
+; SW[1]      ; HEX6[4]     ;        ; 7.613  ; 7.613  ;        ;
+; SW[1]      ; HEX6[5]     ; 10.507 ; 10.507 ; 10.507 ; 10.507 ;
+; SW[1]      ; HEX6[6]     ; 7.830  ; 7.830  ; 7.830  ; 7.830  ;
+; SW[1]      ; LEDR[0]     ; 12.836 ; 12.836 ; 12.836 ; 12.836 ;
+; SW[1]      ; LEDR[1]     ; 12.950 ; 12.950 ; 12.950 ; 12.950 ;
+; SW[1]      ; LEDR[2]     ; 12.247 ; 12.247 ; 12.247 ; 12.247 ;
+; SW[1]      ; LEDR[3]     ; 13.306 ; 13.306 ; 13.306 ; 13.306 ;
+; SW[2]      ; HEX0[0]     ; 14.403 ; 14.403 ; 14.403 ; 14.403 ;
+; SW[2]      ; HEX0[1]     ; 15.130 ; 15.130 ; 15.130 ; 15.130 ;
+; SW[2]      ; HEX0[2]     ; 14.992 ; 14.992 ; 14.992 ; 14.992 ;
+; SW[2]      ; HEX0[3]     ; 14.585 ; 14.585 ; 14.585 ; 14.585 ;
+; SW[2]      ; HEX0[4]     ; 14.406 ; 14.406 ; 14.406 ; 14.406 ;
+; SW[2]      ; HEX0[5]     ; 15.050 ; 15.050 ; 15.050 ; 15.050 ;
+; SW[2]      ; HEX0[6]     ; 14.316 ; 14.316 ; 14.316 ; 14.316 ;
+; SW[2]      ; HEX6[0]     ; 8.461  ; 8.461  ; 8.461  ; 8.461  ;
+; SW[2]      ; HEX6[1]     ; 11.035 ;        ;        ; 11.035 ;
+; SW[2]      ; HEX6[2]     ; 9.550  ; 9.550  ; 9.550  ; 9.550  ;
+; SW[2]      ; HEX6[3]     ; 9.744  ; 9.744  ; 9.744  ; 9.744  ;
+; SW[2]      ; HEX6[4]     ; 7.841  ; 7.841  ; 7.841  ; 7.841  ;
+; SW[2]      ; HEX6[5]     ; 10.756 ; 10.756 ; 10.756 ; 10.756 ;
+; SW[2]      ; HEX6[6]     ; 8.076  ; 8.076  ; 8.076  ; 8.076  ;
+; SW[2]      ; LEDR[0]     ; 12.366 ; 12.366 ; 12.366 ; 12.366 ;
+; SW[2]      ; LEDR[1]     ; 12.470 ; 12.470 ; 12.470 ; 12.470 ;
+; SW[2]      ; LEDR[2]     ; 11.056 ; 11.056 ; 11.056 ; 11.056 ;
+; SW[2]      ; LEDR[3]     ; 12.355 ; 12.355 ; 12.355 ; 12.355 ;
+; SW[3]      ; HEX0[0]     ; 15.636 ; 15.636 ; 15.636 ; 15.636 ;
+; SW[3]      ; HEX0[1]     ; 16.363 ; 16.363 ; 16.363 ; 16.363 ;
+; SW[3]      ; HEX0[2]     ; 16.225 ; 16.225 ; 16.225 ; 16.225 ;
+; SW[3]      ; HEX0[3]     ; 15.818 ; 15.818 ; 15.818 ; 15.818 ;
+; SW[3]      ; HEX0[4]     ; 15.639 ; 15.639 ; 15.639 ; 15.639 ;
+; SW[3]      ; HEX0[5]     ; 16.283 ; 16.283 ; 16.283 ; 16.283 ;
+; SW[3]      ; HEX0[6]     ; 15.549 ; 15.549 ; 15.549 ; 15.549 ;
+; SW[3]      ; HEX6[0]     ; 10.878 ; 10.878 ; 10.878 ; 10.878 ;
+; SW[3]      ; HEX6[1]     ; 13.443 ; 13.443 ; 13.443 ; 13.443 ;
+; SW[3]      ; HEX6[2]     ; 11.946 ; 11.946 ; 11.946 ; 11.946 ;
+; SW[3]      ; HEX6[3]     ; 12.136 ; 12.136 ; 12.136 ; 12.136 ;
+; SW[3]      ; HEX6[4]     ;        ; 10.260 ; 10.260 ;        ;
+; SW[3]      ; HEX6[5]     ; 13.154 ; 13.154 ; 13.154 ; 13.154 ;
+; SW[3]      ; HEX6[6]     ; 10.477 ; 10.477 ; 10.477 ; 10.477 ;
+; SW[3]      ; LEDR[0]     ; 13.863 ; 13.863 ; 13.863 ; 13.863 ;
+; SW[3]      ; LEDR[1]     ; 13.703 ; 13.703 ; 13.703 ; 13.703 ;
+; SW[3]      ; LEDR[2]     ; 12.553 ; 12.553 ; 12.553 ; 12.553 ;
+; SW[3]      ; LEDR[3]     ; 13.587 ; 13.587 ; 13.587 ; 13.587 ;
+; SW[4]      ; HEX0[0]     ; 11.292 ; 11.292 ; 11.292 ; 11.292 ;
+; SW[4]      ; HEX0[1]     ; 12.019 ; 12.019 ; 12.019 ; 12.019 ;
+; SW[4]      ; HEX0[2]     ; 11.881 ; 11.881 ; 11.881 ; 11.881 ;
+; SW[4]      ; HEX0[3]     ; 11.474 ; 11.474 ; 11.474 ; 11.474 ;
+; SW[4]      ; HEX0[4]     ; 11.295 ; 11.295 ; 11.295 ; 11.295 ;
+; SW[4]      ; HEX0[5]     ; 11.939 ; 11.939 ; 11.939 ; 11.939 ;
+; SW[4]      ; HEX0[6]     ; 11.205 ; 11.205 ; 11.205 ; 11.205 ;
+; SW[4]      ; HEX7[0]     ; 11.865 ;        ;        ; 11.865 ;
+; SW[4]      ; HEX7[3]     ; 11.835 ;        ;        ; 11.835 ;
+; SW[4]      ; HEX7[4]     ; 11.835 ;        ;        ; 11.835 ;
+; SW[4]      ; HEX7[5]     ; 11.584 ;        ;        ; 11.584 ;
+; SW[4]      ; LEDR[0]     ; 6.483  ; 6.483  ; 6.483  ; 6.483  ;
+; SW[4]      ; LEDR[1]     ; 9.360  ; 9.360  ; 9.360  ; 9.360  ;
+; SW[4]      ; LEDR[2]     ; 6.771  ; 6.771  ; 6.771  ; 6.771  ;
+; SW[4]      ; LEDR[3]     ; 6.761  ; 6.761  ; 6.761  ; 6.761  ;
+; SW[5]      ; HEX1[0]     ; 14.282 ; 14.282 ; 14.282 ; 14.282 ;
+; SW[5]      ; HEX1[1]     ; 14.294 ; 14.294 ; 14.294 ; 14.294 ;
+; SW[5]      ; HEX1[2]     ; 14.114 ; 14.114 ; 14.114 ; 14.114 ;
+; SW[5]      ; HEX1[3]     ; 14.087 ; 14.087 ; 14.087 ; 14.087 ;
+; SW[5]      ; HEX1[4]     ; 14.150 ; 14.150 ; 14.150 ; 14.150 ;
+; SW[5]      ; HEX1[5]     ; 14.128 ; 14.128 ; 14.128 ; 14.128 ;
+; SW[5]      ; HEX1[6]     ; 14.134 ; 14.134 ; 14.134 ; 14.134 ;
+; SW[5]      ; HEX4[0]     ; 10.417 ; 10.417 ; 10.417 ; 10.417 ;
+; SW[5]      ; HEX4[1]     ; 10.436 ; 10.436 ; 10.436 ; 10.436 ;
+; SW[5]      ; HEX4[2]     ;        ; 10.347 ; 10.347 ;        ;
+; SW[5]      ; HEX4[3]     ; 11.685 ; 11.685 ; 11.685 ; 11.685 ;
+; SW[5]      ; HEX4[4]     ; 10.713 ;        ;        ; 10.713 ;
+; SW[5]      ; HEX4[5]     ; 12.036 ;        ;        ; 12.036 ;
+; SW[5]      ; HEX4[6]     ; 10.241 ; 10.241 ; 10.241 ; 10.241 ;
+; SW[5]      ; LEDR[4]     ; 13.751 ; 13.751 ; 13.751 ; 13.751 ;
+; SW[5]      ; LEDR[5]     ; 12.583 ; 12.583 ; 12.583 ; 12.583 ;
+; SW[5]      ; LEDR[6]     ; 12.658 ; 12.658 ; 12.658 ; 12.658 ;
+; SW[5]      ; LEDR[7]     ; 12.973 ; 12.973 ; 12.973 ; 12.973 ;
+; SW[6]      ; HEX1[0]     ; 13.932 ; 13.932 ; 13.932 ; 13.932 ;
+; SW[6]      ; HEX1[1]     ; 13.944 ; 13.944 ; 13.944 ; 13.944 ;
+; SW[6]      ; HEX1[2]     ; 13.764 ; 13.764 ; 13.764 ; 13.764 ;
+; SW[6]      ; HEX1[3]     ; 13.737 ; 13.737 ; 13.737 ; 13.737 ;
+; SW[6]      ; HEX1[4]     ; 13.800 ; 13.800 ; 13.800 ; 13.800 ;
+; SW[6]      ; HEX1[5]     ; 13.778 ; 13.778 ; 13.778 ; 13.778 ;
+; SW[6]      ; HEX1[6]     ; 13.784 ; 13.784 ; 13.784 ; 13.784 ;
+; SW[6]      ; HEX4[0]     ; 10.051 ; 10.051 ; 10.051 ; 10.051 ;
+; SW[6]      ; HEX4[1]     ; 10.070 ; 10.070 ; 10.070 ; 10.070 ;
+; SW[6]      ; HEX4[2]     ; 10.002 ;        ;        ; 10.002 ;
+; SW[6]      ; HEX4[3]     ; 12.018 ; 12.018 ; 12.018 ; 12.018 ;
+; SW[6]      ; HEX4[4]     ;        ; 11.050 ; 11.050 ;        ;
+; SW[6]      ; HEX4[5]     ; 11.931 ; 11.931 ; 11.931 ; 11.931 ;
+; SW[6]      ; HEX4[6]     ; 10.135 ; 10.135 ; 10.135 ; 10.135 ;
+; SW[6]      ; LEDR[4]     ; 13.401 ; 13.401 ; 13.401 ; 13.401 ;
+; SW[6]      ; LEDR[5]     ; 12.779 ; 12.779 ; 12.779 ; 12.779 ;
+; SW[6]      ; LEDR[6]     ; 12.854 ; 12.854 ; 12.854 ; 12.854 ;
+; SW[6]      ; LEDR[7]     ; 12.896 ; 12.896 ; 12.896 ; 12.896 ;
+; SW[7]      ; HEX1[0]     ; 13.468 ; 13.468 ; 13.468 ; 13.468 ;
+; SW[7]      ; HEX1[1]     ; 13.480 ; 13.480 ; 13.480 ; 13.480 ;
+; SW[7]      ; HEX1[2]     ; 13.287 ; 13.287 ; 13.287 ; 13.287 ;
+; SW[7]      ; HEX1[3]     ; 13.273 ; 13.273 ; 13.273 ; 13.273 ;
+; SW[7]      ; HEX1[4]     ; 13.328 ; 13.328 ; 13.328 ; 13.328 ;
+; SW[7]      ; HEX1[5]     ; 13.311 ; 13.311 ; 13.311 ; 13.311 ;
+; SW[7]      ; HEX1[6]     ; 13.316 ; 13.316 ; 13.316 ; 13.316 ;
+; SW[7]      ; HEX4[0]     ; 10.094 ; 10.094 ; 10.094 ; 10.094 ;
+; SW[7]      ; HEX4[1]     ; 10.111 ;        ;        ; 10.111 ;
+; SW[7]      ; HEX4[2]     ; 10.048 ; 10.048 ; 10.048 ; 10.048 ;
+; SW[7]      ; HEX4[3]     ; 11.570 ; 11.570 ; 11.570 ; 11.570 ;
+; SW[7]      ; HEX4[4]     ; 10.599 ; 10.599 ; 10.599 ; 10.599 ;
+; SW[7]      ; HEX4[5]     ; 11.560 ; 11.560 ; 11.560 ; 11.560 ;
+; SW[7]      ; HEX4[6]     ; 9.762  ; 9.762  ; 9.762  ; 9.762  ;
+; SW[7]      ; LEDR[4]     ; 12.917 ; 12.917 ; 12.917 ; 12.917 ;
+; SW[7]      ; LEDR[5]     ; 12.206 ; 12.206 ; 12.206 ; 12.206 ;
+; SW[7]      ; LEDR[6]     ; 12.797 ; 12.797 ; 12.797 ; 12.797 ;
+; SW[7]      ; LEDR[7]     ; 12.811 ; 12.811 ; 12.811 ; 12.811 ;
+; SW[8]      ; HEX1[0]     ; 13.211 ; 13.211 ; 13.211 ; 13.211 ;
+; SW[8]      ; HEX1[1]     ; 13.223 ; 13.223 ; 13.223 ; 13.223 ;
+; SW[8]      ; HEX1[2]     ; 13.015 ; 13.015 ; 13.015 ; 13.015 ;
+; SW[8]      ; HEX1[3]     ; 13.016 ; 13.016 ; 13.016 ; 13.016 ;
+; SW[8]      ; HEX1[4]     ; 13.071 ; 13.071 ; 13.071 ; 13.071 ;
+; SW[8]      ; HEX1[5]     ; 13.054 ; 13.054 ; 13.054 ; 13.054 ;
+; SW[8]      ; HEX1[6]     ; 13.059 ; 13.059 ; 13.059 ; 13.059 ;
+; SW[8]      ; HEX4[0]     ; 10.155 ; 10.155 ; 10.155 ; 10.155 ;
+; SW[8]      ; HEX4[1]     ; 10.168 ; 10.168 ; 10.168 ; 10.168 ;
+; SW[8]      ; HEX4[2]     ; 10.100 ; 10.100 ; 10.100 ; 10.100 ;
+; SW[8]      ; HEX4[3]     ; 11.434 ; 11.434 ; 11.434 ; 11.434 ;
+; SW[8]      ; HEX4[4]     ;        ; 10.498 ; 10.498 ;        ;
+; SW[8]      ; HEX4[5]     ; 11.444 ; 11.444 ; 11.444 ; 11.444 ;
+; SW[8]      ; HEX4[6]     ; 9.639  ; 9.639  ; 9.639  ; 9.639  ;
+; SW[8]      ; LEDR[4]     ; 12.342 ; 12.342 ; 12.342 ; 12.342 ;
+; SW[8]      ; LEDR[5]     ; 11.960 ; 11.960 ; 11.960 ; 11.960 ;
+; SW[8]      ; LEDR[6]     ; 12.540 ; 12.540 ; 12.540 ; 12.540 ;
+; SW[8]      ; LEDR[7]     ; 12.538 ; 12.538 ; 12.538 ; 12.538 ;
+; SW[9]      ; HEX1[0]     ; 8.987  ; 8.987  ; 8.987  ; 8.987  ;
+; SW[9]      ; HEX1[1]     ; 9.031  ; 9.031  ; 9.031  ; 9.031  ;
+; SW[9]      ; HEX1[2]     ; 8.847  ; 8.847  ; 8.847  ; 8.847  ;
+; SW[9]      ; HEX1[3]     ; 8.823  ; 8.823  ; 8.823  ; 8.823  ;
+; SW[9]      ; HEX1[4]     ; 8.868  ; 8.868  ; 8.868  ; 8.868  ;
+; SW[9]      ; HEX1[5]     ; 8.861  ; 8.861  ; 8.861  ; 8.861  ;
+; SW[9]      ; HEX1[6]     ; 8.859  ; 8.859  ; 8.859  ; 8.859  ;
+; SW[9]      ; HEX5[0]     ; 9.735  ;        ;        ; 9.735  ;
+; SW[9]      ; HEX5[3]     ; 9.450  ;        ;        ; 9.450  ;
+; SW[9]      ; HEX5[4]     ; 9.430  ;        ;        ; 9.430  ;
+; SW[9]      ; HEX5[5]     ; 9.430  ;        ;        ; 9.430  ;
+; SW[9]      ; LEDR[4]     ; 8.191  ; 8.191  ; 8.191  ; 8.191  ;
+; SW[9]      ; LEDR[5]     ; 8.303  ; 8.303  ; 8.303  ; 8.303  ;
+; SW[9]      ; LEDR[6]     ; 8.209  ; 8.209  ; 8.209  ; 8.209  ;
+; SW[9]      ; LEDR[7]     ; 8.140  ; 8.140  ; 8.140  ; 8.140  ;
+; SW[17]     ; LEDG[0]     ; 10.485 ;        ;        ; 10.485 ;
++------------+-------------+--------+--------+--------+--------+
+
+
++----------------------------------------------------------+
+; Minimum Progagation Delay                                ;
++------------+-------------+-------+-------+-------+-------+
+; Input Port ; Output Port ; RR    ; RF    ; FR    ; FF    ;
++------------+-------------+-------+-------+-------+-------+
+; KEY[3]     ; HEX0[0]     ; 6.483 ; 6.483 ; 6.483 ; 6.483 ;
+; KEY[3]     ; HEX0[1]     ; 6.765 ; 6.765 ; 6.765 ; 6.765 ;
+; KEY[3]     ; HEX0[2]     ; 6.681 ; 6.775 ; 6.775 ; 6.681 ;
+; KEY[3]     ; HEX0[3]     ; 6.545 ; 6.545 ; 6.545 ; 6.545 ;
+; KEY[3]     ; HEX0[4]     ; 6.598 ; 6.478 ; 6.478 ; 6.598 ;
+; KEY[3]     ; HEX0[5]     ; 6.806 ; 6.717 ; 6.717 ; 6.806 ;
+; KEY[3]     ; HEX0[6]     ; 6.437 ; 6.437 ; 6.437 ; 6.437 ;
+; KEY[3]     ; HEX1[0]     ; 5.689 ; 5.689 ; 5.689 ; 5.689 ;
+; KEY[3]     ; HEX1[1]     ; 5.697 ; 5.697 ; 5.697 ; 5.697 ;
+; KEY[3]     ; HEX1[2]     ; 5.558 ; 5.558 ; 5.558 ; 5.558 ;
+; KEY[3]     ; HEX1[3]     ; 5.539 ; 5.539 ; 5.539 ; 5.539 ;
+; KEY[3]     ; HEX1[4]     ; 5.713 ; 5.584 ; 5.584 ; 5.713 ;
+; KEY[3]     ; HEX1[5]     ; 5.567 ; 5.567 ; 5.567 ; 5.567 ;
+; KEY[3]     ; HEX1[6]     ; 5.578 ; 5.578 ; 5.578 ; 5.578 ;
+; KEY[3]     ; HEX2[1]     ; 4.793 ;       ;       ; 4.793 ;
+; KEY[3]     ; HEX2[2]     ; 4.833 ;       ;       ; 4.833 ;
+; KEY[3]     ; HEX3[0]     ; 4.797 ;       ;       ; 4.797 ;
+; KEY[3]     ; HEX3[1]     ; 4.780 ;       ;       ; 4.780 ;
+; KEY[3]     ; HEX3[3]     ; 4.780 ;       ;       ; 4.780 ;
+; KEY[3]     ; HEX3[4]     ; 4.780 ;       ;       ; 4.780 ;
+; KEY[3]     ; HEX3[6]     ; 4.745 ;       ;       ; 4.745 ;
+; KEY[3]     ; HEX4[0]     ; 7.019 ;       ;       ; 7.019 ;
+; KEY[3]     ; HEX4[1]     ; 7.050 ;       ;       ; 7.050 ;
+; KEY[3]     ; HEX4[2]     ;       ; 7.047 ; 7.047 ;       ;
+; KEY[3]     ; HEX4[3]     ; 7.720 ;       ;       ; 7.720 ;
+; KEY[3]     ; HEX4[4]     ; 7.250 ;       ;       ; 7.250 ;
+; KEY[3]     ; HEX4[5]     ;       ; 7.906 ; 7.906 ;       ;
+; KEY[3]     ; HEX4[6]     ; 6.977 ;       ;       ; 6.977 ;
+; KEY[3]     ; HEX5[0]     ; 6.278 ;       ;       ; 6.278 ;
+; KEY[3]     ; HEX5[3]     ; 6.150 ;       ;       ; 6.150 ;
+; KEY[3]     ; HEX5[4]     ; 6.130 ;       ;       ; 6.130 ;
+; KEY[3]     ; HEX5[5]     ; 6.130 ;       ;       ; 6.130 ;
+; KEY[3]     ; HEX6[0]     ; 6.679 ;       ;       ; 6.679 ;
+; KEY[3]     ; HEX6[1]     ; 7.932 ;       ;       ; 7.932 ;
+; KEY[3]     ; HEX6[2]     ; 7.246 ;       ;       ; 7.246 ;
+; KEY[3]     ; HEX6[3]     ; 7.391 ;       ;       ; 7.391 ;
+; KEY[3]     ; HEX6[4]     ; 6.395 ;       ;       ; 6.395 ;
+; KEY[3]     ; HEX6[5]     ; 7.914 ;       ;       ; 7.914 ;
+; KEY[3]     ; HEX6[6]     ;       ; 6.458 ; 6.458 ;       ;
+; KEY[3]     ; HEX7[0]     ; 8.226 ;       ;       ; 8.226 ;
+; KEY[3]     ; HEX7[3]     ; 8.196 ;       ;       ; 8.196 ;
+; KEY[3]     ; HEX7[4]     ; 8.196 ;       ;       ; 8.196 ;
+; KEY[3]     ; HEX7[5]     ; 8.102 ;       ;       ; 8.102 ;
+; SW[0]      ; HEX0[0]     ; 5.644 ; 5.644 ; 5.644 ; 5.644 ;
+; SW[0]      ; HEX0[1]     ; 5.931 ; 5.931 ; 5.931 ; 5.931 ;
+; SW[0]      ; HEX0[2]     ; 5.846 ; 5.846 ; 5.846 ; 5.846 ;
+; SW[0]      ; HEX0[3]     ; 5.716 ; 5.716 ; 5.716 ; 5.716 ;
+; SW[0]      ; HEX0[4]     ; 5.638 ; 5.638 ; 5.638 ; 5.638 ;
+; SW[0]      ; HEX0[5]     ; 5.877 ; 5.877 ; 5.877 ; 5.877 ;
+; SW[0]      ; HEX0[6]     ; 5.606 ; 5.606 ; 5.606 ; 5.606 ;
+; SW[0]      ; HEX6[0]     ; 4.268 ; 4.268 ; 4.268 ; 4.268 ;
+; SW[0]      ; HEX6[1]     ; 5.518 ; 5.518 ; 5.518 ; 5.518 ;
+; SW[0]      ; HEX6[2]     ;       ; 4.836 ; 4.836 ;       ;
+; SW[0]      ; HEX6[3]     ; 4.975 ; 4.975 ; 4.975 ; 4.975 ;
+; SW[0]      ; HEX6[4]     ; 3.980 ;       ;       ; 3.980 ;
+; SW[0]      ; HEX6[5]     ; 5.510 ;       ;       ; 5.510 ;
+; SW[0]      ; HEX6[6]     ; 4.049 ; 4.049 ; 4.049 ; 4.049 ;
+; SW[0]      ; LEDR[0]     ; 5.101 ; 5.101 ; 5.101 ; 5.101 ;
+; SW[0]      ; LEDR[1]     ; 4.788 ; 4.788 ; 4.788 ; 4.788 ;
+; SW[0]      ; LEDR[2]     ; 5.008 ; 5.008 ; 5.008 ; 5.008 ;
+; SW[0]      ; LEDR[3]     ; 4.906 ; 4.906 ; 4.906 ; 4.906 ;
+; SW[1]      ; HEX0[0]     ; 5.472 ; 5.472 ; 5.472 ; 5.472 ;
+; SW[1]      ; HEX0[1]     ; 5.759 ; 5.759 ; 5.759 ; 5.759 ;
+; SW[1]      ; HEX0[2]     ; 5.676 ; 5.676 ; 5.676 ; 5.676 ;
+; SW[1]      ; HEX0[3]     ; 5.547 ; 5.547 ; 5.547 ; 5.547 ;
+; SW[1]      ; HEX0[4]     ; 5.468 ; 5.468 ; 5.468 ; 5.468 ;
+; SW[1]      ; HEX0[5]     ; 5.705 ; 5.705 ; 5.705 ; 5.705 ;
+; SW[1]      ; HEX0[6]     ; 5.437 ; 5.437 ; 5.437 ; 5.437 ;
+; SW[1]      ; HEX6[0]     ; 4.192 ; 4.192 ; 4.192 ; 4.192 ;
+; SW[1]      ; HEX6[1]     ; 5.443 ; 5.443 ; 5.443 ; 5.443 ;
+; SW[1]      ; HEX6[2]     ; 4.758 ;       ;       ; 4.758 ;
+; SW[1]      ; HEX6[3]     ; 4.901 ; 4.901 ; 4.901 ; 4.901 ;
+; SW[1]      ; HEX6[4]     ;       ; 3.902 ; 3.902 ;       ;
+; SW[1]      ; HEX6[5]     ; 5.431 ; 5.431 ; 5.431 ; 5.431 ;
+; SW[1]      ; HEX6[6]     ; 3.972 ; 3.972 ; 3.972 ; 3.972 ;
+; SW[1]      ; LEDR[0]     ; 4.921 ; 4.921 ; 4.921 ; 4.921 ;
+; SW[1]      ; LEDR[1]     ; 4.909 ; 4.909 ; 4.909 ; 4.909 ;
+; SW[1]      ; LEDR[2]     ; 4.624 ; 4.624 ; 4.624 ; 4.624 ;
+; SW[1]      ; LEDR[3]     ; 5.086 ; 5.086 ; 5.086 ; 5.086 ;
+; SW[2]      ; HEX0[0]     ; 5.344 ; 5.344 ; 5.344 ; 5.344 ;
+; SW[2]      ; HEX0[1]     ; 5.631 ; 5.631 ; 5.631 ; 5.631 ;
+; SW[2]      ; HEX0[2]     ; 5.546 ; 5.546 ; 5.546 ; 5.546 ;
+; SW[2]      ; HEX0[3]     ; 5.416 ; 5.416 ; 5.416 ; 5.416 ;
+; SW[2]      ; HEX0[4]     ; 5.338 ; 5.338 ; 5.338 ; 5.338 ;
+; SW[2]      ; HEX0[5]     ; 5.577 ; 5.577 ; 5.577 ; 5.577 ;
+; SW[2]      ; HEX0[6]     ; 5.306 ; 5.306 ; 5.306 ; 5.306 ;
+; SW[2]      ; HEX6[0]     ; 4.281 ; 4.281 ; 4.281 ; 4.281 ;
+; SW[2]      ; HEX6[1]     ; 5.538 ;       ;       ; 5.538 ;
+; SW[2]      ; HEX6[2]     ; 4.860 ; 4.860 ; 4.860 ; 4.860 ;
+; SW[2]      ; HEX6[3]     ; 4.991 ; 4.991 ; 4.991 ; 4.991 ;
+; SW[2]      ; HEX6[4]     ; 3.992 ; 3.992 ; 3.992 ; 3.992 ;
+; SW[2]      ; HEX6[5]     ; 5.532 ; 5.532 ; 5.532 ; 5.532 ;
+; SW[2]      ; HEX6[6]     ; 4.069 ; 4.069 ; 4.069 ; 4.069 ;
+; SW[2]      ; LEDR[0]     ; 5.086 ; 5.086 ; 5.086 ; 5.086 ;
+; SW[2]      ; LEDR[1]     ; 4.397 ; 4.397 ; 4.397 ; 4.397 ;
+; SW[2]      ; LEDR[2]     ; 4.787 ; 4.787 ; 4.787 ; 4.787 ;
+; SW[2]      ; LEDR[3]     ; 4.489 ; 4.489 ; 4.489 ; 4.489 ;
+; SW[3]      ; HEX0[0]     ; 6.150 ; 6.150 ; 6.150 ; 6.150 ;
+; SW[3]      ; HEX0[1]     ; 6.432 ; 6.432 ; 6.432 ; 6.432 ;
+; SW[3]      ; HEX0[2]     ; 6.348 ; 6.348 ; 6.348 ; 6.348 ;
+; SW[3]      ; HEX0[3]     ; 6.212 ; 6.212 ; 6.212 ; 6.212 ;
+; SW[3]      ; HEX0[4]     ; 6.145 ; 6.145 ; 6.145 ; 6.145 ;
+; SW[3]      ; HEX0[5]     ; 6.384 ; 6.384 ; 6.384 ; 6.384 ;
+; SW[3]      ; HEX0[6]     ; 6.104 ; 6.104 ; 6.104 ; 6.104 ;
+; SW[3]      ; HEX6[0]     ; 5.574 ; 5.574 ; 5.574 ; 5.574 ;
+; SW[3]      ; HEX6[1]     ; 6.819 ; 6.819 ; 6.819 ; 6.819 ;
+; SW[3]      ; HEX6[2]     ; 6.133 ; 6.133 ; 6.133 ; 6.133 ;
+; SW[3]      ; HEX6[3]     ; 6.277 ; 6.277 ; 6.277 ; 6.277 ;
+; SW[3]      ; HEX6[4]     ;       ; 5.278 ; 5.278 ;       ;
+; SW[3]      ; HEX6[5]     ; 6.806 ; 6.806 ; 6.806 ; 6.806 ;
+; SW[3]      ; HEX6[6]     ; 5.346 ; 5.346 ; 5.346 ; 5.346 ;
+; SW[3]      ; LEDR[0]     ; 5.552 ; 5.552 ; 5.552 ; 5.552 ;
+; SW[3]      ; LEDR[1]     ; 5.502 ; 5.502 ; 5.502 ; 5.502 ;
+; SW[3]      ; LEDR[2]     ; 5.395 ; 5.395 ; 5.395 ; 5.395 ;
+; SW[3]      ; LEDR[3]     ; 5.947 ; 5.947 ; 5.947 ; 5.947 ;
+; SW[4]      ; HEX0[0]     ; 4.130 ; 4.130 ; 4.130 ; 4.130 ;
+; SW[4]      ; HEX0[1]     ; 4.412 ; 4.412 ; 4.412 ; 4.412 ;
+; SW[4]      ; HEX0[2]     ; 4.328 ; 4.328 ; 4.328 ; 4.328 ;
+; SW[4]      ; HEX0[3]     ; 4.192 ; 4.192 ; 4.192 ; 4.192 ;
+; SW[4]      ; HEX0[4]     ; 4.125 ; 4.125 ; 4.125 ; 4.125 ;
+; SW[4]      ; HEX0[5]     ; 4.364 ; 4.364 ; 4.364 ; 4.364 ;
+; SW[4]      ; HEX0[6]     ; 4.084 ; 4.084 ; 4.084 ; 4.084 ;
+; SW[4]      ; HEX7[0]     ; 5.900 ;       ;       ; 5.900 ;
+; SW[4]      ; HEX7[3]     ; 5.870 ;       ;       ; 5.870 ;
+; SW[4]      ; HEX7[4]     ; 5.870 ;       ;       ; 5.870 ;
+; SW[4]      ; HEX7[5]     ; 5.776 ;       ;       ; 5.776 ;
+; SW[4]      ; LEDR[0]     ; 3.407 ; 3.407 ; 3.407 ; 3.407 ;
+; SW[4]      ; LEDR[1]     ; 4.831 ; 4.831 ; 4.831 ; 4.831 ;
+; SW[4]      ; LEDR[2]     ; 3.526 ; 3.526 ; 3.526 ; 3.526 ;
+; SW[4]      ; LEDR[3]     ; 3.504 ; 3.504 ; 3.504 ; 3.504 ;
+; SW[5]      ; HEX1[0]     ; 5.267 ; 5.267 ; 5.267 ; 5.267 ;
+; SW[5]      ; HEX1[1]     ; 5.275 ; 5.275 ; 5.275 ; 5.275 ;
+; SW[5]      ; HEX1[2]     ; 5.136 ; 5.136 ; 5.136 ; 5.136 ;
+; SW[5]      ; HEX1[3]     ; 5.117 ; 5.117 ; 5.117 ; 5.117 ;
+; SW[5]      ; HEX1[4]     ; 5.162 ; 5.162 ; 5.162 ; 5.162 ;
+; SW[5]      ; HEX1[5]     ; 5.145 ; 5.145 ; 5.145 ; 5.145 ;
+; SW[5]      ; HEX1[6]     ; 5.156 ; 5.156 ; 5.156 ; 5.156 ;
+; SW[5]      ; HEX4[0]     ; 5.312 ; 5.312 ; 5.312 ; 5.312 ;
+; SW[5]      ; HEX4[1]     ; 5.325 ; 5.325 ; 5.325 ; 5.325 ;
+; SW[5]      ; HEX4[2]     ;       ; 5.306 ; 5.306 ;       ;
+; SW[5]      ; HEX4[3]     ; 5.967 ; 5.967 ; 5.967 ; 5.967 ;
+; SW[5]      ; HEX4[4]     ; 5.502 ;       ;       ; 5.502 ;
+; SW[5]      ; HEX4[5]     ; 6.139 ;       ;       ; 6.139 ;
+; SW[5]      ; HEX4[6]     ; 5.213 ; 5.213 ; 5.213 ; 5.213 ;
+; SW[5]      ; LEDR[4]     ; 5.228 ; 5.228 ; 5.228 ; 5.228 ;
+; SW[5]      ; LEDR[5]     ; 5.002 ; 5.002 ; 5.002 ; 5.002 ;
+; SW[5]      ; LEDR[6]     ; 5.281 ; 5.281 ; 5.281 ; 5.281 ;
+; SW[5]      ; LEDR[7]     ; 5.081 ; 5.081 ; 5.081 ; 5.081 ;
+; SW[6]      ; HEX1[0]     ; 5.047 ; 5.047 ; 5.047 ; 5.047 ;
+; SW[6]      ; HEX1[1]     ; 5.053 ; 5.053 ; 5.053 ; 5.053 ;
+; SW[6]      ; HEX1[2]     ; 4.914 ; 4.914 ; 4.914 ; 4.914 ;
+; SW[6]      ; HEX1[3]     ; 4.895 ; 4.895 ; 4.895 ; 4.895 ;
+; SW[6]      ; HEX1[4]     ; 4.949 ; 4.949 ; 4.949 ; 4.949 ;
+; SW[6]      ; HEX1[5]     ; 4.928 ; 4.928 ; 4.928 ; 4.928 ;
+; SW[6]      ; HEX1[6]     ; 4.940 ; 4.940 ; 4.940 ; 4.940 ;
+; SW[6]      ; HEX4[0]     ; 5.137 ; 5.137 ; 5.137 ; 5.137 ;
+; SW[6]      ; HEX4[1]     ; 5.158 ; 5.158 ; 5.158 ; 5.158 ;
+; SW[6]      ; HEX4[2]     ; 5.135 ;       ;       ; 5.135 ;
+; SW[6]      ; HEX4[3]     ; 6.121 ; 6.121 ; 6.121 ; 6.121 ;
+; SW[6]      ; HEX4[4]     ;       ; 5.656 ; 5.656 ;       ;
+; SW[6]      ; HEX4[5]     ; 6.083 ; 6.083 ; 6.083 ; 6.083 ;
+; SW[6]      ; HEX4[6]     ; 5.157 ; 5.157 ; 5.157 ; 5.157 ;
+; SW[6]      ; LEDR[4]     ; 4.836 ; 4.836 ; 4.836 ; 4.836 ;
+; SW[6]      ; LEDR[5]     ; 5.241 ; 5.241 ; 5.241 ; 5.241 ;
+; SW[6]      ; LEDR[6]     ; 4.960 ; 4.960 ; 4.960 ; 4.960 ;
+; SW[6]      ; LEDR[7]     ; 5.249 ; 5.249 ; 5.249 ; 5.249 ;
+; SW[7]      ; HEX1[0]     ; 5.172 ; 5.172 ; 5.172 ; 5.172 ;
+; SW[7]      ; HEX1[1]     ; 5.180 ; 5.180 ; 5.180 ; 5.180 ;
+; SW[7]      ; HEX1[2]     ; 5.041 ; 5.041 ; 5.041 ; 5.041 ;
+; SW[7]      ; HEX1[3]     ; 5.022 ; 5.022 ; 5.022 ; 5.022 ;
+; SW[7]      ; HEX1[4]     ; 5.067 ; 5.067 ; 5.067 ; 5.067 ;
+; SW[7]      ; HEX1[5]     ; 5.050 ; 5.050 ; 5.050 ; 5.050 ;
+; SW[7]      ; HEX1[6]     ; 5.061 ; 5.061 ; 5.061 ; 5.061 ;
+; SW[7]      ; HEX4[0]     ; 5.113 ; 5.113 ; 5.113 ; 5.113 ;
+; SW[7]      ; HEX4[1]     ; 5.132 ;       ;       ; 5.132 ;
+; SW[7]      ; HEX4[2]     ; 5.112 ; 5.112 ; 5.112 ; 5.112 ;
+; SW[7]      ; HEX4[3]     ; 5.876 ; 5.876 ; 5.876 ; 5.876 ;
+; SW[7]      ; HEX4[4]     ; 5.409 ; 5.409 ; 5.409 ; 5.409 ;
+; SW[7]      ; HEX4[5]     ; 5.876 ; 5.876 ; 5.876 ; 5.876 ;
+; SW[7]      ; HEX4[6]     ; 4.949 ; 4.949 ; 4.949 ; 4.949 ;
+; SW[7]      ; LEDR[4]     ; 5.584 ; 5.584 ; 5.584 ; 5.584 ;
+; SW[7]      ; LEDR[5]     ; 5.011 ; 5.011 ; 5.011 ; 5.011 ;
+; SW[7]      ; LEDR[6]     ; 5.251 ; 5.251 ; 5.251 ; 5.251 ;
+; SW[7]      ; LEDR[7]     ; 4.987 ; 4.987 ; 4.987 ; 4.987 ;
+; SW[8]      ; HEX1[0]     ; 5.151 ; 5.151 ; 5.151 ; 5.151 ;
+; SW[8]      ; HEX1[1]     ; 5.157 ; 5.157 ; 5.157 ; 5.157 ;
+; SW[8]      ; HEX1[2]     ; 5.018 ; 5.018 ; 5.018 ; 5.018 ;
+; SW[8]      ; HEX1[3]     ; 4.999 ; 4.999 ; 4.999 ; 4.999 ;
+; SW[8]      ; HEX1[4]     ; 5.053 ; 5.053 ; 5.053 ; 5.053 ;
+; SW[8]      ; HEX1[5]     ; 5.032 ; 5.032 ; 5.032 ; 5.032 ;
+; SW[8]      ; HEX1[6]     ; 5.044 ; 5.044 ; 5.044 ; 5.044 ;
+; SW[8]      ; HEX4[0]     ; 5.135 ; 5.135 ; 5.135 ; 5.135 ;
+; SW[8]      ; HEX4[1]     ; 5.151 ; 5.151 ; 5.151 ; 5.151 ;
+; SW[8]      ; HEX4[2]     ; 5.126 ; 5.126 ; 5.126 ; 5.126 ;
+; SW[8]      ; HEX4[3]     ; 5.826 ; 5.826 ; 5.826 ; 5.826 ;
+; SW[8]      ; HEX4[4]     ;       ; 5.368 ; 5.368 ;       ;
+; SW[8]      ; HEX4[5]     ; 5.824 ; 5.824 ; 5.824 ; 5.824 ;
+; SW[8]      ; HEX4[6]     ; 4.889 ; 4.889 ; 4.889 ; 4.889 ;
+; SW[8]      ; LEDR[4]     ; 4.944 ; 4.944 ; 4.944 ; 4.944 ;
+; SW[8]      ; LEDR[5]     ; 5.183 ; 5.183 ; 5.183 ; 5.183 ;
+; SW[8]      ; LEDR[6]     ; 4.771 ; 4.771 ; 4.771 ; 4.771 ;
+; SW[8]      ; LEDR[7]     ; 5.551 ; 5.551 ; 5.551 ; 5.551 ;
+; SW[9]      ; HEX1[0]     ; 4.539 ; 4.539 ; 4.539 ; 4.539 ;
+; SW[9]      ; HEX1[1]     ; 4.547 ; 4.547 ; 4.547 ; 4.547 ;
+; SW[9]      ; HEX1[2]     ; 4.408 ; 4.408 ; 4.408 ; 4.408 ;
+; SW[9]      ; HEX1[3]     ; 4.389 ; 4.389 ; 4.389 ; 4.389 ;
+; SW[9]      ; HEX1[4]     ; 4.434 ; 4.434 ; 4.434 ; 4.434 ;
+; SW[9]      ; HEX1[5]     ; 4.417 ; 4.417 ; 4.417 ; 4.417 ;
+; SW[9]      ; HEX1[6]     ; 4.428 ; 4.428 ; 4.428 ; 4.428 ;
+; SW[9]      ; HEX5[0]     ; 5.152 ;       ;       ; 5.152 ;
+; SW[9]      ; HEX5[3]     ; 5.024 ;       ;       ; 5.024 ;
+; SW[9]      ; HEX5[4]     ; 5.004 ;       ;       ; 5.004 ;
+; SW[9]      ; HEX5[5]     ; 5.004 ;       ;       ; 5.004 ;
+; SW[9]      ; LEDR[4]     ; 4.379 ; 4.379 ; 4.379 ; 4.379 ;
+; SW[9]      ; LEDR[5]     ; 4.447 ; 4.447 ; 4.447 ; 4.447 ;
+; SW[9]      ; LEDR[6]     ; 4.384 ; 4.384 ; 4.384 ; 4.384 ;
+; SW[9]      ; LEDR[7]     ; 4.345 ; 4.345 ; 4.345 ; 4.345 ;
+; SW[17]     ; LEDG[0]     ; 5.952 ;       ;       ; 5.952 ;
++------------+-------------+-------+-------+-------+-------+
+
+
+-------------------
+; Clock Transfers ;
+-------------------
+Nothing to report.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths                            ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 17    ; 17   ;
+; Unconstrained Input Port Paths  ; 1115  ; 1115 ;
+; Unconstrained Output Ports      ; 53    ; 53   ;
+; Unconstrained Output Port Paths ; 2267  ; 2267 ;
++---------------------------------+-------+------+
+
+
++------------------------------------+
+; TimeQuest Timing Analyzer Messages ;
++------------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 32-bit TimeQuest Timing Analyzer
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+    Info: Processing started: Sat Oct 31 16:11:15 2026
+Info: Command: quartus_sta hw5_ex53 -c hw5_ex53
+Info: qsta_default_script.tcl version: #1
+Warning (20028): Parallel compilation is not licensed and has been disabled
+Critical Warning (332012): Synopsys Design Constraints File file not found: 'hw5_ex53.sdc'. A Synopsys Design Constraints File is required by the TimeQuest Timing Analyzer to get proper timing constraints. Without it, the Compiler will not properly optimize the design.
+Info (332142): No user constrained base clocks found in the design. Calling "derive_clocks -period 1.0"
+Info (332105): Deriving Clocks
+    Info (332105): create_clock -period 1.000 -name KEY[0] KEY[0]
+Info: Found TIMEQUEST_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow Model
+Info (332140): No fmax paths to report
+Info (332140): No Setup paths to report
+Info (332140): No Hold paths to report
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case minimum pulse width slack is -1.222
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -1.222      -129.222 KEY[0] 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info: Analyzing Fast Model
+Info (332140): No Setup paths to report
+Info (332140): No Hold paths to report
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case minimum pulse width slack is -1.222
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -1.222      -129.222 KEY[0] 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info (332102): Design is not fully constrained for setup requirements
+Info (332102): Design is not fully constrained for hold requirements
+Info: Quartus II 32-bit TimeQuest Timing Analyzer was successful. 0 errors, 4 warnings
+    Info: Peak virtual memory: 328 megabytes
+    Info: Processing ended: Sat Oct 31 16:11:16 2026
+    Info: Elapsed time: 00:00:01
+    Info: Total CPU time (on all processors): 00:00:01
+
+

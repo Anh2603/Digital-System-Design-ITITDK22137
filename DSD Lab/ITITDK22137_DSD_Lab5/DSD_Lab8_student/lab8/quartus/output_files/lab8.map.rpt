@@ -1,0 +1,575 @@
+Analysis & Synthesis report for lab8
+Wed Nov 18 14:34:03 2026
+Quartus II 32-bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Registers Removed During Synthesis
+  9. General Register Statistics
+ 10. Inverted Register Statistics
+ 11. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 12. Parameter Settings for User Entity Instance: Top-level Entity: |lab8_top
+ 13. Parameter Settings for User Entity Instance: tick_gen:ts
+ 14. Parameter Settings for User Entity Instance: tick_gen:tf
+ 15. Parameter Settings for User Entity Instance: mips:cpu|datapath:dp|flopenr:pcreg
+ 16. Parameter Settings for User Entity Instance: mips:cpu|datapath:dp|mux2:wrmux
+ 17. Parameter Settings for User Entity Instance: mips:cpu|datapath:dp|mux2:srcbmux
+ 18. Parameter Settings for User Entity Instance: mips:cpu|datapath:dp|mux2:resmux
+ 19. Parameter Settings for User Entity Instance: mips:cpu|datapath:dp|mux2:pcbrmux
+ 20. Parameter Settings for User Entity Instance: mips:cpu|datapath:dp|mux2:pcmux
+ 21. Parameter Settings for User Entity Instance: imem:im0
+ 22. Parameter Settings for User Entity Instance: imem:im1
+ 23. Port Connectivity Checks: "mips:cpu|datapath:dp|mux2:pcmux"
+ 24. Port Connectivity Checks: "mips:cpu|datapath:dp|adder:pcadd1"
+ 25. Port Connectivity Checks: "key_pulse:kp0"
+ 26. Elapsed Time Per Partition
+ 27. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++--------------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                         ;
++------------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Wed Nov 18 14:34:03 2026           ;
+; Quartus II 32-bit Version          ; 13.0.1 Build 232 06/12/2013 SP 1 SJ Web Edition ;
+; Revision Name                      ; lab8                                            ;
+; Top-level Entity Name              ; lab8_top                                        ;
+; Family                             ; Cyclone II                                      ;
+; Total logic elements               ; 7,881                                           ;
+;     Total combinational functions  ; 4,867                                           ;
+;     Dedicated logic registers      ; 3,186                                           ;
+; Total registers                    ; 3186                                            ;
+; Total pins                         ; 106                                             ;
+; Total virtual pins                 ; 0                                               ;
+; Total memory bits                  ; 0                                               ;
+; Embedded Multiplier 9-bit elements ; 0                                               ;
+; Total PLLs                         ; 0                                               ;
++------------------------------------+-------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                        ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                     ; Setting            ; Default Value      ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                     ; EP2C35F672C6       ;                    ;
+; Top-level entity name                                                      ; lab8_top           ; lab8               ;
+; Family name                                                                ; Cyclone II         ; Cyclone IV GX      ;
+; Use smart compilation                                                      ; Off                ; Off                ;
+; Enable parallel Assembler and TimeQuest Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                                ; Off                ; Off                ;
+; Restructure Multiplexers                                                   ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                                        ; Off                ; Off                ;
+; Preserve fewer node names                                                  ; On                 ; On                 ;
+; Disable OpenCore Plus hardware evaluation                                  ; Off                ; Off                ;
+; Verilog Version                                                            ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                               ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                   ; Auto               ; Auto               ;
+; Safe State Machine                                                         ; Off                ; Off                ;
+; Extract Verilog State Machines                                             ; On                 ; On                 ;
+; Extract VHDL State Machines                                                ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                          ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                 ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                             ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                    ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                  ; On                 ; On                 ;
+; Parallel Synthesis                                                         ; On                 ; On                 ;
+; DSP Block Balancing                                                        ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                         ; On                 ; On                 ;
+; Power-Up Don't Care                                                        ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                               ; Off                ; Off                ;
+; Remove Duplicate Registers                                                 ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                       ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                     ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                      ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                  ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                       ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                        ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                             ; Off                ; Off                ;
+; Optimization Technique                                                     ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                         ; 70                 ; 70                 ;
+; Auto Carry Chains                                                          ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                       ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                      ; Off                ; Off                ;
+; Auto ROM Replacement                                                       ; On                 ; On                 ;
+; Auto RAM Replacement                                                       ; On                 ; On                 ;
+; Auto Shift Register Replacement                                            ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                            ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                              ; On                 ; On                 ;
+; Strict RAM Replacement                                                     ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                          ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                     ; Off                ; Off                ;
+; Auto RAM to Logic Cell Conversion                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                      ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                         ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                         ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                              ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                        ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                          ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                    ; Off                ; Off                ;
+; Report Parameter Settings                                                  ; On                 ; On                 ;
+; Report Source Assignments                                                  ; On                 ; On                 ;
+; Report Connectivity Checks                                                 ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                         ; Off                ; Off                ;
+; Synchronization Register Chain Length                                      ; 2                  ; 2                  ;
+; PowerPlay Power Optimization                                               ; Normal compilation ; Normal compilation ;
+; HDL message level                                                          ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                            ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                   ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                         ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                  ; 100                ; 100                ;
+; Clock MUX Protection                                                       ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                ; Off                ; Off                ;
+; Block Design Naming                                                        ; Auto               ; Auto               ;
+; SDC constraint protection                                                  ; Off                ; Off                ;
+; Synthesis Effort                                                           ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal               ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                       ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                         ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                     ; On                 ; On                 ;
+; Synthesis Seed                                                             ; 1                  ; 1                  ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+
+
+Parallel compilation was disabled, but you have multiple processors available. Enable parallel compilation to reduce compilation time.
++-------------------------------------+
+; Parallel Compilation                ;
++----------------------------+--------+
+; Processors                 ; Number ;
++----------------------------+--------+
+; Number detected on machine ; 16     ;
+; Maximum allowed            ; 1      ;
++----------------------------+--------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                      ;
++----------------------------------+-----------------+------------------------+-------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type              ; File Name with Absolute Path                                                        ; Library ;
++----------------------------------+-----------------+------------------------+-------------------------------------------------------------------------------------+---------+
+; ../board/lab8_top.v              ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab5/DSD_Lab8_student/lab8/board/lab8_top.v   ;         ;
+; ../board/lab8_board.v            ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab5/DSD_Lab8_student/lab8/board/lab8_board.v ;         ;
+; ../rtl/sl2.v                     ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab5/DSD_Lab8_student/lab8/rtl/sl2.v          ;         ;
+; ../rtl/regfile.v                 ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab5/DSD_Lab8_student/lab8/rtl/regfile.v      ;         ;
+; ../rtl/mux2.v                    ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab5/DSD_Lab8_student/lab8/rtl/mux2.v         ;         ;
+; ../rtl/imem.v                    ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab5/DSD_Lab8_student/lab8/rtl/imem.v         ;         ;
+; ../rtl/flopenr.v                 ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab5/DSD_Lab8_student/lab8/rtl/flopenr.v      ;         ;
+; ../rtl/dmem.v                    ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab5/DSD_Lab8_student/lab8/rtl/dmem.v         ;         ;
+; ../rtl/alu.v                     ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab5/DSD_Lab8_student/lab8/rtl/alu.v          ;         ;
+; ../rtl/adder.v                   ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab5/DSD_Lab8_student/lab8/rtl/adder.v        ;         ;
+; ../exp6/mips.v                   ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab5/DSD_Lab8_student/lab8/exp6/mips.v        ;         ;
+; ../exp6/maindec.v                ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab5/DSD_Lab8_student/lab8/exp6/maindec.v     ;         ;
+; ../exp6/immext.v                 ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab5/DSD_Lab8_student/lab8/exp6/immext.v      ;         ;
+; ../exp6/datapath.v               ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab5/DSD_Lab8_student/lab8/exp6/datapath.v    ;         ;
+; ../exp6/controller.v             ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab5/DSD_Lab8_student/lab8/exp6/controller.v  ;         ;
+; ../exp6/aludec.v                 ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab5/DSD_Lab8_student/lab8/exp6/aludec.v      ;         ;
++----------------------------------+-----------------+------------------------+-------------------------------------------------------------------------------------+---------+
+
+
++--------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary            ;
++---------------------------------------------+----------+
+; Resource                                    ; Usage    ;
++---------------------------------------------+----------+
+; Estimated Total logic elements              ; 7,881    ;
+;                                             ;          ;
+; Total combinational functions               ; 4867     ;
+; Logic element usage by number of LUT inputs ;          ;
+;     -- 4 input functions                    ; 4472     ;
+;     -- 3 input functions                    ; 167      ;
+;     -- <=2 input functions                  ; 228      ;
+;                                             ;          ;
+; Logic elements by mode                      ;          ;
+;     -- normal mode                          ; 4705     ;
+;     -- arithmetic mode                      ; 162      ;
+;                                             ;          ;
+; Total registers                             ; 3186     ;
+;     -- Dedicated logic registers            ; 3186     ;
+;     -- I/O registers                        ; 0        ;
+;                                             ;          ;
+; I/O pins                                    ; 106      ;
+; Embedded Multiplier 9-bit elements          ; 0        ;
+; Maximum fan-out node                        ; CLOCK_50 ;
+; Maximum fan-out                             ; 3186     ;
+; Total fan-out                               ; 28582    ;
+; Average fan-out                             ; 3.50     ;
++---------------------------------------------+----------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                  ;
++----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+----------------------------------------------+--------------+
+; Compilation Hierarchy Node ; LC Combinationals ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                          ; Library Name ;
++----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+----------------------------------------------+--------------+
+; |lab8_top                  ; 4867 (967)        ; 3186 (36)    ; 0           ; 0            ; 0       ; 0         ; 106  ; 0            ; |lab8_top                                    ; work         ;
+;    |dmem:dm|               ; 2768 (2768)       ; 2048 (2048)  ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |lab8_top|dmem:dm                            ; work         ;
+;    |hex7seg:h0|            ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |lab8_top|hex7seg:h0                         ; work         ;
+;    |hex7seg:h1|            ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |lab8_top|hex7seg:h1                         ; work         ;
+;    |hex7seg:h2|            ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |lab8_top|hex7seg:h2                         ; work         ;
+;    |hex7seg:h3|            ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |lab8_top|hex7seg:h3                         ; work         ;
+;    |hex7seg:h4|            ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |lab8_top|hex7seg:h4                         ; work         ;
+;    |hex7seg:h5|            ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |lab8_top|hex7seg:h5                         ; work         ;
+;    |hex7seg:h6|            ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |lab8_top|hex7seg:h6                         ; work         ;
+;    |hex7seg:h7|            ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |lab8_top|hex7seg:h7                         ; work         ;
+;    |imem:im0|              ; 45 (45)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |lab8_top|imem:im0                           ; work         ;
+;    |imem:im1|              ; 9 (9)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |lab8_top|imem:im1                           ; work         ;
+;    |key_pulse:kp0|         ; 0 (0)             ; 3 (3)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |lab8_top|key_pulse:kp0                      ; work         ;
+;    |mips:cpu|              ; 944 (0)           ; 1054 (0)     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |lab8_top|mips:cpu                           ; work         ;
+;       |controller:c|       ; 19 (1)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |lab8_top|mips:cpu|controller:c              ; work         ;
+;          |aludec:ad|       ; 9 (9)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |lab8_top|mips:cpu|controller:c|aludec:ad    ; work         ;
+;          |maindec:md|      ; 9 (9)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |lab8_top|mips:cpu|controller:c|maindec:md   ; work         ;
+;       |datapath:dp|        ; 925 (1)           ; 1054 (0)     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |lab8_top|mips:cpu|datapath:dp               ; work         ;
+;          |adder:pcadd1|    ; 30 (30)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |lab8_top|mips:cpu|datapath:dp|adder:pcadd1  ; work         ;
+;          |adder:pcadd2|    ; 30 (30)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |lab8_top|mips:cpu|datapath:dp|adder:pcadd2  ; work         ;
+;          |alu:alu|         ; 144 (144)         ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |lab8_top|mips:cpu|datapath:dp|alu:alu       ; work         ;
+;          |flopenr:pcreg|   ; 24 (24)           ; 30 (30)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |lab8_top|mips:cpu|datapath:dp|flopenr:pcreg ; work         ;
+;          |mux2:pcmux|      ; 6 (6)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |lab8_top|mips:cpu|datapath:dp|mux2:pcmux    ; work         ;
+;          |mux2:resmux|     ; 32 (32)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |lab8_top|mips:cpu|datapath:dp|mux2:resmux   ; work         ;
+;          |mux2:srcbmux|    ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |lab8_top|mips:cpu|datapath:dp|mux2:srcbmux  ; work         ;
+;          |mux2:wrmux|      ; 3 (3)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |lab8_top|mips:cpu|datapath:dp|mux2:wrmux    ; work         ;
+;          |regfile:rf|      ; 654 (654)         ; 1024 (1024)  ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |lab8_top|mips:cpu|datapath:dp|regfile:rf    ; work         ;
+;    |tick_gen:tf|           ; 33 (33)           ; 19 (19)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |lab8_top|tick_gen:tf                        ; work         ;
+;    |tick_gen:ts|           ; 45 (45)           ; 26 (26)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |lab8_top|tick_gen:ts                        ; work         ;
++----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+----------------------------------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++-----------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                            ;
++-----------------------------------------+-----------------------------------------------------+
+; Register name                           ; Reason for Removal                                  ;
++-----------------------------------------+-----------------------------------------------------+
+; mips:cpu|datapath:dp|flopenr:pcreg|q[0] ; Merged with mips:cpu|datapath:dp|flopenr:pcreg|q[1] ;
+; mips:cpu|datapath:dp|flopenr:pcreg|q[1] ; Stuck at GND due to stuck port data_in              ;
+; count[0]                                ; Merged with blink                                   ;
+; tick_gen:tf|cnt[0]                      ; Merged with tick_gen:ts|cnt[0]                      ;
+; tick_gen:tf|cnt[1]                      ; Merged with tick_gen:ts|cnt[1]                      ;
+; Total Number of Removed Registers = 5   ;                                                     ;
++-----------------------------------------+-----------------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 3186  ;
+; Number of registers using Synchronous Clear  ; 32    ;
+; Number of registers using Synchronous Load   ; 24    ;
+; Number of registers using Asynchronous Clear ; 77    ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 3134  ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++--------------------------------------------------+
+; Inverted Register Statistics                     ;
++----------------------------------------+---------+
+; Inverted Register                      ; Fan out ;
++----------------------------------------+---------+
+; rsync[1]                               ; 113     ;
+; rsync[0]                               ; 1       ;
+; Total number of inverted registers = 2 ;         ;
++----------------------------------------+---------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                   ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                         ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------+
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; Yes        ; |lab8_top|mips:cpu|datapath:dp|flopenr:pcreg|q[22] ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |lab8_top|mips:cpu|datapath:dp|flopenr:pcreg|q[28] ;
+; 3:1                ; 24 bits   ; 48 LEs        ; 48 LEs               ; 0 LEs                  ; Yes        ; |lab8_top|mips:cpu|datapath:dp|flopenr:pcreg|q[8]  ;
+; 3:1                ; 33 bits   ; 66 LEs        ; 33 LEs               ; 33 LEs                 ; Yes        ; |lab8_top|count[11]                                ;
+; 4:1                ; 31 bits   ; 62 LEs        ; 62 LEs               ; 0 LEs                  ; No         ; |lab8_top|mips:cpu|datapath:dp|alu:alu|Mux18       ;
+; 4:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; No         ; |lab8_top|mips:cpu|controller:c|aludec:ad|Mux1     ;
+; 4:1                ; 31 bits   ; 62 LEs        ; 62 LEs               ; 0 LEs                  ; No         ; |lab8_top|mips:cpu|datapath:dp|alu:alu|bb[25]      ;
+; 17:1               ; 32 bits   ; 352 LEs       ; 352 LEs              ; 0 LEs                  ; No         ; |lab8_top|mips:cpu|datapath:dp|regfile:rf|rd1[16]  ;
+; 17:1               ; 32 bits   ; 352 LEs       ; 352 LEs              ; 0 LEs                  ; No         ; |lab8_top|mips:cpu|datapath:dp|regfile:rf|rd2[21]  ;
+; 40:1               ; 2 bits    ; 52 LEs        ; 52 LEs               ; 0 LEs                  ; No         ; |lab8_top|Mux30                                    ;
+; 40:1               ; 3 bits    ; 78 LEs        ; 78 LEs               ; 0 LEs                  ; No         ; |lab8_top|Mux6                                     ;
+; 40:1               ; 27 bits   ; 702 LEs       ; 702 LEs              ; 0 LEs                  ; No         ; |lab8_top|Mux18                                    ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------+
+
+
++--------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: Top-level Entity: |lab8_top ;
++----------------+-------------+-------------------------------------------+
+; Parameter Name ; Value       ; Type                                      ;
++----------------+-------------+-------------------------------------------+
+; PROG0          ; memfile.dat ; String                                    ;
+; PROG1          ; fib.dat     ; String                                    ;
+; N_SLOW         ; 25000000    ; Signed Integer                            ;
+; N_FAST         ; 1000000     ; Signed Integer                            ;
++----------------+-------------+-------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------+
+; Parameter Settings for User Entity Instance: tick_gen:ts ;
++----------------+----------+------------------------------+
+; Parameter Name ; Value    ; Type                         ;
++----------------+----------+------------------------------+
+; N              ; 25000000 ; Signed Integer               ;
++----------------+----------+------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------+
+; Parameter Settings for User Entity Instance: tick_gen:tf ;
++----------------+---------+-------------------------------+
+; Parameter Name ; Value   ; Type                          ;
++----------------+---------+-------------------------------+
+; N              ; 1000000 ; Signed Integer                ;
++----------------+---------+-------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: mips:cpu|datapath:dp|flopenr:pcreg ;
++----------------+-------+--------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                   ;
++----------------+-------+--------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                         ;
++----------------+-------+--------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: mips:cpu|datapath:dp|mux2:wrmux ;
++----------------+-------+-----------------------------------------------------+
+; Parameter Name ; Value ; Type                                                ;
++----------------+-------+-----------------------------------------------------+
+; WIDTH          ; 5     ; Signed Integer                                      ;
++----------------+-------+-----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: mips:cpu|datapath:dp|mux2:srcbmux ;
++----------------+-------+-------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                  ;
++----------------+-------+-------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                        ;
++----------------+-------+-------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: mips:cpu|datapath:dp|mux2:resmux ;
++----------------+-------+------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                 ;
++----------------+-------+------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                       ;
++----------------+-------+------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: mips:cpu|datapath:dp|mux2:pcbrmux ;
++----------------+-------+-------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                  ;
++----------------+-------+-------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                        ;
++----------------+-------+-------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: mips:cpu|datapath:dp|mux2:pcmux ;
++----------------+-------+-----------------------------------------------------+
+; Parameter Name ; Value ; Type                                                ;
++----------------+-------+-----------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                      ;
++----------------+-------+-----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------+
+; Parameter Settings for User Entity Instance: imem:im0 ;
++----------------+-------------+------------------------+
+; Parameter Name ; Value       ; Type                   ;
++----------------+-------------+------------------------+
+; FILE           ; memfile.dat ; String                 ;
++----------------+-------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------+
+; Parameter Settings for User Entity Instance: imem:im1 ;
++----------------+---------+----------------------------+
+; Parameter Name ; Value   ; Type                       ;
++----------------+---------+----------------------------+
+; FILE           ; fib.dat ; String                     ;
++----------------+---------+----------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------+
+; Port Connectivity Checks: "mips:cpu|datapath:dp|mux2:pcmux" ;
++----------+-------+----------+-------------------------------+
+; Port     ; Type  ; Severity ; Details                       ;
++----------+-------+----------+-------------------------------+
+; d1[1..0] ; Input ; Info     ; Stuck at GND                  ;
++----------+-------+----------+-------------------------------+
+
+
++---------------------------------------------------------------+
+; Port Connectivity Checks: "mips:cpu|datapath:dp|adder:pcadd1" ;
++----------+-------+----------+---------------------------------+
+; Port     ; Type  ; Severity ; Details                         ;
++----------+-------+----------+---------------------------------+
+; b[31..3] ; Input ; Info     ; Stuck at GND                    ;
+; b[1..0]  ; Input ; Info     ; Stuck at GND                    ;
+; b[2]     ; Input ; Info     ; Stuck at VCC                    ;
++----------+-------+----------+---------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "key_pulse:kp0"                                                                         ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; rst_n   ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; pressed ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:11     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 32-bit Analysis & Synthesis
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+    Info: Processing started: Wed Nov 18 14:33:50 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off lab8 -c lab8
+Warning (20028): Parallel compilation is not licensed and has been disabled
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab5/dsd_lab8_student/lab8/board/lab8_top.v
+    Info (12023): Found entity 1: lab8_top
+Info (12021): Found 3 design units, including 3 entities, in source file /university/dsd lab/ititdk22137_dsd_lab5/dsd_lab8_student/lab8/board/lab8_board.v
+    Info (12023): Found entity 1: hex7seg
+    Info (12023): Found entity 2: tick_gen
+    Info (12023): Found entity 3: key_pulse
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab5/dsd_lab8_student/lab8/rtl/sl2.v
+    Info (12023): Found entity 1: sl2
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab5/dsd_lab8_student/lab8/rtl/signext.v
+    Info (12023): Found entity 1: signext
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab5/dsd_lab8_student/lab8/rtl/regfile.v
+    Info (12023): Found entity 1: regfile
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab5/dsd_lab8_student/lab8/rtl/mux2.v
+    Info (12023): Found entity 1: mux2
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab5/dsd_lab8_student/lab8/rtl/imem.v
+    Info (12023): Found entity 1: imem
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab5/dsd_lab8_student/lab8/rtl/flopenr.v
+    Info (12023): Found entity 1: flopenr
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab5/dsd_lab8_student/lab8/rtl/dmem.v
+    Info (12023): Found entity 1: dmem
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab5/dsd_lab8_student/lab8/rtl/alu.v
+    Info (12023): Found entity 1: alu
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab5/dsd_lab8_student/lab8/rtl/adder.v
+    Info (12023): Found entity 1: adder
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab5/dsd_lab8_student/lab8/exp6/mips.v
+    Info (12023): Found entity 1: mips
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab5/dsd_lab8_student/lab8/exp6/maindec.v
+    Info (12023): Found entity 1: maindec
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab5/dsd_lab8_student/lab8/exp6/immext.v
+    Info (12023): Found entity 1: immext
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab5/dsd_lab8_student/lab8/exp6/datapath.v
+    Info (12023): Found entity 1: datapath
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab5/dsd_lab8_student/lab8/exp6/controller.v
+    Info (12023): Found entity 1: controller
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab5/dsd_lab8_student/lab8/exp6/aludec.v
+    Info (12023): Found entity 1: aludec
+Info (12127): Elaborating entity "lab8_top" for the top level hierarchy
+Info (12128): Elaborating entity "key_pulse" for hierarchy "key_pulse:kp0"
+Info (12128): Elaborating entity "tick_gen" for hierarchy "tick_gen:ts"
+Info (12128): Elaborating entity "tick_gen" for hierarchy "tick_gen:tf"
+Info (12128): Elaborating entity "mips" for hierarchy "mips:cpu"
+Info (12128): Elaborating entity "controller" for hierarchy "mips:cpu|controller:c"
+Info (12128): Elaborating entity "maindec" for hierarchy "mips:cpu|controller:c|maindec:md"
+Info (12128): Elaborating entity "aludec" for hierarchy "mips:cpu|controller:c|aludec:ad"
+Info (12128): Elaborating entity "datapath" for hierarchy "mips:cpu|datapath:dp"
+Info (12128): Elaborating entity "flopenr" for hierarchy "mips:cpu|datapath:dp|flopenr:pcreg"
+Info (12128): Elaborating entity "adder" for hierarchy "mips:cpu|datapath:dp|adder:pcadd1"
+Info (12128): Elaborating entity "regfile" for hierarchy "mips:cpu|datapath:dp|regfile:rf"
+Info (12128): Elaborating entity "mux2" for hierarchy "mips:cpu|datapath:dp|mux2:wrmux"
+Info (12128): Elaborating entity "immext" for hierarchy "mips:cpu|datapath:dp|immext:se"
+Info (12128): Elaborating entity "mux2" for hierarchy "mips:cpu|datapath:dp|mux2:srcbmux"
+Info (12128): Elaborating entity "alu" for hierarchy "mips:cpu|datapath:dp|alu:alu"
+Info (12128): Elaborating entity "sl2" for hierarchy "mips:cpu|datapath:dp|sl2:immsh"
+Info (12128): Elaborating entity "imem" for hierarchy "imem:im0"
+Warning (10030): Net "RAM.data_a" at imem.v(8) has no driver or initial value, using a default initial value '0'
+Warning (10030): Net "RAM.waddr_a" at imem.v(8) has no driver or initial value, using a default initial value '0'
+Warning (10030): Net "RAM.we_a" at imem.v(8) has no driver or initial value, using a default initial value '0'
+Info (12128): Elaborating entity "imem" for hierarchy "imem:im1"
+Warning (10030): Net "RAM.data_a" at imem.v(8) has no driver or initial value, using a default initial value '0'
+Warning (10030): Net "RAM.waddr_a" at imem.v(8) has no driver or initial value, using a default initial value '0'
+Warning (10030): Net "RAM.we_a" at imem.v(8) has no driver or initial value, using a default initial value '0'
+Info (12128): Elaborating entity "dmem" for hierarchy "dmem:dm"
+Info (12128): Elaborating entity "hex7seg" for hierarchy "hex7seg:h0"
+Info (276014): Found 1 instances of uninferred RAM logic
+    Info (276007): RAM logic "dmem:dm|RAM" is uninferred due to asynchronous read logic
+Info (13000): Registers with preset signals will power-up high
+Info (13003): DEV_CLRn pin will set, and not reset, register with preset signal due to NOT Gate Push-Back
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "LEDG[3]" is stuck at GND
+    Warning (13410): Pin "LEDG[4]" is stuck at GND
+    Warning (13410): Pin "LEDG[5]" is stuck at GND
+    Warning (13410): Pin "LEDG[6]" is stuck at GND
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Warning (21074): Design contains 3 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "KEY[2]"
+    Warning (15610): No output dependent on input pin "KEY[3]"
+    Warning (15610): No output dependent on input pin "SW[11]"
+Info (21057): Implemented 8053 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 23 input pins
+    Info (21059): Implemented 83 output pins
+    Info (21061): Implemented 7947 logic cells
+Info: Quartus II 32-bit Analysis & Synthesis was successful. 0 errors, 16 warnings
+    Info: Peak virtual memory: 381 megabytes
+    Info: Processing ended: Wed Nov 18 14:34:03 2026
+    Info: Elapsed time: 00:00:13
+    Info: Total CPU time (on all processors): 00:00:13
+
+

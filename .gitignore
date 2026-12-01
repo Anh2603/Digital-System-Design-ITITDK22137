@@ -1,0 +1,23 @@
+# Quartus and simulator caches
+db/
+incremental_db/
+work/
+work_lib/
+*.qws
+*.wlf
+*.smsg
+*.rdb
+*.qdb
+*.jdi
+transcript
+
+# Temporary and editor files
+~$*
+*.bak
+*.swp
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.venv/
+node_modules/

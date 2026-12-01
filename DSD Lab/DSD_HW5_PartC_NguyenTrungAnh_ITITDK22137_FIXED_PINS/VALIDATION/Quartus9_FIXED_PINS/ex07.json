@@ -1,0 +1,17 @@
+{
+  "example": 7,
+  "tool": "Quartus II 9.0 Build 132",
+  "exit_code": 0,
+  "full_compilation_success": true,
+  "expected_pin_count": 106,
+  "matched_fitted_pins": 106,
+  "pin_mismatches": [],
+  "invalid_pin_warnings": [],
+  "seconds": 9.3,
+  "work_directory": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\10\\28\\01a18034-d190-7a22-8277-5f5844009b39\\dsd_fixedpins_ex07_1jpi8wkj\\project",
+  "hardware_status": "Not tested on DE2",
+  "quartus13_status": "Not compiled in Quartus 13.0 SP1",
+  "success": true,
+  "license_blocked": false,
+  "fitted_pin_status": "Verified: 106/106 match"
+}

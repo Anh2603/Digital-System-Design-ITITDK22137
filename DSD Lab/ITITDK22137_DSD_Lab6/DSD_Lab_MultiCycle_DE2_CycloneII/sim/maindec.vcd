@@ -1,0 +1,190 @@
+$date
+	Mon Nov 30 14:36:20 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module tb_maindec_manual $end
+$var wire 4 ! state [3:0] $end
+$var wire 1 " regwrite $end
+$var wire 1 # regdst $end
+$var wire 1 $ pcwrite $end
+$var wire 2 % pcsrc [1:0] $end
+$var wire 1 & memwrite $end
+$var wire 1 ' memtoreg $end
+$var wire 1 ( irwrite $end
+$var wire 1 ) iord $end
+$var wire 1 * branch $end
+$var wire 1 + bne $end
+$var wire 2 , alusrcb [1:0] $end
+$var wire 1 - alusrca $end
+$var wire 2 . aluop [1:0] $end
+$var reg 1 / clk $end
+$var reg 6 0 op [5:0] $end
+$var reg 1 1 reset $end
+$scope module dut $end
+$var wire 1 / clk $end
+$var wire 6 2 op [5:0] $end
+$var wire 1 1 reset $end
+$var wire 1 " regwrite $end
+$var wire 1 # regdst $end
+$var wire 1 $ pcwrite $end
+$var wire 2 3 pcsrc [1:0] $end
+$var wire 1 & memwrite $end
+$var wire 1 ' memtoreg $end
+$var wire 1 ( irwrite $end
+$var wire 1 ) iord $end
+$var wire 1 * branch $end
+$var wire 1 + bne $end
+$var wire 2 4 alusrcb [1:0] $end
+$var wire 1 - alusrca $end
+$var wire 2 5 aluop [1:0] $end
+$var parameter 6 6 ADDI $end
+$var parameter 4 7 ADDIEX $end
+$var parameter 4 8 ADDIWB $end
+$var parameter 6 9 BEQ $end
+$var parameter 4 : BEQEX $end
+$var parameter 6 ; BNE $end
+$var parameter 4 < BNEEX $end
+$var parameter 4 = DECODE $end
+$var parameter 4 > FETCH $end
+$var parameter 6 ? J $end
+$var parameter 4 @ JEX $end
+$var parameter 6 A LW $end
+$var parameter 4 B MEMADR $end
+$var parameter 4 C MEMRD $end
+$var parameter 4 D MEMWB $end
+$var parameter 4 E MEMWR $end
+$var parameter 6 F RTYPE $end
+$var parameter 4 G RTYPEEX $end
+$var parameter 4 H RTYPEWB $end
+$var parameter 6 I SW $end
+$var reg 15 J controls [14:0] $end
+$var reg 4 K nextstate [3:0] $end
+$var reg 4 L state [3:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b101011 I
+b111 H
+b110 G
+b0 F
+b101 E
+b100 D
+b11 C
+b10 B
+b100011 A
+b1011 @
+b10 ?
+b0 >
+b1 =
+b1100 <
+b101 ;
+b1000 :
+b100 9
+b1010 8
+b1001 7
+b1000 6
+$end
+#0
+$dumpvars
+b0 L
+b1 K
+b101000000010000 J
+b0 5
+b1 4
+b0 3
+b100011 2
+11
+b100011 0
+0/
+b0 .
+0-
+b1 ,
+0+
+0*
+0)
+1(
+0'
+0&
+b0 %
+1$
+0#
+0"
+b0 !
+$end
+#5
+1/
+#10
+0/
+#15
+1/
+#16
+01
+#20
+0/
+#25
+0$
+0(
+b11 ,
+b11 4
+b110000 J
+b10 K
+b1 !
+b1 L
+1/
+#30
+0/
+#35
+1-
+b10 ,
+b10 4
+b10000100000 J
+b11 K
+b10 !
+b10 L
+1/
+#40
+0/
+#45
+0-
+1)
+b0 ,
+b0 4
+b100000000 J
+b100 K
+b11 !
+b11 L
+1/
+#50
+0/
+#55
+1"
+0)
+1'
+b100010000000 J
+b0 K
+b100 !
+b100 L
+1/
+#60
+0/
+#65
+1$
+1(
+0"
+0'
+b1 ,
+b1 4
+b101000000010000 J
+b1 K
+b0 !
+b0 L
+1/
+#70
+0/

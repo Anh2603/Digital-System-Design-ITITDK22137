@@ -1,0 +1,19 @@
+Checker: pyslang 12.1.0
+Top: de2_top_ex15
+Syntax/elaboration errors: 0
+Pin assignments: 106 unique ports and physical locations
+Quartus 13.0 SP1: Not compiled in Quartus
+Hardware: Not tested on DE2
+
+source:255:14: warning: implicit conversion changes signedness from 'reg signed[3:0]' to 'logic[3:0]' [-Wsign-conversion]
+      tmp <= tmp + 1'b1;
+             ^~~ ~
+source:255:18: warning: arithmetic between operands of different types ('reg signed[3:0]' and 'bit[0:0]') [-Warith-op-mismatch]
+      tmp <= tmp + 1'b1;
+             ~~~ ^ ~~~~
+source:324:13: warning: comparison of differently signed types ('reg[31:0]' and 'integer') [-Wsign-compare]
+    if (cnt == DIV - 1) begin cnt <= 0; slow <= ~slow; end
+        ~~~ ^~ ~~~~~~~
+source:341:38: warning: implicit conversion changes signedness from 'logic signed[3:0]' to 'logic[3:0]' [-Wsign-conversion]
+cnt_signed_behav  dut (.clk(clk), .q(q), .clr(~KEY[1]));
+                                     ^

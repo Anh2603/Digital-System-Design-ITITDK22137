@@ -1,0 +1,16 @@
+Checker: pyslang 12.1.0
+Top: de2_top_ex35
+Syntax/elaboration errors: 0
+Pin assignments: 106 unique ports and physical locations
+Quartus 13.0 SP1: Not compiled in Quartus
+Hardware: Not tested on DE2
+
+source:233:22: warning: arithmetic between operands of different types ('logic[7:0]' and 'logic') [-Warith-op-mismatch]
+  assign tmp = a + b + ci;
+               ~~~~~ ^ ~~
+source:242:23: warning: arithmetic between operands of different types ('logic[7:0]' and 'logic') [-Warith-op-mismatch]
+    {co, sum} = a + b + ci;
+                ~~~~~ ^ ~~
+source:309:13: warning: comparison of differently signed types ('reg[31:0]' and 'integer') [-Wsign-compare]
+    if (cnt == DIV - 1) begin cnt <= 0; slow <= ~slow; end
+        ~~~ ^~ ~~~~~~~

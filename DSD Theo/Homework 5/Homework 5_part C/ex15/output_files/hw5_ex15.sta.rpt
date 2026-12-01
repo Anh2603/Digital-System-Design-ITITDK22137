@@ -1,0 +1,889 @@
+TimeQuest Timing Analyzer report for hw5_ex15
+Sat Oct 31 10:06:02 2026
+Quartus II 32-bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. TimeQuest Timing Analyzer Summary
+  3. Parallel Compilation
+  4. Clocks
+  5. Slow Model Fmax Summary
+  6. Slow Model Setup Summary
+  7. Slow Model Hold Summary
+  8. Slow Model Recovery Summary
+  9. Slow Model Removal Summary
+ 10. Slow Model Minimum Pulse Width Summary
+ 11. Slow Model Setup: 'KEY[0]'
+ 12. Slow Model Hold: 'KEY[0]'
+ 13. Slow Model Minimum Pulse Width: 'KEY[0]'
+ 14. Clock to Output Times
+ 15. Minimum Clock to Output Times
+ 16. Propagation Delay
+ 17. Minimum Propagation Delay
+ 18. Fast Model Setup Summary
+ 19. Fast Model Hold Summary
+ 20. Fast Model Recovery Summary
+ 21. Fast Model Removal Summary
+ 22. Fast Model Minimum Pulse Width Summary
+ 23. Fast Model Setup: 'KEY[0]'
+ 24. Fast Model Hold: 'KEY[0]'
+ 25. Fast Model Minimum Pulse Width: 'KEY[0]'
+ 26. Clock to Output Times
+ 27. Minimum Clock to Output Times
+ 28. Propagation Delay
+ 29. Minimum Propagation Delay
+ 30. Multicorner Timing Analysis Summary
+ 31. Clock to Output Times
+ 32. Minimum Clock to Output Times
+ 33. Progagation Delay
+ 34. Minimum Progagation Delay
+ 35. Setup Transfers
+ 36. Hold Transfers
+ 37. Report TCCS
+ 38. Report RSKM
+ 39. Unconstrained Paths
+ 40. TimeQuest Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++----------------------------------------------------------------------------------------+
+; TimeQuest Timing Analyzer Summary                                                      ;
++--------------------+-------------------------------------------------------------------+
+; Quartus II Version ; Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition ;
+; Revision Name      ; hw5_ex15                                                          ;
+; Device Family      ; Cyclone II                                                        ;
+; Device Name        ; EP2C35F672C6                                                      ;
+; Timing Models      ; Final                                                             ;
+; Delay Model        ; Combined                                                          ;
+; Rise/Fall Delays   ; Unavailable                                                       ;
++--------------------+-------------------------------------------------------------------+
+
+
+Parallel compilation was disabled, but you have multiple processors available. Enable parallel compilation to reduce compilation time.
++-------------------------------------+
+; Parallel Compilation                ;
++----------------------------+--------+
+; Processors                 ; Number ;
++----------------------------+--------+
+; Number detected on machine ; 16     ;
+; Maximum allowed            ; 1      ;
++----------------------------+--------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                             ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+------------+
+; Clock Name ; Type ; Period ; Frequency  ; Rise  ; Fall  ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets    ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+------------+
+; KEY[0]     ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { KEY[0] } ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+------------+
+
+
++-----------------------------------------------------------------------------------------------------------+
+; Slow Model Fmax Summary                                                                                   ;
++------------+-----------------+------------+---------------------------------------------------------------+
+; Fmax       ; Restricted Fmax ; Clock Name ; Note                                                          ;
++------------+-----------------+------------+---------------------------------------------------------------+
+; 820.34 MHz ; 450.05 MHz      ; KEY[0]     ; limit due to minimum period restriction (max I/O toggle rate) ;
++------------+-----------------+------------+---------------------------------------------------------------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++---------------------------------+
+; Slow Model Setup Summary        ;
++--------+--------+---------------+
+; Clock  ; Slack  ; End Point TNS ;
++--------+--------+---------------+
+; KEY[0] ; -0.219 ; -0.268        ;
++--------+--------+---------------+
+
+
++--------------------------------+
+; Slow Model Hold Summary        ;
++--------+-------+---------------+
+; Clock  ; Slack ; End Point TNS ;
++--------+-------+---------------+
+; KEY[0] ; 0.391 ; 0.000         ;
++--------+-------+---------------+
+
+
+-------------------------------
+; Slow Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Slow Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++----------------------------------------+
+; Slow Model Minimum Pulse Width Summary ;
++--------+--------+----------------------+
+; Clock  ; Slack  ; End Point TNS        ;
++--------+--------+----------------------+
+; KEY[0] ; -1.222 ; -5.222               ;
++--------+--------+----------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Setup: 'KEY[0]'                                                                                                               ;
++--------+-----------------------------+-----------------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node                   ; To Node                     ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+-----------------------------+-----------------------------+--------------+-------------+--------------+------------+------------+
+; -0.219 ; cnt_signed_behav:dut|tmp[1] ; cnt_signed_behav:dut|tmp[3] ; KEY[0]       ; KEY[0]      ; 1.000        ; 0.000      ; 1.255      ;
+; -0.049 ; cnt_signed_behav:dut|tmp[1] ; cnt_signed_behav:dut|tmp[2] ; KEY[0]       ; KEY[0]      ; 1.000        ; 0.000      ; 1.085      ;
+; -0.044 ; cnt_signed_behav:dut|tmp[0] ; cnt_signed_behav:dut|tmp[3] ; KEY[0]       ; KEY[0]      ; 1.000        ; 0.000      ; 1.080      ;
+; 0.226  ; cnt_signed_behav:dut|tmp[0] ; cnt_signed_behav:dut|tmp[2] ; KEY[0]       ; KEY[0]      ; 1.000        ; 0.000      ; 0.810      ;
+; 0.229  ; cnt_signed_behav:dut|tmp[0] ; cnt_signed_behav:dut|tmp[1] ; KEY[0]       ; KEY[0]      ; 1.000        ; 0.000      ; 0.807      ;
+; 0.245  ; cnt_signed_behav:dut|tmp[2] ; cnt_signed_behav:dut|tmp[3] ; KEY[0]       ; KEY[0]      ; 1.000        ; 0.000      ; 0.791      ;
+; 0.379  ; cnt_signed_behav:dut|tmp[0] ; cnt_signed_behav:dut|tmp[0] ; KEY[0]       ; KEY[0]      ; 1.000        ; 0.000      ; 0.657      ;
+; 0.379  ; cnt_signed_behav:dut|tmp[3] ; cnt_signed_behav:dut|tmp[3] ; KEY[0]       ; KEY[0]      ; 1.000        ; 0.000      ; 0.657      ;
+; 0.379  ; cnt_signed_behav:dut|tmp[2] ; cnt_signed_behav:dut|tmp[2] ; KEY[0]       ; KEY[0]      ; 1.000        ; 0.000      ; 0.657      ;
+; 0.379  ; cnt_signed_behav:dut|tmp[1] ; cnt_signed_behav:dut|tmp[1] ; KEY[0]       ; KEY[0]      ; 1.000        ; 0.000      ; 0.657      ;
++--------+-----------------------------+-----------------------------+--------------+-------------+--------------+------------+------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Hold: 'KEY[0]'                                                                                                               ;
++-------+-----------------------------+-----------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                   ; To Node                     ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-----------------------------+-----------------------------+--------------+-------------+--------------+------------+------------+
+; 0.391 ; cnt_signed_behav:dut|tmp[0] ; cnt_signed_behav:dut|tmp[0] ; KEY[0]       ; KEY[0]      ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; cnt_signed_behav:dut|tmp[1] ; cnt_signed_behav:dut|tmp[1] ; KEY[0]       ; KEY[0]      ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; cnt_signed_behav:dut|tmp[2] ; cnt_signed_behav:dut|tmp[2] ; KEY[0]       ; KEY[0]      ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; cnt_signed_behav:dut|tmp[3] ; cnt_signed_behav:dut|tmp[3] ; KEY[0]       ; KEY[0]      ; 0.000        ; 0.000      ; 0.657      ;
+; 0.525 ; cnt_signed_behav:dut|tmp[2] ; cnt_signed_behav:dut|tmp[3] ; KEY[0]       ; KEY[0]      ; 0.000        ; 0.000      ; 0.791      ;
+; 0.541 ; cnt_signed_behav:dut|tmp[0] ; cnt_signed_behav:dut|tmp[1] ; KEY[0]       ; KEY[0]      ; 0.000        ; 0.000      ; 0.807      ;
+; 0.544 ; cnt_signed_behav:dut|tmp[0] ; cnt_signed_behav:dut|tmp[2] ; KEY[0]       ; KEY[0]      ; 0.000        ; 0.000      ; 0.810      ;
+; 0.814 ; cnt_signed_behav:dut|tmp[0] ; cnt_signed_behav:dut|tmp[3] ; KEY[0]       ; KEY[0]      ; 0.000        ; 0.000      ; 1.080      ;
+; 0.819 ; cnt_signed_behav:dut|tmp[1] ; cnt_signed_behav:dut|tmp[2] ; KEY[0]       ; KEY[0]      ; 0.000        ; 0.000      ; 1.085      ;
+; 0.989 ; cnt_signed_behav:dut|tmp[1] ; cnt_signed_behav:dut|tmp[3] ; KEY[0]       ; KEY[0]      ; 0.000        ; 0.000      ; 1.255      ;
++-------+-----------------------------+-----------------------------+--------------+-------------+--------------+------------+------------+
+
+
++---------------------------------------------------------------------------------------------------------------+
+; Slow Model Minimum Pulse Width: 'KEY[0]'                                                                      ;
++--------+--------------+----------------+------------------+--------+------------+-----------------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock  ; Clock Edge ; Target                      ;
++--------+--------------+----------------+------------------+--------+------------+-----------------------------+
+; -1.222 ; 1.000        ; 2.222          ; Port Rate        ; KEY[0] ; Rise       ; KEY[0]                      ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; cnt_signed_behav:dut|tmp[0] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; cnt_signed_behav:dut|tmp[0] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; cnt_signed_behav:dut|tmp[1] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; cnt_signed_behav:dut|tmp[1] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; cnt_signed_behav:dut|tmp[2] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; cnt_signed_behav:dut|tmp[2] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; cnt_signed_behav:dut|tmp[3] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; cnt_signed_behav:dut|tmp[3] ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; KEY[0] ; Rise       ; KEY[0]|combout              ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; KEY[0] ; Rise       ; KEY[0]|combout              ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; KEY[0] ; Rise       ; dut|tmp[0]|clk              ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; KEY[0] ; Rise       ; dut|tmp[0]|clk              ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; KEY[0] ; Rise       ; dut|tmp[1]|clk              ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; KEY[0] ; Rise       ; dut|tmp[1]|clk              ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; KEY[0] ; Rise       ; dut|tmp[2]|clk              ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; KEY[0] ; Rise       ; dut|tmp[2]|clk              ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; KEY[0] ; Rise       ; dut|tmp[3]|clk              ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; KEY[0] ; Rise       ; dut|tmp[3]|clk              ;
++--------+--------------+----------------+------------------+--------+------------+-----------------------------+
+
+
++-------------------------------------------------------------------------+
+; Clock to Output Times                                                   ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; LEDG[*]   ; KEY[0]     ; 9.923  ; 9.923  ; Rise       ; KEY[0]          ;
+;  LEDG[8]  ; KEY[0]     ; 9.923  ; 9.923  ; Rise       ; KEY[0]          ;
+; HEX0[*]   ; KEY[0]     ; 10.118 ; 10.118 ; Fall       ; KEY[0]          ;
+;  HEX0[0]  ; KEY[0]     ; 10.117 ; 10.117 ; Fall       ; KEY[0]          ;
+;  HEX0[1]  ; KEY[0]     ; 10.118 ; 10.118 ; Fall       ; KEY[0]          ;
+;  HEX0[2]  ; KEY[0]     ; 9.956  ; 9.956  ; Fall       ; KEY[0]          ;
+;  HEX0[3]  ; KEY[0]     ; 9.239  ; 9.239  ; Fall       ; KEY[0]          ;
+;  HEX0[4]  ; KEY[0]     ; 9.264  ; 9.264  ; Fall       ; KEY[0]          ;
+;  HEX0[5]  ; KEY[0]     ; 9.719  ; 9.719  ; Fall       ; KEY[0]          ;
+;  HEX0[6]  ; KEY[0]     ; 9.854  ; 9.854  ; Fall       ; KEY[0]          ;
+; LEDG[*]   ; KEY[0]     ; 9.923  ; 9.923  ; Fall       ; KEY[0]          ;
+;  LEDG[0]  ; KEY[0]     ; 7.526  ; 7.526  ; Fall       ; KEY[0]          ;
+;  LEDG[8]  ; KEY[0]     ; 9.923  ; 9.923  ; Fall       ; KEY[0]          ;
+; LEDR[*]   ; KEY[0]     ; 7.802  ; 7.802  ; Fall       ; KEY[0]          ;
+;  LEDR[0]  ; KEY[0]     ; 7.670  ; 7.670  ; Fall       ; KEY[0]          ;
+;  LEDR[1]  ; KEY[0]     ; 7.802  ; 7.802  ; Fall       ; KEY[0]          ;
+;  LEDR[2]  ; KEY[0]     ; 7.068  ; 7.068  ; Fall       ; KEY[0]          ;
+;  LEDR[3]  ; KEY[0]     ; 7.719  ; 7.719  ; Fall       ; KEY[0]          ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Minimum Clock to Output Times                                         ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; LEDG[*]   ; KEY[0]     ; 9.923 ; 9.923 ; Rise       ; KEY[0]          ;
+;  LEDG[8]  ; KEY[0]     ; 9.923 ; 9.923 ; Rise       ; KEY[0]          ;
+; HEX0[*]   ; KEY[0]     ; 9.168 ; 9.168 ; Fall       ; KEY[0]          ;
+;  HEX0[0]  ; KEY[0]     ; 9.967 ; 9.967 ; Fall       ; KEY[0]          ;
+;  HEX0[1]  ; KEY[0]     ; 9.974 ; 9.974 ; Fall       ; KEY[0]          ;
+;  HEX0[2]  ; KEY[0]     ; 9.408 ; 9.408 ; Fall       ; KEY[0]          ;
+;  HEX0[3]  ; KEY[0]     ; 9.168 ; 9.168 ; Fall       ; KEY[0]          ;
+;  HEX0[4]  ; KEY[0]     ; 9.193 ; 9.193 ; Fall       ; KEY[0]          ;
+;  HEX0[5]  ; KEY[0]     ; 9.571 ; 9.571 ; Fall       ; KEY[0]          ;
+;  HEX0[6]  ; KEY[0]     ; 9.704 ; 9.704 ; Fall       ; KEY[0]          ;
+; LEDG[*]   ; KEY[0]     ; 7.526 ; 7.526 ; Fall       ; KEY[0]          ;
+;  LEDG[0]  ; KEY[0]     ; 7.526 ; 7.526 ; Fall       ; KEY[0]          ;
+;  LEDG[8]  ; KEY[0]     ; 9.923 ; 9.923 ; Fall       ; KEY[0]          ;
+; LEDR[*]   ; KEY[0]     ; 7.068 ; 7.068 ; Fall       ; KEY[0]          ;
+;  LEDR[0]  ; KEY[0]     ; 7.670 ; 7.670 ; Fall       ; KEY[0]          ;
+;  LEDR[1]  ; KEY[0]     ; 7.802 ; 7.802 ; Fall       ; KEY[0]          ;
+;  LEDR[2]  ; KEY[0]     ; 7.068 ; 7.068 ; Fall       ; KEY[0]          ;
+;  LEDR[3]  ; KEY[0]     ; 7.719 ; 7.719 ; Fall       ; KEY[0]          ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++--------------------------------------------------------------+
+; Propagation Delay                                            ;
++------------+-------------+--------+--------+--------+--------+
+; Input Port ; Output Port ; RR     ; RF     ; FR     ; FF     ;
++------------+-------------+--------+--------+--------+--------+
+; KEY[3]     ; HEX0[0]     ; 10.747 ;        ;        ; 10.747 ;
+; KEY[3]     ; HEX0[1]     ; 10.720 ;        ;        ; 10.720 ;
+; KEY[3]     ; HEX0[2]     ; 10.736 ;        ;        ; 10.736 ;
+; KEY[3]     ; HEX0[3]     ;        ; 10.504 ; 10.504 ;        ;
+; KEY[3]     ; HEX0[4]     ;        ; 10.530 ; 10.530 ;        ;
+; KEY[3]     ; HEX0[5]     ;        ; 10.493 ; 10.493 ;        ;
+; KEY[3]     ; HEX0[6]     ;        ; 10.484 ; 10.484 ;        ;
+; KEY[3]     ; HEX1[0]     ; 8.880  ;        ;        ; 8.880  ;
+; KEY[3]     ; HEX1[1]     ; 8.880  ;        ;        ; 8.880  ;
+; KEY[3]     ; HEX1[2]     ; 8.708  ;        ;        ; 8.708  ;
+; KEY[3]     ; HEX1[3]     ; 8.708  ;        ;        ; 8.708  ;
+; KEY[3]     ; HEX1[6]     ; 8.726  ;        ;        ; 8.726  ;
+; KEY[3]     ; HEX2[1]     ; 8.386  ;        ;        ; 8.386  ;
+; KEY[3]     ; HEX2[2]     ; 8.426  ;        ;        ; 8.426  ;
+; KEY[3]     ; HEX3[0]     ; 8.389  ;        ;        ; 8.389  ;
+; KEY[3]     ; HEX3[1]     ; 8.341  ;        ;        ; 8.341  ;
+; KEY[3]     ; HEX3[3]     ; 8.341  ;        ;        ; 8.341  ;
+; KEY[3]     ; HEX3[4]     ; 8.341  ;        ;        ; 8.341  ;
+; KEY[3]     ; HEX3[6]     ; 8.299  ;        ;        ; 8.299  ;
+; KEY[3]     ; HEX4[0]     ; 10.361 ;        ;        ; 10.361 ;
+; KEY[3]     ; HEX4[1]     ; 10.371 ;        ;        ; 10.371 ;
+; KEY[3]     ; HEX4[3]     ; 10.342 ;        ;        ; 10.342 ;
+; KEY[3]     ; HEX4[4]     ; 10.362 ;        ;        ; 10.362 ;
+; KEY[3]     ; HEX4[6]     ; 10.345 ;        ;        ; 10.345 ;
+; KEY[3]     ; HEX5[0]     ; 10.345 ;        ;        ; 10.345 ;
+; KEY[3]     ; HEX5[1]     ; 10.315 ;        ;        ; 10.315 ;
+; KEY[3]     ; HEX5[2]     ; 10.315 ;        ;        ; 10.315 ;
+; KEY[3]     ; HEX5[3]     ; 10.049 ;        ;        ; 10.049 ;
+; KEY[3]     ; HEX5[4]     ; 10.029 ;        ;        ; 10.029 ;
+; KEY[3]     ; HEX5[5]     ; 10.029 ;        ;        ; 10.029 ;
+; KEY[3]     ; HEX6[0]     ; 10.297 ;        ;        ; 10.297 ;
+; KEY[3]     ; HEX6[1]     ; 10.297 ;        ;        ; 10.297 ;
+; KEY[3]     ; HEX6[2]     ; 10.297 ;        ;        ; 10.297 ;
+; KEY[3]     ; HEX6[3]     ; 10.091 ;        ;        ; 10.091 ;
+; KEY[3]     ; HEX6[4]     ; 10.091 ;        ;        ; 10.091 ;
+; KEY[3]     ; HEX6[5]     ; 10.071 ;        ;        ; 10.071 ;
+; KEY[3]     ; HEX7[0]     ; 10.389 ;        ;        ; 10.389 ;
+; KEY[3]     ; HEX7[1]     ; 10.389 ;        ;        ; 10.389 ;
+; KEY[3]     ; HEX7[2]     ; 10.359 ;        ;        ; 10.359 ;
+; KEY[3]     ; HEX7[3]     ; 10.359 ;        ;        ; 10.359 ;
+; KEY[3]     ; HEX7[4]     ; 10.359 ;        ;        ; 10.359 ;
+; KEY[3]     ; HEX7[5]     ; 10.404 ;        ;        ; 10.404 ;
++------------+-------------+--------+--------+--------+--------+
+
+
++--------------------------------------------------------------+
+; Minimum Propagation Delay                                    ;
++------------+-------------+--------+--------+--------+--------+
+; Input Port ; Output Port ; RR     ; RF     ; FR     ; FF     ;
++------------+-------------+--------+--------+--------+--------+
+; KEY[3]     ; HEX0[0]     ; 10.747 ;        ;        ; 10.747 ;
+; KEY[3]     ; HEX0[1]     ; 10.720 ;        ;        ; 10.720 ;
+; KEY[3]     ; HEX0[2]     ; 10.736 ;        ;        ; 10.736 ;
+; KEY[3]     ; HEX0[3]     ;        ; 10.504 ; 10.504 ;        ;
+; KEY[3]     ; HEX0[4]     ;        ; 10.530 ; 10.530 ;        ;
+; KEY[3]     ; HEX0[5]     ;        ; 10.493 ; 10.493 ;        ;
+; KEY[3]     ; HEX0[6]     ;        ; 10.484 ; 10.484 ;        ;
+; KEY[3]     ; HEX1[0]     ; 8.880  ;        ;        ; 8.880  ;
+; KEY[3]     ; HEX1[1]     ; 8.880  ;        ;        ; 8.880  ;
+; KEY[3]     ; HEX1[2]     ; 8.708  ;        ;        ; 8.708  ;
+; KEY[3]     ; HEX1[3]     ; 8.708  ;        ;        ; 8.708  ;
+; KEY[3]     ; HEX1[6]     ; 8.726  ;        ;        ; 8.726  ;
+; KEY[3]     ; HEX2[1]     ; 8.386  ;        ;        ; 8.386  ;
+; KEY[3]     ; HEX2[2]     ; 8.426  ;        ;        ; 8.426  ;
+; KEY[3]     ; HEX3[0]     ; 8.389  ;        ;        ; 8.389  ;
+; KEY[3]     ; HEX3[1]     ; 8.341  ;        ;        ; 8.341  ;
+; KEY[3]     ; HEX3[3]     ; 8.341  ;        ;        ; 8.341  ;
+; KEY[3]     ; HEX3[4]     ; 8.341  ;        ;        ; 8.341  ;
+; KEY[3]     ; HEX3[6]     ; 8.299  ;        ;        ; 8.299  ;
+; KEY[3]     ; HEX4[0]     ; 10.361 ;        ;        ; 10.361 ;
+; KEY[3]     ; HEX4[1]     ; 10.371 ;        ;        ; 10.371 ;
+; KEY[3]     ; HEX4[3]     ; 10.342 ;        ;        ; 10.342 ;
+; KEY[3]     ; HEX4[4]     ; 10.362 ;        ;        ; 10.362 ;
+; KEY[3]     ; HEX4[6]     ; 10.345 ;        ;        ; 10.345 ;
+; KEY[3]     ; HEX5[0]     ; 10.345 ;        ;        ; 10.345 ;
+; KEY[3]     ; HEX5[1]     ; 10.315 ;        ;        ; 10.315 ;
+; KEY[3]     ; HEX5[2]     ; 10.315 ;        ;        ; 10.315 ;
+; KEY[3]     ; HEX5[3]     ; 10.049 ;        ;        ; 10.049 ;
+; KEY[3]     ; HEX5[4]     ; 10.029 ;        ;        ; 10.029 ;
+; KEY[3]     ; HEX5[5]     ; 10.029 ;        ;        ; 10.029 ;
+; KEY[3]     ; HEX6[0]     ; 10.297 ;        ;        ; 10.297 ;
+; KEY[3]     ; HEX6[1]     ; 10.297 ;        ;        ; 10.297 ;
+; KEY[3]     ; HEX6[2]     ; 10.297 ;        ;        ; 10.297 ;
+; KEY[3]     ; HEX6[3]     ; 10.091 ;        ;        ; 10.091 ;
+; KEY[3]     ; HEX6[4]     ; 10.091 ;        ;        ; 10.091 ;
+; KEY[3]     ; HEX6[5]     ; 10.071 ;        ;        ; 10.071 ;
+; KEY[3]     ; HEX7[0]     ; 10.389 ;        ;        ; 10.389 ;
+; KEY[3]     ; HEX7[1]     ; 10.389 ;        ;        ; 10.389 ;
+; KEY[3]     ; HEX7[2]     ; 10.359 ;        ;        ; 10.359 ;
+; KEY[3]     ; HEX7[3]     ; 10.359 ;        ;        ; 10.359 ;
+; KEY[3]     ; HEX7[4]     ; 10.359 ;        ;        ; 10.359 ;
+; KEY[3]     ; HEX7[5]     ; 10.404 ;        ;        ; 10.404 ;
++------------+-------------+--------+--------+--------+--------+
+
+
++--------------------------------+
+; Fast Model Setup Summary       ;
++--------+-------+---------------+
+; Clock  ; Slack ; End Point TNS ;
++--------+-------+---------------+
+; KEY[0] ; 0.435 ; 0.000         ;
++--------+-------+---------------+
+
+
++--------------------------------+
+; Fast Model Hold Summary        ;
++--------+-------+---------------+
+; Clock  ; Slack ; End Point TNS ;
++--------+-------+---------------+
+; KEY[0] ; 0.215 ; 0.000         ;
++--------+-------+---------------+
+
+
+-------------------------------
+; Fast Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Fast Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++----------------------------------------+
+; Fast Model Minimum Pulse Width Summary ;
++--------+--------+----------------------+
+; Clock  ; Slack  ; End Point TNS        ;
++--------+--------+----------------------+
+; KEY[0] ; -1.222 ; -5.222               ;
++--------+--------+----------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Setup: 'KEY[0]'                                                                                                              ;
++-------+-----------------------------+-----------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                   ; To Node                     ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-----------------------------+-----------------------------+--------------+-------------+--------------+------------+------------+
+; 0.435 ; cnt_signed_behav:dut|tmp[1] ; cnt_signed_behav:dut|tmp[3] ; KEY[0]       ; KEY[0]      ; 1.000        ; 0.000      ; 0.597      ;
+; 0.512 ; cnt_signed_behav:dut|tmp[1] ; cnt_signed_behav:dut|tmp[2] ; KEY[0]       ; KEY[0]      ; 1.000        ; 0.000      ; 0.520      ;
+; 0.514 ; cnt_signed_behav:dut|tmp[0] ; cnt_signed_behav:dut|tmp[3] ; KEY[0]       ; KEY[0]      ; 1.000        ; 0.000      ; 0.518      ;
+; 0.628 ; cnt_signed_behav:dut|tmp[0] ; cnt_signed_behav:dut|tmp[2] ; KEY[0]       ; KEY[0]      ; 1.000        ; 0.000      ; 0.404      ;
+; 0.630 ; cnt_signed_behav:dut|tmp[0] ; cnt_signed_behav:dut|tmp[1] ; KEY[0]       ; KEY[0]      ; 1.000        ; 0.000      ; 0.402      ;
+; 0.640 ; cnt_signed_behav:dut|tmp[2] ; cnt_signed_behav:dut|tmp[3] ; KEY[0]       ; KEY[0]      ; 1.000        ; 0.000      ; 0.392      ;
+; 0.665 ; cnt_signed_behav:dut|tmp[0] ; cnt_signed_behav:dut|tmp[0] ; KEY[0]       ; KEY[0]      ; 1.000        ; 0.000      ; 0.367      ;
+; 0.665 ; cnt_signed_behav:dut|tmp[3] ; cnt_signed_behav:dut|tmp[3] ; KEY[0]       ; KEY[0]      ; 1.000        ; 0.000      ; 0.367      ;
+; 0.665 ; cnt_signed_behav:dut|tmp[2] ; cnt_signed_behav:dut|tmp[2] ; KEY[0]       ; KEY[0]      ; 1.000        ; 0.000      ; 0.367      ;
+; 0.665 ; cnt_signed_behav:dut|tmp[1] ; cnt_signed_behav:dut|tmp[1] ; KEY[0]       ; KEY[0]      ; 1.000        ; 0.000      ; 0.367      ;
++-------+-----------------------------+-----------------------------+--------------+-------------+--------------+------------+------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Hold: 'KEY[0]'                                                                                                               ;
++-------+-----------------------------+-----------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                   ; To Node                     ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-----------------------------+-----------------------------+--------------+-------------+--------------+------------+------------+
+; 0.215 ; cnt_signed_behav:dut|tmp[0] ; cnt_signed_behav:dut|tmp[0] ; KEY[0]       ; KEY[0]      ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; cnt_signed_behav:dut|tmp[1] ; cnt_signed_behav:dut|tmp[1] ; KEY[0]       ; KEY[0]      ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; cnt_signed_behav:dut|tmp[2] ; cnt_signed_behav:dut|tmp[2] ; KEY[0]       ; KEY[0]      ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; cnt_signed_behav:dut|tmp[3] ; cnt_signed_behav:dut|tmp[3] ; KEY[0]       ; KEY[0]      ; 0.000        ; 0.000      ; 0.367      ;
+; 0.240 ; cnt_signed_behav:dut|tmp[2] ; cnt_signed_behav:dut|tmp[3] ; KEY[0]       ; KEY[0]      ; 0.000        ; 0.000      ; 0.392      ;
+; 0.250 ; cnt_signed_behav:dut|tmp[0] ; cnt_signed_behav:dut|tmp[1] ; KEY[0]       ; KEY[0]      ; 0.000        ; 0.000      ; 0.402      ;
+; 0.252 ; cnt_signed_behav:dut|tmp[0] ; cnt_signed_behav:dut|tmp[2] ; KEY[0]       ; KEY[0]      ; 0.000        ; 0.000      ; 0.404      ;
+; 0.366 ; cnt_signed_behav:dut|tmp[0] ; cnt_signed_behav:dut|tmp[3] ; KEY[0]       ; KEY[0]      ; 0.000        ; 0.000      ; 0.518      ;
+; 0.368 ; cnt_signed_behav:dut|tmp[1] ; cnt_signed_behav:dut|tmp[2] ; KEY[0]       ; KEY[0]      ; 0.000        ; 0.000      ; 0.520      ;
+; 0.445 ; cnt_signed_behav:dut|tmp[1] ; cnt_signed_behav:dut|tmp[3] ; KEY[0]       ; KEY[0]      ; 0.000        ; 0.000      ; 0.597      ;
++-------+-----------------------------+-----------------------------+--------------+-------------+--------------+------------+------------+
+
+
++---------------------------------------------------------------------------------------------------------------+
+; Fast Model Minimum Pulse Width: 'KEY[0]'                                                                      ;
++--------+--------------+----------------+------------------+--------+------------+-----------------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock  ; Clock Edge ; Target                      ;
++--------+--------------+----------------+------------------+--------+------------+-----------------------------+
+; -1.222 ; 1.000        ; 2.222          ; Port Rate        ; KEY[0] ; Rise       ; KEY[0]                      ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; cnt_signed_behav:dut|tmp[0] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; cnt_signed_behav:dut|tmp[0] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; cnt_signed_behav:dut|tmp[1] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; cnt_signed_behav:dut|tmp[1] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; cnt_signed_behav:dut|tmp[2] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; cnt_signed_behav:dut|tmp[2] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; KEY[0] ; Fall       ; cnt_signed_behav:dut|tmp[3] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; KEY[0] ; Fall       ; cnt_signed_behav:dut|tmp[3] ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; KEY[0] ; Rise       ; KEY[0]|combout              ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; KEY[0] ; Rise       ; KEY[0]|combout              ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; KEY[0] ; Rise       ; dut|tmp[0]|clk              ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; KEY[0] ; Rise       ; dut|tmp[0]|clk              ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; KEY[0] ; Rise       ; dut|tmp[1]|clk              ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; KEY[0] ; Rise       ; dut|tmp[1]|clk              ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; KEY[0] ; Rise       ; dut|tmp[2]|clk              ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; KEY[0] ; Rise       ; dut|tmp[2]|clk              ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; KEY[0] ; Rise       ; dut|tmp[3]|clk              ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; KEY[0] ; Rise       ; dut|tmp[3]|clk              ;
++--------+--------------+----------------+------------------+--------+------------+-----------------------------+
+
+
++-----------------------------------------------------------------------+
+; Clock to Output Times                                                 ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; LEDG[*]   ; KEY[0]     ; 5.718 ; 5.718 ; Rise       ; KEY[0]          ;
+;  LEDG[8]  ; KEY[0]     ; 5.718 ; 5.718 ; Rise       ; KEY[0]          ;
+; HEX0[*]   ; KEY[0]     ; 5.305 ; 5.305 ; Fall       ; KEY[0]          ;
+;  HEX0[0]  ; KEY[0]     ; 5.305 ; 5.305 ; Fall       ; KEY[0]          ;
+;  HEX0[1]  ; KEY[0]     ; 5.283 ; 5.283 ; Fall       ; KEY[0]          ;
+;  HEX0[2]  ; KEY[0]     ; 5.212 ; 5.212 ; Fall       ; KEY[0]          ;
+;  HEX0[3]  ; KEY[0]     ; 4.909 ; 4.909 ; Fall       ; KEY[0]          ;
+;  HEX0[4]  ; KEY[0]     ; 4.923 ; 4.923 ; Fall       ; KEY[0]          ;
+;  HEX0[5]  ; KEY[0]     ; 5.113 ; 5.113 ; Fall       ; KEY[0]          ;
+;  HEX0[6]  ; KEY[0]     ; 5.174 ; 5.174 ; Fall       ; KEY[0]          ;
+; LEDG[*]   ; KEY[0]     ; 5.718 ; 5.718 ; Fall       ; KEY[0]          ;
+;  LEDG[0]  ; KEY[0]     ; 4.067 ; 4.067 ; Fall       ; KEY[0]          ;
+;  LEDG[8]  ; KEY[0]     ; 5.718 ; 5.718 ; Fall       ; KEY[0]          ;
+; LEDR[*]   ; KEY[0]     ; 4.209 ; 4.209 ; Fall       ; KEY[0]          ;
+;  LEDR[0]  ; KEY[0]     ; 4.196 ; 4.196 ; Fall       ; KEY[0]          ;
+;  LEDR[1]  ; KEY[0]     ; 4.209 ; 4.209 ; Fall       ; KEY[0]          ;
+;  LEDR[2]  ; KEY[0]     ; 3.847 ; 3.847 ; Fall       ; KEY[0]          ;
+;  LEDR[3]  ; KEY[0]     ; 4.141 ; 4.141 ; Fall       ; KEY[0]          ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Minimum Clock to Output Times                                         ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; LEDG[*]   ; KEY[0]     ; 5.718 ; 5.718 ; Rise       ; KEY[0]          ;
+;  LEDG[8]  ; KEY[0]     ; 5.718 ; 5.718 ; Rise       ; KEY[0]          ;
+; HEX0[*]   ; KEY[0]     ; 4.861 ; 4.861 ; Fall       ; KEY[0]          ;
+;  HEX0[0]  ; KEY[0]     ; 5.223 ; 5.223 ; Fall       ; KEY[0]          ;
+;  HEX0[1]  ; KEY[0]     ; 5.205 ; 5.205 ; Fall       ; KEY[0]          ;
+;  HEX0[2]  ; KEY[0]     ; 4.986 ; 4.986 ; Fall       ; KEY[0]          ;
+;  HEX0[3]  ; KEY[0]     ; 4.861 ; 4.861 ; Fall       ; KEY[0]          ;
+;  HEX0[4]  ; KEY[0]     ; 4.875 ; 4.875 ; Fall       ; KEY[0]          ;
+;  HEX0[5]  ; KEY[0]     ; 5.033 ; 5.033 ; Fall       ; KEY[0]          ;
+;  HEX0[6]  ; KEY[0]     ; 5.092 ; 5.092 ; Fall       ; KEY[0]          ;
+; LEDG[*]   ; KEY[0]     ; 4.067 ; 4.067 ; Fall       ; KEY[0]          ;
+;  LEDG[0]  ; KEY[0]     ; 4.067 ; 4.067 ; Fall       ; KEY[0]          ;
+;  LEDG[8]  ; KEY[0]     ; 5.718 ; 5.718 ; Fall       ; KEY[0]          ;
+; LEDR[*]   ; KEY[0]     ; 3.847 ; 3.847 ; Fall       ; KEY[0]          ;
+;  LEDR[0]  ; KEY[0]     ; 4.196 ; 4.196 ; Fall       ; KEY[0]          ;
+;  LEDR[1]  ; KEY[0]     ; 4.209 ; 4.209 ; Fall       ; KEY[0]          ;
+;  LEDR[2]  ; KEY[0]     ; 3.847 ; 3.847 ; Fall       ; KEY[0]          ;
+;  LEDR[3]  ; KEY[0]     ; 4.141 ; 4.141 ; Fall       ; KEY[0]          ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++----------------------------------------------------------+
+; Propagation Delay                                        ;
++------------+-------------+-------+-------+-------+-------+
+; Input Port ; Output Port ; RR    ; RF    ; FR    ; FF    ;
++------------+-------------+-------+-------+-------+-------+
+; KEY[3]     ; HEX0[0]     ; 6.032 ;       ;       ; 6.032 ;
+; KEY[3]     ; HEX0[1]     ; 6.001 ;       ;       ; 6.001 ;
+; KEY[3]     ; HEX0[2]     ; 6.015 ;       ;       ; 6.015 ;
+; KEY[3]     ; HEX0[3]     ;       ; 5.936 ; 5.936 ;       ;
+; KEY[3]     ; HEX0[4]     ;       ; 5.950 ; 5.950 ;       ;
+; KEY[3]     ; HEX0[5]     ;       ; 5.926 ; 5.926 ;       ;
+; KEY[3]     ; HEX0[6]     ;       ; 5.900 ; 5.900 ;       ;
+; KEY[3]     ; HEX1[0]     ; 5.097 ;       ;       ; 5.097 ;
+; KEY[3]     ; HEX1[1]     ; 5.097 ;       ;       ; 5.097 ;
+; KEY[3]     ; HEX1[2]     ; 4.961 ;       ;       ; 4.961 ;
+; KEY[3]     ; HEX1[3]     ; 4.961 ;       ;       ; 4.961 ;
+; KEY[3]     ; HEX1[6]     ; 4.982 ;       ;       ; 4.982 ;
+; KEY[3]     ; HEX2[1]     ; 4.815 ;       ;       ; 4.815 ;
+; KEY[3]     ; HEX2[2]     ; 4.855 ;       ;       ; 4.855 ;
+; KEY[3]     ; HEX3[0]     ; 4.819 ;       ;       ; 4.819 ;
+; KEY[3]     ; HEX3[1]     ; 4.801 ;       ;       ; 4.801 ;
+; KEY[3]     ; HEX3[3]     ; 4.801 ;       ;       ; 4.801 ;
+; KEY[3]     ; HEX3[4]     ; 4.801 ;       ;       ; 4.801 ;
+; KEY[3]     ; HEX3[6]     ; 4.764 ;       ;       ; 4.764 ;
+; KEY[3]     ; HEX4[0]     ; 5.860 ;       ;       ; 5.860 ;
+; KEY[3]     ; HEX4[1]     ; 5.870 ;       ;       ; 5.870 ;
+; KEY[3]     ; HEX4[3]     ; 5.841 ;       ;       ; 5.841 ;
+; KEY[3]     ; HEX4[4]     ; 5.861 ;       ;       ; 5.861 ;
+; KEY[3]     ; HEX4[6]     ; 5.848 ;       ;       ; 5.848 ;
+; KEY[3]     ; HEX5[0]     ; 5.848 ;       ;       ; 5.848 ;
+; KEY[3]     ; HEX5[1]     ; 5.818 ;       ;       ; 5.818 ;
+; KEY[3]     ; HEX5[2]     ; 5.818 ;       ;       ; 5.818 ;
+; KEY[3]     ; HEX5[3]     ; 5.715 ;       ;       ; 5.715 ;
+; KEY[3]     ; HEX5[4]     ; 5.695 ;       ;       ; 5.695 ;
+; KEY[3]     ; HEX5[5]     ; 5.695 ;       ;       ; 5.695 ;
+; KEY[3]     ; HEX6[0]     ; 5.819 ;       ;       ; 5.819 ;
+; KEY[3]     ; HEX6[1]     ; 5.819 ;       ;       ; 5.819 ;
+; KEY[3]     ; HEX6[2]     ; 5.819 ;       ;       ; 5.819 ;
+; KEY[3]     ; HEX6[3]     ; 5.750 ;       ;       ; 5.750 ;
+; KEY[3]     ; HEX6[4]     ; 5.750 ;       ;       ; 5.750 ;
+; KEY[3]     ; HEX6[5]     ; 5.730 ;       ;       ; 5.730 ;
+; KEY[3]     ; HEX7[0]     ; 5.889 ;       ;       ; 5.889 ;
+; KEY[3]     ; HEX7[1]     ; 5.889 ;       ;       ; 5.889 ;
+; KEY[3]     ; HEX7[2]     ; 5.859 ;       ;       ; 5.859 ;
+; KEY[3]     ; HEX7[3]     ; 5.859 ;       ;       ; 5.859 ;
+; KEY[3]     ; HEX7[4]     ; 5.859 ;       ;       ; 5.859 ;
+; KEY[3]     ; HEX7[5]     ; 5.902 ;       ;       ; 5.902 ;
++------------+-------------+-------+-------+-------+-------+
+
+
++----------------------------------------------------------+
+; Minimum Propagation Delay                                ;
++------------+-------------+-------+-------+-------+-------+
+; Input Port ; Output Port ; RR    ; RF    ; FR    ; FF    ;
++------------+-------------+-------+-------+-------+-------+
+; KEY[3]     ; HEX0[0]     ; 6.032 ;       ;       ; 6.032 ;
+; KEY[3]     ; HEX0[1]     ; 6.001 ;       ;       ; 6.001 ;
+; KEY[3]     ; HEX0[2]     ; 6.015 ;       ;       ; 6.015 ;
+; KEY[3]     ; HEX0[3]     ;       ; 5.936 ; 5.936 ;       ;
+; KEY[3]     ; HEX0[4]     ;       ; 5.950 ; 5.950 ;       ;
+; KEY[3]     ; HEX0[5]     ;       ; 5.926 ; 5.926 ;       ;
+; KEY[3]     ; HEX0[6]     ;       ; 5.900 ; 5.900 ;       ;
+; KEY[3]     ; HEX1[0]     ; 5.097 ;       ;       ; 5.097 ;
+; KEY[3]     ; HEX1[1]     ; 5.097 ;       ;       ; 5.097 ;
+; KEY[3]     ; HEX1[2]     ; 4.961 ;       ;       ; 4.961 ;
+; KEY[3]     ; HEX1[3]     ; 4.961 ;       ;       ; 4.961 ;
+; KEY[3]     ; HEX1[6]     ; 4.982 ;       ;       ; 4.982 ;
+; KEY[3]     ; HEX2[1]     ; 4.815 ;       ;       ; 4.815 ;
+; KEY[3]     ; HEX2[2]     ; 4.855 ;       ;       ; 4.855 ;
+; KEY[3]     ; HEX3[0]     ; 4.819 ;       ;       ; 4.819 ;
+; KEY[3]     ; HEX3[1]     ; 4.801 ;       ;       ; 4.801 ;
+; KEY[3]     ; HEX3[3]     ; 4.801 ;       ;       ; 4.801 ;
+; KEY[3]     ; HEX3[4]     ; 4.801 ;       ;       ; 4.801 ;
+; KEY[3]     ; HEX3[6]     ; 4.764 ;       ;       ; 4.764 ;
+; KEY[3]     ; HEX4[0]     ; 5.860 ;       ;       ; 5.860 ;
+; KEY[3]     ; HEX4[1]     ; 5.870 ;       ;       ; 5.870 ;
+; KEY[3]     ; HEX4[3]     ; 5.841 ;       ;       ; 5.841 ;
+; KEY[3]     ; HEX4[4]     ; 5.861 ;       ;       ; 5.861 ;
+; KEY[3]     ; HEX4[6]     ; 5.848 ;       ;       ; 5.848 ;
+; KEY[3]     ; HEX5[0]     ; 5.848 ;       ;       ; 5.848 ;
+; KEY[3]     ; HEX5[1]     ; 5.818 ;       ;       ; 5.818 ;
+; KEY[3]     ; HEX5[2]     ; 5.818 ;       ;       ; 5.818 ;
+; KEY[3]     ; HEX5[3]     ; 5.715 ;       ;       ; 5.715 ;
+; KEY[3]     ; HEX5[4]     ; 5.695 ;       ;       ; 5.695 ;
+; KEY[3]     ; HEX5[5]     ; 5.695 ;       ;       ; 5.695 ;
+; KEY[3]     ; HEX6[0]     ; 5.819 ;       ;       ; 5.819 ;
+; KEY[3]     ; HEX6[1]     ; 5.819 ;       ;       ; 5.819 ;
+; KEY[3]     ; HEX6[2]     ; 5.819 ;       ;       ; 5.819 ;
+; KEY[3]     ; HEX6[3]     ; 5.750 ;       ;       ; 5.750 ;
+; KEY[3]     ; HEX6[4]     ; 5.750 ;       ;       ; 5.750 ;
+; KEY[3]     ; HEX6[5]     ; 5.730 ;       ;       ; 5.730 ;
+; KEY[3]     ; HEX7[0]     ; 5.889 ;       ;       ; 5.889 ;
+; KEY[3]     ; HEX7[1]     ; 5.889 ;       ;       ; 5.889 ;
+; KEY[3]     ; HEX7[2]     ; 5.859 ;       ;       ; 5.859 ;
+; KEY[3]     ; HEX7[3]     ; 5.859 ;       ;       ; 5.859 ;
+; KEY[3]     ; HEX7[4]     ; 5.859 ;       ;       ; 5.859 ;
+; KEY[3]     ; HEX7[5]     ; 5.902 ;       ;       ; 5.902 ;
++------------+-------------+-------+-------+-------+-------+
+
+
++------------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                          ;
++------------------+--------+-------+----------+---------+---------------------+
+; Clock            ; Setup  ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
++------------------+--------+-------+----------+---------+---------------------+
+; Worst-case Slack ; -0.219 ; 0.215 ; N/A      ; N/A     ; -1.222              ;
+;  KEY[0]          ; -0.219 ; 0.215 ; N/A      ; N/A     ; -1.222              ;
+; Design-wide TNS  ; -0.268 ; 0.0   ; 0.0      ; 0.0     ; -5.222              ;
+;  KEY[0]          ; -0.268 ; 0.000 ; N/A      ; N/A     ; -5.222              ;
++------------------+--------+-------+----------+---------+---------------------+
+
+
++-------------------------------------------------------------------------+
+; Clock to Output Times                                                   ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; LEDG[*]   ; KEY[0]     ; 9.923  ; 9.923  ; Rise       ; KEY[0]          ;
+;  LEDG[8]  ; KEY[0]     ; 9.923  ; 9.923  ; Rise       ; KEY[0]          ;
+; HEX0[*]   ; KEY[0]     ; 10.118 ; 10.118 ; Fall       ; KEY[0]          ;
+;  HEX0[0]  ; KEY[0]     ; 10.117 ; 10.117 ; Fall       ; KEY[0]          ;
+;  HEX0[1]  ; KEY[0]     ; 10.118 ; 10.118 ; Fall       ; KEY[0]          ;
+;  HEX0[2]  ; KEY[0]     ; 9.956  ; 9.956  ; Fall       ; KEY[0]          ;
+;  HEX0[3]  ; KEY[0]     ; 9.239  ; 9.239  ; Fall       ; KEY[0]          ;
+;  HEX0[4]  ; KEY[0]     ; 9.264  ; 9.264  ; Fall       ; KEY[0]          ;
+;  HEX0[5]  ; KEY[0]     ; 9.719  ; 9.719  ; Fall       ; KEY[0]          ;
+;  HEX0[6]  ; KEY[0]     ; 9.854  ; 9.854  ; Fall       ; KEY[0]          ;
+; LEDG[*]   ; KEY[0]     ; 9.923  ; 9.923  ; Fall       ; KEY[0]          ;
+;  LEDG[0]  ; KEY[0]     ; 7.526  ; 7.526  ; Fall       ; KEY[0]          ;
+;  LEDG[8]  ; KEY[0]     ; 9.923  ; 9.923  ; Fall       ; KEY[0]          ;
+; LEDR[*]   ; KEY[0]     ; 7.802  ; 7.802  ; Fall       ; KEY[0]          ;
+;  LEDR[0]  ; KEY[0]     ; 7.670  ; 7.670  ; Fall       ; KEY[0]          ;
+;  LEDR[1]  ; KEY[0]     ; 7.802  ; 7.802  ; Fall       ; KEY[0]          ;
+;  LEDR[2]  ; KEY[0]     ; 7.068  ; 7.068  ; Fall       ; KEY[0]          ;
+;  LEDR[3]  ; KEY[0]     ; 7.719  ; 7.719  ; Fall       ; KEY[0]          ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Minimum Clock to Output Times                                         ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; LEDG[*]   ; KEY[0]     ; 5.718 ; 5.718 ; Rise       ; KEY[0]          ;
+;  LEDG[8]  ; KEY[0]     ; 5.718 ; 5.718 ; Rise       ; KEY[0]          ;
+; HEX0[*]   ; KEY[0]     ; 4.861 ; 4.861 ; Fall       ; KEY[0]          ;
+;  HEX0[0]  ; KEY[0]     ; 5.223 ; 5.223 ; Fall       ; KEY[0]          ;
+;  HEX0[1]  ; KEY[0]     ; 5.205 ; 5.205 ; Fall       ; KEY[0]          ;
+;  HEX0[2]  ; KEY[0]     ; 4.986 ; 4.986 ; Fall       ; KEY[0]          ;
+;  HEX0[3]  ; KEY[0]     ; 4.861 ; 4.861 ; Fall       ; KEY[0]          ;
+;  HEX0[4]  ; KEY[0]     ; 4.875 ; 4.875 ; Fall       ; KEY[0]          ;
+;  HEX0[5]  ; KEY[0]     ; 5.033 ; 5.033 ; Fall       ; KEY[0]          ;
+;  HEX0[6]  ; KEY[0]     ; 5.092 ; 5.092 ; Fall       ; KEY[0]          ;
+; LEDG[*]   ; KEY[0]     ; 4.067 ; 4.067 ; Fall       ; KEY[0]          ;
+;  LEDG[0]  ; KEY[0]     ; 4.067 ; 4.067 ; Fall       ; KEY[0]          ;
+;  LEDG[8]  ; KEY[0]     ; 5.718 ; 5.718 ; Fall       ; KEY[0]          ;
+; LEDR[*]   ; KEY[0]     ; 3.847 ; 3.847 ; Fall       ; KEY[0]          ;
+;  LEDR[0]  ; KEY[0]     ; 4.196 ; 4.196 ; Fall       ; KEY[0]          ;
+;  LEDR[1]  ; KEY[0]     ; 4.209 ; 4.209 ; Fall       ; KEY[0]          ;
+;  LEDR[2]  ; KEY[0]     ; 3.847 ; 3.847 ; Fall       ; KEY[0]          ;
+;  LEDR[3]  ; KEY[0]     ; 4.141 ; 4.141 ; Fall       ; KEY[0]          ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++--------------------------------------------------------------+
+; Progagation Delay                                            ;
++------------+-------------+--------+--------+--------+--------+
+; Input Port ; Output Port ; RR     ; RF     ; FR     ; FF     ;
++------------+-------------+--------+--------+--------+--------+
+; KEY[3]     ; HEX0[0]     ; 10.747 ;        ;        ; 10.747 ;
+; KEY[3]     ; HEX0[1]     ; 10.720 ;        ;        ; 10.720 ;
+; KEY[3]     ; HEX0[2]     ; 10.736 ;        ;        ; 10.736 ;
+; KEY[3]     ; HEX0[3]     ;        ; 10.504 ; 10.504 ;        ;
+; KEY[3]     ; HEX0[4]     ;        ; 10.530 ; 10.530 ;        ;
+; KEY[3]     ; HEX0[5]     ;        ; 10.493 ; 10.493 ;        ;
+; KEY[3]     ; HEX0[6]     ;        ; 10.484 ; 10.484 ;        ;
+; KEY[3]     ; HEX1[0]     ; 8.880  ;        ;        ; 8.880  ;
+; KEY[3]     ; HEX1[1]     ; 8.880  ;        ;        ; 8.880  ;
+; KEY[3]     ; HEX1[2]     ; 8.708  ;        ;        ; 8.708  ;
+; KEY[3]     ; HEX1[3]     ; 8.708  ;        ;        ; 8.708  ;
+; KEY[3]     ; HEX1[6]     ; 8.726  ;        ;        ; 8.726  ;
+; KEY[3]     ; HEX2[1]     ; 8.386  ;        ;        ; 8.386  ;
+; KEY[3]     ; HEX2[2]     ; 8.426  ;        ;        ; 8.426  ;
+; KEY[3]     ; HEX3[0]     ; 8.389  ;        ;        ; 8.389  ;
+; KEY[3]     ; HEX3[1]     ; 8.341  ;        ;        ; 8.341  ;
+; KEY[3]     ; HEX3[3]     ; 8.341  ;        ;        ; 8.341  ;
+; KEY[3]     ; HEX3[4]     ; 8.341  ;        ;        ; 8.341  ;
+; KEY[3]     ; HEX3[6]     ; 8.299  ;        ;        ; 8.299  ;
+; KEY[3]     ; HEX4[0]     ; 10.361 ;        ;        ; 10.361 ;
+; KEY[3]     ; HEX4[1]     ; 10.371 ;        ;        ; 10.371 ;
+; KEY[3]     ; HEX4[3]     ; 10.342 ;        ;        ; 10.342 ;
+; KEY[3]     ; HEX4[4]     ; 10.362 ;        ;        ; 10.362 ;
+; KEY[3]     ; HEX4[6]     ; 10.345 ;        ;        ; 10.345 ;
+; KEY[3]     ; HEX5[0]     ; 10.345 ;        ;        ; 10.345 ;
+; KEY[3]     ; HEX5[1]     ; 10.315 ;        ;        ; 10.315 ;
+; KEY[3]     ; HEX5[2]     ; 10.315 ;        ;        ; 10.315 ;
+; KEY[3]     ; HEX5[3]     ; 10.049 ;        ;        ; 10.049 ;
+; KEY[3]     ; HEX5[4]     ; 10.029 ;        ;        ; 10.029 ;
+; KEY[3]     ; HEX5[5]     ; 10.029 ;        ;        ; 10.029 ;
+; KEY[3]     ; HEX6[0]     ; 10.297 ;        ;        ; 10.297 ;
+; KEY[3]     ; HEX6[1]     ; 10.297 ;        ;        ; 10.297 ;
+; KEY[3]     ; HEX6[2]     ; 10.297 ;        ;        ; 10.297 ;
+; KEY[3]     ; HEX6[3]     ; 10.091 ;        ;        ; 10.091 ;
+; KEY[3]     ; HEX6[4]     ; 10.091 ;        ;        ; 10.091 ;
+; KEY[3]     ; HEX6[5]     ; 10.071 ;        ;        ; 10.071 ;
+; KEY[3]     ; HEX7[0]     ; 10.389 ;        ;        ; 10.389 ;
+; KEY[3]     ; HEX7[1]     ; 10.389 ;        ;        ; 10.389 ;
+; KEY[3]     ; HEX7[2]     ; 10.359 ;        ;        ; 10.359 ;
+; KEY[3]     ; HEX7[3]     ; 10.359 ;        ;        ; 10.359 ;
+; KEY[3]     ; HEX7[4]     ; 10.359 ;        ;        ; 10.359 ;
+; KEY[3]     ; HEX7[5]     ; 10.404 ;        ;        ; 10.404 ;
++------------+-------------+--------+--------+--------+--------+
+
+
++----------------------------------------------------------+
+; Minimum Progagation Delay                                ;
++------------+-------------+-------+-------+-------+-------+
+; Input Port ; Output Port ; RR    ; RF    ; FR    ; FF    ;
++------------+-------------+-------+-------+-------+-------+
+; KEY[3]     ; HEX0[0]     ; 6.032 ;       ;       ; 6.032 ;
+; KEY[3]     ; HEX0[1]     ; 6.001 ;       ;       ; 6.001 ;
+; KEY[3]     ; HEX0[2]     ; 6.015 ;       ;       ; 6.015 ;
+; KEY[3]     ; HEX0[3]     ;       ; 5.936 ; 5.936 ;       ;
+; KEY[3]     ; HEX0[4]     ;       ; 5.950 ; 5.950 ;       ;
+; KEY[3]     ; HEX0[5]     ;       ; 5.926 ; 5.926 ;       ;
+; KEY[3]     ; HEX0[6]     ;       ; 5.900 ; 5.900 ;       ;
+; KEY[3]     ; HEX1[0]     ; 5.097 ;       ;       ; 5.097 ;
+; KEY[3]     ; HEX1[1]     ; 5.097 ;       ;       ; 5.097 ;
+; KEY[3]     ; HEX1[2]     ; 4.961 ;       ;       ; 4.961 ;
+; KEY[3]     ; HEX1[3]     ; 4.961 ;       ;       ; 4.961 ;
+; KEY[3]     ; HEX1[6]     ; 4.982 ;       ;       ; 4.982 ;
+; KEY[3]     ; HEX2[1]     ; 4.815 ;       ;       ; 4.815 ;
+; KEY[3]     ; HEX2[2]     ; 4.855 ;       ;       ; 4.855 ;
+; KEY[3]     ; HEX3[0]     ; 4.819 ;       ;       ; 4.819 ;
+; KEY[3]     ; HEX3[1]     ; 4.801 ;       ;       ; 4.801 ;
+; KEY[3]     ; HEX3[3]     ; 4.801 ;       ;       ; 4.801 ;
+; KEY[3]     ; HEX3[4]     ; 4.801 ;       ;       ; 4.801 ;
+; KEY[3]     ; HEX3[6]     ; 4.764 ;       ;       ; 4.764 ;
+; KEY[3]     ; HEX4[0]     ; 5.860 ;       ;       ; 5.860 ;
+; KEY[3]     ; HEX4[1]     ; 5.870 ;       ;       ; 5.870 ;
+; KEY[3]     ; HEX4[3]     ; 5.841 ;       ;       ; 5.841 ;
+; KEY[3]     ; HEX4[4]     ; 5.861 ;       ;       ; 5.861 ;
+; KEY[3]     ; HEX4[6]     ; 5.848 ;       ;       ; 5.848 ;
+; KEY[3]     ; HEX5[0]     ; 5.848 ;       ;       ; 5.848 ;
+; KEY[3]     ; HEX5[1]     ; 5.818 ;       ;       ; 5.818 ;
+; KEY[3]     ; HEX5[2]     ; 5.818 ;       ;       ; 5.818 ;
+; KEY[3]     ; HEX5[3]     ; 5.715 ;       ;       ; 5.715 ;
+; KEY[3]     ; HEX5[4]     ; 5.695 ;       ;       ; 5.695 ;
+; KEY[3]     ; HEX5[5]     ; 5.695 ;       ;       ; 5.695 ;
+; KEY[3]     ; HEX6[0]     ; 5.819 ;       ;       ; 5.819 ;
+; KEY[3]     ; HEX6[1]     ; 5.819 ;       ;       ; 5.819 ;
+; KEY[3]     ; HEX6[2]     ; 5.819 ;       ;       ; 5.819 ;
+; KEY[3]     ; HEX6[3]     ; 5.750 ;       ;       ; 5.750 ;
+; KEY[3]     ; HEX6[4]     ; 5.750 ;       ;       ; 5.750 ;
+; KEY[3]     ; HEX6[5]     ; 5.730 ;       ;       ; 5.730 ;
+; KEY[3]     ; HEX7[0]     ; 5.889 ;       ;       ; 5.889 ;
+; KEY[3]     ; HEX7[1]     ; 5.889 ;       ;       ; 5.889 ;
+; KEY[3]     ; HEX7[2]     ; 5.859 ;       ;       ; 5.859 ;
+; KEY[3]     ; HEX7[3]     ; 5.859 ;       ;       ; 5.859 ;
+; KEY[3]     ; HEX7[4]     ; 5.859 ;       ;       ; 5.859 ;
+; KEY[3]     ; HEX7[5]     ; 5.902 ;       ;       ; 5.902 ;
++------------+-------------+-------+-------+-------+-------+
+
+
++-------------------------------------------------------------------+
+; Setup Transfers                                                   ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; KEY[0]     ; KEY[0]   ; 0        ; 0        ; 0        ; 10       ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------+
+; Hold Transfers                                                    ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; KEY[0]     ; KEY[0]   ; 0        ; 0        ; 0        ; 10       ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths                            ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 3     ; 3    ;
+; Unconstrained Input Port Paths  ; 47    ; 47   ;
+; Unconstrained Output Ports      ; 48    ; 48   ;
+; Unconstrained Output Port Paths ; 74    ; 74   ;
++---------------------------------+-------+------+
+
+
++------------------------------------+
+; TimeQuest Timing Analyzer Messages ;
++------------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 32-bit TimeQuest Timing Analyzer
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+    Info: Processing started: Sat Oct 31 10:06:01 2026
+Info: Command: quartus_sta hw5_ex15 -c hw5_ex15
+Info: qsta_default_script.tcl version: #1
+Warning (20028): Parallel compilation is not licensed and has been disabled
+Critical Warning (332012): Synopsys Design Constraints File file not found: 'hw5_ex15.sdc'. A Synopsys Design Constraints File is required by the TimeQuest Timing Analyzer to get proper timing constraints. Without it, the Compiler will not properly optimize the design.
+Info (332142): No user constrained base clocks found in the design. Calling "derive_clocks -period 1.0"
+Info (332105): Deriving Clocks
+    Info (332105): create_clock -period 1.000 -name KEY[0] KEY[0]
+Info: Found TIMEQUEST_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow Model
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case setup slack is -0.219
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -0.219        -0.268 KEY[0] 
+Info (332146): Worst-case hold slack is 0.391
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.391         0.000 KEY[0] 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is -1.222
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -1.222        -5.222 KEY[0] 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info: Analyzing Fast Model
+Info (332146): Worst-case setup slack is 0.435
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.435         0.000 KEY[0] 
+Info (332146): Worst-case hold slack is 0.215
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.215         0.000 KEY[0] 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case minimum pulse width slack is -1.222
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -1.222        -5.222 KEY[0] 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info (332102): Design is not fully constrained for setup requirements
+Info (332102): Design is not fully constrained for hold requirements
+Info: Quartus II 32-bit TimeQuest Timing Analyzer was successful. 0 errors, 4 warnings
+    Info: Peak virtual memory: 328 megabytes
+    Info: Processing ended: Sat Oct 31 10:06:02 2026
+    Info: Elapsed time: 00:00:01
+    Info: Total CPU time (on all processors): 00:00:01
+
+

@@ -1,0 +1,15 @@
+{D:/UNIVERSITY/DSD Lab/DSD_Lab1/tb_allgate_DF.v} {1 {vlog -work work -nocovercells {D:/UNIVERSITY/DSD Lab/DSD_Lab1/tb_allgate_DF.v}
+Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+-- Compiling module tb_allgate_DF
+
+Top level modules:
+	tb_allgate_DF
+
+} {} {}} {D:/UNIVERSITY/DSD Lab/DSD_Lab1/allgate_DF.v} {1 {vlog -work work -nocovercells {D:/UNIVERSITY/DSD Lab/DSD_Lab1/allgate_DF.v}
+Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+-- Compiling module allgate_DF
+
+Top level modules:
+	allgate_DF
+
+} {} {}}

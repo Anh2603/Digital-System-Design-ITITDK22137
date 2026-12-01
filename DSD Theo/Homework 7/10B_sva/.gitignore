@@ -1,0 +1,7 @@
+**/obj_dir/
+**/sim.log
+**/compile.log
+**/*.vcd
+**/*.fst
+**/core
+**/core.*

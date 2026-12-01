@@ -1,0 +1,25 @@
+# DSD Homework 4B F07 - Terasic DE2 Cyclone II
+# Student: Nguyen Trung Anh | ITITDK22137
+set_global_assignment -name FAMILY "Cyclone II"
+set_global_assignment -name DEVICE EP2C35F672C6
+set_global_assignment -name TOP_LEVEL_ENTITY blink_modes_de2
+set_global_assignment -name VERILOG_FILE blink_modes.v
+set_global_assignment -name VERILOG_FILE blink_modes_de2.v
+set_global_assignment -name SDC_FILE blink_modes_de2.sdc
+
+# Terasic DE2 (not DE2-70 or DE2-115)
+set_location_assignment PIN_N2 -to CLOCK_50
+set_location_assignment PIN_G26 -to KEY[0]
+set_location_assignment PIN_N23 -to KEY[1]
+set_location_assignment PIN_AE22 -to LEDG[0]
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to CLOCK_50
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDG[0]
+
+set_global_assignment -name LAST_QUARTUS_VERSION "13.0 SP1"
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top

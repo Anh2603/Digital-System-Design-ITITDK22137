@@ -1,0 +1,53 @@
+------------------------------------------------------------
+TimeQuest Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow Model Setup 'KEY[0]'
+Slack : -0.858
+TNS   : -3.125
+
+Type  : Slow Model Hold 'KEY[0]'
+Slack : 0.181
+TNS   : 0.000
+
+Type  : Slow Model Recovery 'KEY[0]'
+Slack : 0.029
+TNS   : 0.000
+
+Type  : Slow Model Removal 'KEY[0]'
+Slack : 0.241
+TNS   : 0.000
+
+Type  : Slow Model Minimum Pulse Width 'KEY[0]'
+Slack : -1.222
+TNS   : -5.222
+
+Type  : Slow Model Minimum Pulse Width 'KEY[1]'
+Slack : -1.222
+TNS   : -1.222
+
+Type  : Fast Model Setup 'KEY[0]'
+Slack : -0.153
+TNS   : -0.451
+
+Type  : Fast Model Hold 'KEY[0]'
+Slack : -0.086
+TNS   : -0.264
+
+Type  : Fast Model Recovery 'KEY[0]'
+Slack : 0.107
+TNS   : 0.000
+
+Type  : Fast Model Removal 'KEY[0]'
+Slack : 0.273
+TNS   : 0.000
+
+Type  : Fast Model Minimum Pulse Width 'KEY[0]'
+Slack : -1.222
+TNS   : -5.222
+
+Type  : Fast Model Minimum Pulse Width 'KEY[1]'
+Slack : -1.222
+TNS   : -1.222
+
+------------------------------------------------------------

@@ -1,0 +1,30 @@
+EXERCISE: P03 - Programmable Pattern Detector
+STUDENT: Nguyen Trung Anh
+STUDENT ID: ITITDK22137
+
+TITLE TO USE ON EDA PLAYGROUND:
+DSD Homework 4B - P03 - Programmable Pattern Detector - ITITDK22137
+
+LINK AFTER CLICKING SAVE:
+[paste your real EDA Playground link here]
+
+STEPS:
+1. https://edaplayground.com/ (sign in for saving links)
+2. Language: SystemVerilog/Verilog
+3. Simulator: Icarus Verilog 12.0
+4. Paste design.sv into right pane (Design).
+5. Paste testbench.sv into left pane (Testbench).
+6. Check "Open EPWave after run".
+7. Click Run. Confirm *** PASS *** in Log. If FAIL, do not claim PASS.
+8. Click EPWave to inspect signals, capture a real screenshot.
+9. Click Save, use the Public link if you want to share, and copy the new saved URL.
+10. Paste the screenshot into the existing report's caption placeholder.
+
+DESIGN SOURCE FILES: det0110_mealy.v, det_sr.v
+TESTBENCH SOURCE FILE: tb_det_sr.v
+SIMULATION TOP: tb_det_sr
+VCD OUTPUT: dump.vcd
+
+NOTE: A generated waveform is not a substitute for actual verification.
+      Original HDL logic is preserved; only a timescale declaration and
+      waveform export statements have been added in this web-ready copy.

@@ -1,0 +1,21 @@
+(header "symbol" (version "1.2"))
+(symbol
+(rect 16 16 272 128)
+(text "sl2" (rect 5 0 34 12)(font "Arial" (font_size 7)))
+(text "inst" (rect 8 99 68 114)(font "Arial" ))
+(port
+ (pt 0 32)
+ (input)
+ (text "a[31..0]" (rect 0 0 56 12)(font "Arial" ))
+ (text "a[31..0]" (rect 21 27 77 39)(font "Arial" ))
+ (line (pt 0 32)(pt 16 32)(line_width 3))
+)
+(port
+ (pt 256 32)
+ (output)
+ (text "y[31..0]" (rect 0 0 56 12)(font "Arial" ))
+ (text "y[31..0]" (rect 176 27 232 39)(font "Arial" ))
+ (line (pt 240 32)(pt 256 32)(line_width 3))
+)
+(drawing (rectangle (rect 16 16 240 96)))
+)

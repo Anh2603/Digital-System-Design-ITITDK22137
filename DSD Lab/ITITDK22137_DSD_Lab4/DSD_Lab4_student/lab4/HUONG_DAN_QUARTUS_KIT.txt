@@ -1,0 +1,85 @@
+LAB 4 - HUONG DAN QUARTUS II 9.0 / KIT DE2 GOC (CYCLONE II)
+============================================================
+
+QUAN TRONG: KIT TRONG ANH CUA BAN LA DE2, KHONG PHAI DE2-115.
+Chip: Cyclone II EP2C35F672C6N. Chon device EP2C35F672C6.
+KHONG dung .sof duoc compile cho Cyclone IV EP4CE115F29C7.
+KHONG dung Quartus Prime 17.1 de compile Cyclone II.
+
+A. BAT DAU - FIGURE E1.5 (EXPERIMENT 1)
+1) Giai nen ZIP VAO THU MUC MOI, vd D:\DSD_Lab4_DE2_CycloneII\.
+   KHONG copy db/, incremental_db/, lab4.sof hoac lab4.cdf tu project cu.
+2) Mo QUARTUS II 9.0 (hoac Quartus II 13.0 SP1 co Cyclone II).
+3) File > Open Project > DSD_Lab4_student\lab4\quartus\lab4.qpf
+4) Assignments > Settings > Device: Cyclone II / EP2C35F672C6.
+   Top-level entity = lab4_e1_top. All 106 board pins are assigned.
+5) Processing > Start Compilation. Kiem tra 'Full Compilation was successful'.
+6) Processing > Compilation Report > Flow Summary: chup Figure E1.5.
+7) File .sof moi se o quartus\output_files\lab4.sof (neu dung
+   Quartus cu xuat vao thu muc quartus thi kiem tra tai do).
+
+B. NAP .SOF LEN DE2, FIGURES E1.6, E1.7, E1.8
+1) Cap nguon 9V theo thong so tren chinh DE2. Cam USB-Blaster vao
+   cong USB-Blaster tren kit; gat RUN/PROG (SW19) ve RUN.
+2) Quartus II 9.0 > Tools > Programmer > Hardware Setup > USB-Blaster.
+3) Mode JTAG, chon Auto Detect (neu can). FPGA CAN LAP TRINH la EP2C35,
+   khong phai EP4CE115. Xoa file .sof CU trong Programmer neu no xuat hien.
+4) Gan .sof MOI cho EP2C35 (EP2C35F672). Tich Program/Configure dung dong
+   EP2C35. KHONG tich dong EP4CE115 neu co mot dong khac.
+5) Bam Start va XAC NHAN 100% Successful; (Failed) la CHUA nap duoc.
+6) Test E1:
+   - KEY1 (nut thu 2 tu phai, KEY0 la ngoai cung phai): reset, HEX7..0 = 00000000.
+   - Gat SW10 len (cac SW khac xuong): LEDR10 phai sang.
+   - Bam KEY0 (nut ngoai cung phai), HEX7..0 = 00000400.
+   - Gat SW17..0 tat ca len, KHONG bam KEY0 -> van hien 00000400.
+   - Bam KEY0 -> hien 0003FFFF. Thay SW ma KHONG bam KEY0 -> giu 0003FFFF.
+   - KEY1 -> 00000000.
+   Chup anh thuc te E1.6, E1.7, E1.8 va dien Observed.
+
+C. 10 EXPERIMENT TRONG CUNG MOT PROJECT
+- Thay Top-Level: Assignments > Settings > General (hoac right click module)
+  lab4_eN_top (N=1..10). Full compile moi lan thay top-level.
+- Sau compile: thuc hien Tools > Programmer va chon .sof MOI nhat.
+- Neu dung script: tai thu muc lab4, goi 'compile_exp.bat 1' ...
+  'compile_exp.bat 10'. Script se xoa .sof CU truoc khi build.
+- 'START_HERE.bat' cho phep chon N va chay compile/nop kit.
+- Neu script khong tim thay Quartus 9.0: set QUARTUS_BIN=C:\altera\90\quartus\bin
+  (sua duong dan phu hop may ban), hoac compile trong GUI.
+
+D. ROM / NAP CHUONG TRINH MIPS (EXPERIMENT 4 VA 5)
+- prog\lab4_prog.dat = 64 dong, moi dong 32-bit HEX. Ban CO THE sua
+  prog\lab4_prog.asm va chay mipsasm.py neu can thay chuong trinh.
+- Run 'prepare_rom.bat' de copy .dat vao quartus\lab4_prog.dat.
+- Chon lab4_e4_top hoac lab4_e5_top, FULL COMPILE. Lenh $readmemh
+  chen program vao ROM trong bitstream (.sof) khi build.
+- NAP DUY NHAT .sof qua JTAG. KHONG nap .dat truc tiep vao kit.
+- E4: SW5-0 chon word; SW=0 -> HEX 20080020, SW=1 -> HEX 20090037.
+- E5: SW17=0, SW16=0, bam KEY1 -> HEX 20080020; bam KEY0 bon lan ->
+  HEX AC100004. SW16=1 hien PC; SW17=1 tu dong step 1 Hz.
+
+E. CAC CASE TEST KHAC
+E2: SW15..8=05, SW7..0=07, SW17=0 -> HEX 0507000C.
+E3: SW17=0 KEY1 -> HEX 00000004. KEY0 -> HEX 00040008.
+E6: SW15..0=8000, SW17=0 -> FFFF8000, SW17=1 -> FFFE0000.
+E7: SW17..13=1, SW12..8=0, SW7..0=07, KEY0 -> HEX 00070000.
+E8: ALU op, A, B via switches; xem lab manual Exp 8.
+E9: SW17=1, SW13..8=15, SW7..0=07, KEY0 -> HEX 00000007.
+E10: KEY2 load thanh ghi; KEY0 thuc thi ALU; xem lab manual Exp 10.
+
+F. LUU Y IMPORTANT
+- Ban ZIP nay chi co SOURCE, KHONG CO FILE .SOF HOAN CHINH.
+- CHUA CO xac nhan Quartus II 9.0 full compile/JTAG/hardware run tren kit.
+- Pin reference: board\DE2_pin_reference.csv (106 pin: CLOCK_50,
+  KEY[3:0], SW[17:0], LEDR[17:0], LEDG[8:0], HEX0..HEX7).
+- SW o phia TREN (xa canh board) = 1; phia DUOI (gan canh board) = 0.
+- LEDR = SW trong E1; voi SW10=1 thi LEDR10 phai sang ngay sau khi .sof
+  E1 da nap thanh cong, KE CA chua bam KEY0.
+- Co the xem huong dan tieng Anh trong README.txt va file
+  VERIFICATION_STATUS.txt. Khong tu ghi PASS khi chua chay thuc te.
+- Neu Auto Detect hoac Start Failed: mo Messages va chup DONG ERROR,
+  khong thu nang cap ROM hoac doi jumper ngau nhien.
+
+Terasic DE2 User Manual v1.6 (pin map and board operation):
+https://www-ug.eecg.toronto.edu/msl/manuals/DE2_User_Manual.pdf
+Quartus II tutorial for DE2 EP2C35F672C6:
+https://people.ece.cornell.edu/land/courses/ece5760/DE2/tut_quartus_intro_verilog.pdf

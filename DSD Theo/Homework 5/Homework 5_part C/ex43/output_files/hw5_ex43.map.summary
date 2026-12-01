@@ -1,0 +1,14 @@
+Analysis & Synthesis Status : Successful - Sat Oct 31 15:31:13 2026
+Quartus II 32-bit Version : 13.0.1 Build 232 06/12/2013 SP 1 SJ Web Edition
+Revision Name : hw5_ex43
+Top-level Entity Name : de2_top_ex43
+Family : Cyclone II
+Total logic elements : 106
+    Total combinational functions : 69
+    Dedicated logic registers : 40
+Total registers : 40
+Total pins : 106
+Total virtual pins : 0
+Total memory bits : 54
+Embedded Multiplier 9-bit elements : 1
+Total PLLs : 0

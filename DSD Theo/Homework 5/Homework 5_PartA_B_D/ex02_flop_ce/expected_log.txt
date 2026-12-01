@@ -1,0 +1,15 @@
+# REFERENCE ONLY: original tutorial transcript for Example 2.
+# This is not a new simulation run or personal submission evidence.
+# Personalized banners, IDs and seeded random data will differ.
+#   time | inputs   | gate / dataflow / behavioral | check
+#  18 ns | ce=1 d=0 | q_gate=0 q_df=0 q_bh=0 |       OK
+#  38 ns | ce=1 d=1 | q_gate=1 q_df=1 q_bh=1 |       OK
+#  58 ns | ce=0 d=0 | q_gate=1 q_df=1 q_bh=1 |       OK
+#  78 ns | ce=0 d=1 | q_gate=1 q_df=1 q_bh=1 |       OK
+#  98 ns | ce=0 d=0 | q_gate=1 q_df=1 q_bh=1 |       OK
+# 118 ns | ce=1 d=0 | q_gate=0 q_df=0 q_bh=0 |       OK
+# 138 ns | ce=1 d=1 | q_gate=1 q_df=1 q_bh=1 |       OK
+# 158 ns | ce=0 d=1 | q_gate=1 q_df=1 q_bh=1 |       OK
+# RESULT: 0 mismatches -> PASS
+# ** Note: $finish    : testbench.sv(34)
+#    Time: 160 ns  Iteration: 0  Instance: /tb

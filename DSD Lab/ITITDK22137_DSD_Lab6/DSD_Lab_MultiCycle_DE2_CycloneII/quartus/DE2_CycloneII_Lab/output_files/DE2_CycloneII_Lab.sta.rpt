@@ -1,0 +1,1022 @@
+TimeQuest Timing Analyzer report for DE2_CycloneII_Lab
+Mon Nov 30 01:39:24 2026
+Quartus II 32-bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. TimeQuest Timing Analyzer Summary
+  3. Parallel Compilation
+  4. SDC File List
+  5. Clocks
+  6. Slow Model Fmax Summary
+  7. Slow Model Setup Summary
+  8. Slow Model Hold Summary
+  9. Slow Model Recovery Summary
+ 10. Slow Model Removal Summary
+ 11. Slow Model Minimum Pulse Width Summary
+ 12. Slow Model Setup: 'CLOCK_50'
+ 13. Slow Model Hold: 'CLOCK_50'
+ 14. Slow Model Minimum Pulse Width: 'CLOCK_50'
+ 15. Setup Times
+ 16. Hold Times
+ 17. Fast Model Setup Summary
+ 18. Fast Model Hold Summary
+ 19. Fast Model Recovery Summary
+ 20. Fast Model Removal Summary
+ 21. Fast Model Minimum Pulse Width Summary
+ 22. Fast Model Setup: 'CLOCK_50'
+ 23. Fast Model Hold: 'CLOCK_50'
+ 24. Fast Model Minimum Pulse Width: 'CLOCK_50'
+ 25. Setup Times
+ 26. Hold Times
+ 27. Multicorner Timing Analysis Summary
+ 28. Setup Times
+ 29. Hold Times
+ 30. Setup Transfers
+ 31. Hold Transfers
+ 32. Report TCCS
+ 33. Report RSKM
+ 34. Unconstrained Paths
+ 35. TimeQuest Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++----------------------------------------------------------------------------------------+
+; TimeQuest Timing Analyzer Summary                                                      ;
++--------------------+-------------------------------------------------------------------+
+; Quartus II Version ; Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition ;
+; Revision Name      ; DE2_CycloneII_Lab                                                 ;
+; Device Family      ; Cyclone II                                                        ;
+; Device Name        ; EP2C35F672C6                                                      ;
+; Timing Models      ; Final                                                             ;
+; Delay Model        ; Combined                                                          ;
+; Rise/Fall Delays   ; Unavailable                                                       ;
++--------------------+-------------------------------------------------------------------+
+
+
+Parallel compilation was disabled, but you have multiple processors available. Enable parallel compilation to reduce compilation time.
++-------------------------------------+
+; Parallel Compilation                ;
++----------------------------+--------+
+; Processors                 ; Number ;
++----------------------------+--------+
+; Number detected on machine ; 16     ;
+; Maximum allowed            ; 1      ;
++----------------------------+--------+
+
+
++--------------------------------------------------------+
+; SDC File List                                          ;
++--------------------+--------+--------------------------+
+; SDC File Path      ; Status ; Read at                  ;
++--------------------+--------+--------------------------+
+; de2_cyclone_ii.sdc ; OK     ; Mon Nov 30 01:39:23 2026 ;
++--------------------+--------+--------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                               ;
++------------+------+--------+-----------+-------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+--------------+
+; Clock Name ; Type ; Period ; Frequency ; Rise  ; Fall   ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets      ;
++------------+------+--------+-----------+-------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+--------------+
+; CLOCK_50   ; Base ; 20.000 ; 50.0 MHz  ; 0.000 ; 10.000 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { CLOCK_50 } ;
++------------+------+--------+-----------+-------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+--------------+
+
+
++--------------------------------------------------+
+; Slow Model Fmax Summary                          ;
++------------+-----------------+------------+------+
+; Fmax       ; Restricted Fmax ; Clock Name ; Note ;
++------------+-----------------+------------+------+
+; 281.14 MHz ; 281.14 MHz      ; CLOCK_50   ;      ;
++------------+-----------------+------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++-----------------------------------+
+; Slow Model Setup Summary          ;
++----------+--------+---------------+
+; Clock    ; Slack  ; End Point TNS ;
++----------+--------+---------------+
+; CLOCK_50 ; 16.443 ; 0.000         ;
++----------+--------+---------------+
+
+
++----------------------------------+
+; Slow Model Hold Summary          ;
++----------+-------+---------------+
+; Clock    ; Slack ; End Point TNS ;
++----------+-------+---------------+
+; CLOCK_50 ; 0.391 ; 0.000         ;
++----------+-------+---------------+
+
+
+-------------------------------
+; Slow Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Slow Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++----------------------------------------+
+; Slow Model Minimum Pulse Width Summary ;
++----------+-------+---------------------+
+; Clock    ; Slack ; End Point TNS       ;
++----------+-------+---------------------+
+; CLOCK_50 ; 9.000 ; 0.000               ;
++----------+-------+---------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Setup: 'CLOCK_50'                                                                                                         ;
++--------+---------------------------+---------------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node                 ; To Node                   ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+---------------------------+---------------------------+--------------+-------------+--------------+------------+------------+
+; 16.443 ; debounce:db_step|cnt[18]  ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.812     ; 2.781      ;
+; 16.494 ; debounce:db_step|cnt[9]   ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.812     ; 2.730      ;
+; 16.593 ; debounce:db_step|cnt[12]  ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.812     ; 2.631      ;
+; 16.624 ; debounce:db_step|cnt[11]  ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.812     ; 2.600      ;
+; 16.739 ; debounce:db_step|cnt[13]  ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.812     ; 2.485      ;
+; 16.884 ; debounce:db_step|cnt[10]  ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.812     ; 2.340      ;
+; 16.914 ; debounce:db_step|cnt[0]   ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.814     ; 2.308      ;
+; 16.924 ; debounce:db_step|cnt[8]   ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.814     ; 2.298      ;
+; 16.941 ; debounce:db_step|cnt[7]   ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.814     ; 2.281      ;
+; 17.036 ; debounce:db_step|cnt[14]  ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.812     ; 2.188      ;
+; 17.036 ; debounce:db_step|cnt[1]   ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.814     ; 2.186      ;
+; 17.067 ; debounce:db_step|cnt[16]  ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.812     ; 2.157      ;
+; 17.125 ; debounce:db_step|cnt[0]   ; debounce:db_step|cnt[18]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 2.909      ;
+; 17.131 ; debounce:db_reset|cnt[0]  ; debounce:db_reset|cnt[18] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.909      ;
+; 17.169 ; debounce:db_reset|cnt[9]  ; debounce:db_reset|q       ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.004     ; 2.863      ;
+; 17.169 ; debounce:db_step|cnt[5]   ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.814     ; 2.053      ;
+; 17.189 ; debounce:db_step|cnt[6]   ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.814     ; 2.033      ;
+; 17.196 ; debounce:db_step|cnt[0]   ; debounce:db_step|cnt[17]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 2.838      ;
+; 17.199 ; debounce:db_step|cnt[17]  ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.812     ; 2.025      ;
+; 17.202 ; debounce:db_reset|cnt[0]  ; debounce:db_reset|cnt[17] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.838      ;
+; 17.205 ; debounce:db_step|cnt[4]   ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.814     ; 2.017      ;
+; 17.239 ; debounce:db_step|cnt[1]   ; debounce:db_step|cnt[18]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 2.795      ;
+; 17.245 ; debounce:db_reset|cnt[1]  ; debounce:db_reset|cnt[18] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.795      ;
+; 17.293 ; debounce:db_reset|cnt[12] ; debounce:db_reset|q       ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.004     ; 2.739      ;
+; 17.310 ; debounce:db_step|cnt[1]   ; debounce:db_step|cnt[17]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 2.724      ;
+; 17.316 ; debounce:db_step|cnt[15]  ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.812     ; 1.908      ;
+; 17.316 ; debounce:db_step|cnt[3]   ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.814     ; 1.906      ;
+; 17.316 ; debounce:db_reset|cnt[1]  ; debounce:db_reset|cnt[17] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.724      ;
+; 17.324 ; debounce:db_reset|cnt[13] ; debounce:db_reset|q       ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.004     ; 2.708      ;
+; 17.349 ; debounce:db_step|cnt[2]   ; debounce:db_step|cnt[18]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 2.685      ;
+; 17.355 ; debounce:db_step|cnt[0]   ; debounce:db_step|cnt[16]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 2.679      ;
+; 17.355 ; debounce:db_reset|cnt[2]  ; debounce:db_reset|cnt[18] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.685      ;
+; 17.361 ; debounce:db_reset|cnt[0]  ; debounce:db_reset|cnt[16] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.679      ;
+; 17.380 ; debounce:db_step|cnt[3]   ; debounce:db_step|cnt[18]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 2.654      ;
+; 17.386 ; debounce:db_reset|cnt[3]  ; debounce:db_reset|cnt[18] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.654      ;
+; 17.420 ; debounce:db_step|cnt[2]   ; debounce:db_step|cnt[17]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 2.614      ;
+; 17.426 ; debounce:db_step|cnt[0]   ; debounce:db_step|cnt[15]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 2.608      ;
+; 17.426 ; debounce:db_reset|cnt[2]  ; debounce:db_reset|cnt[17] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.614      ;
+; 17.432 ; debounce:db_reset|cnt[0]  ; debounce:db_reset|cnt[15] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.608      ;
+; 17.439 ; debounce:db_reset|cnt[11] ; debounce:db_reset|q       ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.004     ; 2.593      ;
+; 17.450 ; debounce:db_reset|cnt[18] ; debounce:db_reset|q       ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.004     ; 2.582      ;
+; 17.451 ; debounce:db_step|cnt[3]   ; debounce:db_step|cnt[17]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 2.583      ;
+; 17.452 ; debounce:db_step|cnt[2]   ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.814     ; 1.770      ;
+; 17.457 ; debounce:db_reset|cnt[3]  ; debounce:db_reset|cnt[17] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.583      ;
+; 17.469 ; debounce:db_step|cnt[1]   ; debounce:db_step|cnt[16]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 2.565      ;
+; 17.475 ; debounce:db_reset|cnt[1]  ; debounce:db_reset|cnt[16] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.565      ;
+; 17.490 ; debounce:db_step|cnt[4]   ; debounce:db_step|cnt[18]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 2.544      ;
+; 17.496 ; debounce:db_reset|cnt[4]  ; debounce:db_reset|cnt[18] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.544      ;
+; 17.497 ; debounce:db_step|cnt[0]   ; debounce:db_step|cnt[14]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 2.537      ;
+; 17.503 ; debounce:db_reset|cnt[0]  ; debounce:db_reset|cnt[14] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.537      ;
+; 17.521 ; debounce:db_step|cnt[5]   ; debounce:db_step|cnt[18]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 2.513      ;
+; 17.527 ; debounce:db_reset|cnt[5]  ; debounce:db_reset|cnt[18] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.513      ;
+; 17.540 ; debounce:db_step|cnt[1]   ; debounce:db_step|cnt[15]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 2.494      ;
+; 17.546 ; debounce:db_reset|cnt[1]  ; debounce:db_reset|cnt[15] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.494      ;
+; 17.561 ; debounce:db_step|cnt[4]   ; debounce:db_step|cnt[17]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 2.473      ;
+; 17.567 ; debounce:db_reset|cnt[4]  ; debounce:db_reset|cnt[17] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.473      ;
+; 17.568 ; debounce:db_step|cnt[0]   ; debounce:db_step|cnt[13]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 2.466      ;
+; 17.574 ; debounce:db_reset|cnt[0]  ; debounce:db_reset|cnt[13] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.466      ;
+; 17.579 ; debounce:db_step|cnt[2]   ; debounce:db_step|cnt[16]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 2.455      ;
+; 17.584 ; debounce:db_reset|cnt[10] ; debounce:db_reset|q       ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.004     ; 2.448      ;
+; 17.585 ; debounce:db_reset|cnt[2]  ; debounce:db_reset|cnt[16] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.455      ;
+; 17.592 ; debounce:db_step|cnt[5]   ; debounce:db_step|cnt[17]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 2.442      ;
+; 17.598 ; debounce:db_reset|cnt[5]  ; debounce:db_reset|cnt[17] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.442      ;
+; 17.600 ; debounce:db_reset|cnt[7]  ; debounce:db_reset|q       ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.000      ; 2.436      ;
+; 17.610 ; debounce:db_step|cnt[3]   ; debounce:db_step|cnt[16]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 2.424      ;
+; 17.611 ; debounce:db_step|cnt[1]   ; debounce:db_step|cnt[14]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 2.423      ;
+; 17.616 ; debounce:db_reset|cnt[3]  ; debounce:db_reset|cnt[16] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.424      ;
+; 17.617 ; debounce:db_reset|cnt[1]  ; debounce:db_reset|cnt[14] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.423      ;
+; 17.631 ; debounce:db_step|cnt[6]   ; debounce:db_step|cnt[18]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 2.403      ;
+; 17.636 ; debounce:db_reset|cnt[3]  ; debounce:db_reset|q       ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.000      ; 2.400      ;
+; 17.637 ; debounce:db_reset|cnt[6]  ; debounce:db_reset|cnt[18] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.403      ;
+; 17.639 ; debounce:db_step|cnt[0]   ; debounce:db_step|cnt[12]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 2.395      ;
+; 17.645 ; debounce:db_reset|cnt[0]  ; debounce:db_reset|cnt[12] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.395      ;
+; 17.650 ; debounce:db_step|cnt[2]   ; debounce:db_step|cnt[15]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 2.384      ;
+; 17.652 ; debounce:db_reset|cnt[6]  ; debounce:db_reset|q       ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.000      ; 2.384      ;
+; 17.656 ; debounce:db_reset|cnt[2]  ; debounce:db_reset|cnt[15] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.384      ;
+; 17.671 ; debounce:db_reset|cnt[2]  ; debounce:db_reset|q       ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.000      ; 2.365      ;
+; 17.681 ; debounce:db_step|cnt[3]   ; debounce:db_step|cnt[15]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 2.353      ;
+; 17.682 ; debounce:db_step|cnt[1]   ; debounce:db_step|cnt[13]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 2.352      ;
+; 17.687 ; debounce:db_reset|cnt[3]  ; debounce:db_reset|cnt[15] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.353      ;
+; 17.688 ; debounce:db_reset|cnt[1]  ; debounce:db_reset|cnt[13] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.352      ;
+; 17.702 ; debounce:db_step|cnt[7]   ; debounce:db_step|cnt[18]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 2.332      ;
+; 17.702 ; debounce:db_step|cnt[6]   ; debounce:db_step|cnt[17]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 2.332      ;
+; 17.704 ; debounce:db_reset|cnt[7]  ; debounce:db_reset|cnt[18] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.336      ;
+; 17.708 ; debounce:db_reset|cnt[6]  ; debounce:db_reset|cnt[17] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.332      ;
+; 17.710 ; debounce:db_step|cnt[0]   ; debounce:db_step|cnt[11]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 2.324      ;
+; 17.716 ; debounce:db_reset|cnt[0]  ; debounce:db_reset|cnt[11] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.324      ;
+; 17.720 ; debounce:db_step|cnt[4]   ; debounce:db_step|cnt[16]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 2.314      ;
+; 17.721 ; debounce:db_step|cnt[2]   ; debounce:db_step|cnt[14]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 2.313      ;
+; 17.722 ; debounce:db_reset|q       ; debounce:db_reset|cnt[9]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.318      ;
+; 17.722 ; debounce:db_reset|q       ; debounce:db_reset|cnt[10] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.318      ;
+; 17.722 ; debounce:db_reset|q       ; debounce:db_reset|cnt[11] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.318      ;
+; 17.722 ; debounce:db_reset|q       ; debounce:db_reset|cnt[12] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.318      ;
+; 17.722 ; debounce:db_reset|q       ; debounce:db_reset|cnt[13] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.318      ;
+; 17.722 ; debounce:db_reset|q       ; debounce:db_reset|cnt[14] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.318      ;
+; 17.722 ; debounce:db_reset|q       ; debounce:db_reset|cnt[15] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.318      ;
+; 17.722 ; debounce:db_reset|q       ; debounce:db_reset|cnt[16] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.318      ;
+; 17.722 ; debounce:db_reset|q       ; debounce:db_reset|cnt[17] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.318      ;
+; 17.722 ; debounce:db_reset|q       ; debounce:db_reset|cnt[18] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.318      ;
+; 17.726 ; debounce:db_reset|cnt[4]  ; debounce:db_reset|cnt[16] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.004      ; 2.314      ;
++--------+---------------------------+---------------------------+--------------+-------------+--------------+------------+------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Hold: 'CLOCK_50'                                                                                                         ;
++-------+---------------------------+---------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                 ; To Node                   ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+---------------------------+---------------------------+--------------+-------------+--------------+------------+------------+
+; 0.391 ; debounce:db_reset|q       ; debounce:db_reset|q       ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.391 ; debounce:db_step|q        ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.530 ; debounce:db_reset|cnt[18] ; debounce:db_reset|cnt[18] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.796      ;
+; 0.530 ; debounce:db_step|cnt[18]  ; debounce:db_step|cnt[18]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.796      ;
+; 0.657 ; debounce:db_step|sync[0]  ; debounce:db_step|sync[1]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.923      ;
+; 0.699 ; debounce:db_reset|sync[1] ; debounce:db_reset|q       ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.965      ;
+; 0.766 ; debounce:db_step|q        ; debounce:db_step|cnt[0]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.814      ; 1.846      ;
+; 0.766 ; debounce:db_step|q        ; debounce:db_step|cnt[1]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.814      ; 1.846      ;
+; 0.766 ; debounce:db_step|q        ; debounce:db_step|cnt[2]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.814      ; 1.846      ;
+; 0.766 ; debounce:db_step|q        ; debounce:db_step|cnt[3]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.814      ; 1.846      ;
+; 0.766 ; debounce:db_step|q        ; debounce:db_step|cnt[4]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.814      ; 1.846      ;
+; 0.766 ; debounce:db_step|q        ; debounce:db_step|cnt[5]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.814      ; 1.846      ;
+; 0.766 ; debounce:db_step|q        ; debounce:db_step|cnt[6]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.814      ; 1.846      ;
+; 0.766 ; debounce:db_step|q        ; debounce:db_step|cnt[7]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.814      ; 1.846      ;
+; 0.766 ; debounce:db_step|q        ; debounce:db_step|cnt[8]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.814      ; 1.846      ;
+; 0.769 ; debounce:db_step|q        ; debounce:db_step|cnt[9]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.812      ; 1.847      ;
+; 0.769 ; debounce:db_step|q        ; debounce:db_step|cnt[10]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.812      ; 1.847      ;
+; 0.769 ; debounce:db_step|q        ; debounce:db_step|cnt[11]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.812      ; 1.847      ;
+; 0.769 ; debounce:db_step|q        ; debounce:db_step|cnt[12]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.812      ; 1.847      ;
+; 0.769 ; debounce:db_step|q        ; debounce:db_step|cnt[13]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.812      ; 1.847      ;
+; 0.769 ; debounce:db_step|q        ; debounce:db_step|cnt[14]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.812      ; 1.847      ;
+; 0.769 ; debounce:db_step|q        ; debounce:db_step|cnt[15]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.812      ; 1.847      ;
+; 0.769 ; debounce:db_step|q        ; debounce:db_step|cnt[16]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.812      ; 1.847      ;
+; 0.769 ; debounce:db_step|q        ; debounce:db_step|cnt[17]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.812      ; 1.847      ;
+; 0.769 ; debounce:db_step|q        ; debounce:db_step|cnt[18]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.812      ; 1.847      ;
+; 0.795 ; debounce:db_reset|cnt[9]  ; debounce:db_reset|cnt[9]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.061      ;
+; 0.795 ; debounce:db_step|cnt[9]   ; debounce:db_step|cnt[9]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.061      ;
+; 0.798 ; debounce:db_reset|cnt[0]  ; debounce:db_reset|cnt[0]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.064      ;
+; 0.798 ; debounce:db_step|cnt[0]   ; debounce:db_step|cnt[0]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.064      ;
+; 0.800 ; debounce:db_reset|cnt[10] ; debounce:db_reset|cnt[10] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.066      ;
+; 0.800 ; debounce:db_step|cnt[10]  ; debounce:db_step|cnt[10]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.066      ;
+; 0.808 ; debounce:db_reset|cnt[2]  ; debounce:db_reset|cnt[2]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.074      ;
+; 0.808 ; debounce:db_step|cnt[2]   ; debounce:db_step|cnt[2]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.074      ;
+; 0.809 ; debounce:db_reset|cnt[4]  ; debounce:db_reset|cnt[4]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.075      ;
+; 0.809 ; debounce:db_step|cnt[4]   ; debounce:db_step|cnt[4]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.075      ;
+; 0.810 ; debounce:db_reset|cnt[6]  ; debounce:db_reset|cnt[6]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.076      ;
+; 0.810 ; debounce:db_reset|cnt[8]  ; debounce:db_reset|cnt[8]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.076      ;
+; 0.810 ; debounce:db_step|cnt[6]   ; debounce:db_step|cnt[6]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.076      ;
+; 0.810 ; debounce:db_step|cnt[7]   ; debounce:db_step|cnt[7]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.076      ;
+; 0.813 ; debounce:db_reset|cnt[11] ; debounce:db_reset|cnt[11] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.079      ;
+; 0.813 ; debounce:db_step|cnt[11]  ; debounce:db_step|cnt[11]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.079      ;
+; 0.814 ; debounce:db_reset|cnt[7]  ; debounce:db_reset|cnt[7]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.080      ;
+; 0.814 ; debounce:db_reset|cnt[13] ; debounce:db_reset|cnt[13] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.080      ;
+; 0.814 ; debounce:db_step|cnt[8]   ; debounce:db_step|cnt[8]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.080      ;
+; 0.814 ; debounce:db_step|cnt[13]  ; debounce:db_step|cnt[13]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.080      ;
+; 0.815 ; debounce:db_reset|cnt[16] ; debounce:db_reset|cnt[16] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.081      ;
+; 0.815 ; debounce:db_step|cnt[16]  ; debounce:db_step|cnt[16]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.081      ;
+; 0.830 ; debounce:db_reset|cnt[17] ; debounce:db_reset|cnt[17] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.096      ;
+; 0.830 ; debounce:db_step|cnt[17]  ; debounce:db_step|cnt[17]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.096      ;
+; 0.835 ; debounce:db_reset|sync[0] ; debounce:db_reset|sync[1] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.101      ;
+; 0.844 ; debounce:db_reset|cnt[1]  ; debounce:db_reset|cnt[1]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.110      ;
+; 0.844 ; debounce:db_step|cnt[1]   ; debounce:db_step|cnt[1]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.110      ;
+; 0.845 ; debounce:db_reset|cnt[3]  ; debounce:db_reset|cnt[3]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.111      ;
+; 0.845 ; debounce:db_reset|cnt[12] ; debounce:db_reset|cnt[12] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.111      ;
+; 0.845 ; debounce:db_step|cnt[3]   ; debounce:db_step|cnt[3]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.111      ;
+; 0.845 ; debounce:db_step|cnt[12]  ; debounce:db_step|cnt[12]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.111      ;
+; 0.846 ; debounce:db_reset|cnt[5]  ; debounce:db_reset|cnt[5]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.112      ;
+; 0.846 ; debounce:db_reset|cnt[14] ; debounce:db_reset|cnt[14] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.112      ;
+; 0.846 ; debounce:db_reset|cnt[15] ; debounce:db_reset|cnt[15] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.112      ;
+; 0.846 ; debounce:db_step|cnt[5]   ; debounce:db_step|cnt[5]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.112      ;
+; 0.846 ; debounce:db_step|cnt[14]  ; debounce:db_step|cnt[14]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.112      ;
+; 0.846 ; debounce:db_step|cnt[15]  ; debounce:db_step|cnt[15]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.112      ;
+; 1.178 ; debounce:db_reset|cnt[9]  ; debounce:db_reset|cnt[10] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.444      ;
+; 1.178 ; debounce:db_step|cnt[9]   ; debounce:db_step|cnt[10]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.444      ;
+; 1.183 ; debounce:db_reset|cnt[10] ; debounce:db_reset|cnt[11] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.449      ;
+; 1.183 ; debounce:db_step|cnt[10]  ; debounce:db_step|cnt[11]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.449      ;
+; 1.191 ; debounce:db_reset|cnt[2]  ; debounce:db_reset|cnt[3]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.457      ;
+; 1.191 ; debounce:db_step|cnt[2]   ; debounce:db_step|cnt[3]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.457      ;
+; 1.192 ; debounce:db_reset|cnt[4]  ; debounce:db_reset|cnt[5]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.458      ;
+; 1.192 ; debounce:db_step|cnt[4]   ; debounce:db_step|cnt[5]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.458      ;
+; 1.193 ; debounce:db_step|cnt[6]   ; debounce:db_step|cnt[7]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.459      ;
+; 1.193 ; debounce:db_reset|cnt[6]  ; debounce:db_reset|cnt[7]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.459      ;
+; 1.193 ; debounce:db_step|cnt[7]   ; debounce:db_step|cnt[8]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.459      ;
+; 1.196 ; debounce:db_reset|cnt[11] ; debounce:db_reset|cnt[12] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.462      ;
+; 1.196 ; debounce:db_step|cnt[11]  ; debounce:db_step|cnt[12]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.462      ;
+; 1.197 ; debounce:db_reset|cnt[7]  ; debounce:db_reset|cnt[8]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.463      ;
+; 1.197 ; debounce:db_reset|cnt[13] ; debounce:db_reset|cnt[14] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.463      ;
+; 1.197 ; debounce:db_step|cnt[13]  ; debounce:db_step|cnt[14]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.463      ;
+; 1.216 ; debounce:db_reset|cnt[17] ; debounce:db_reset|cnt[18] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.482      ;
+; 1.216 ; debounce:db_step|cnt[17]  ; debounce:db_step|cnt[18]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.482      ;
+; 1.230 ; debounce:db_reset|cnt[1]  ; debounce:db_reset|cnt[2]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.496      ;
+; 1.230 ; debounce:db_step|cnt[1]   ; debounce:db_step|cnt[2]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.496      ;
+; 1.231 ; debounce:db_reset|cnt[3]  ; debounce:db_reset|cnt[4]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.497      ;
+; 1.231 ; debounce:db_step|cnt[3]   ; debounce:db_step|cnt[4]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.497      ;
+; 1.231 ; debounce:db_reset|cnt[12] ; debounce:db_reset|cnt[13] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.497      ;
+; 1.231 ; debounce:db_step|cnt[12]  ; debounce:db_step|cnt[13]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.497      ;
+; 1.232 ; debounce:db_reset|cnt[5]  ; debounce:db_reset|cnt[6]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.498      ;
+; 1.232 ; debounce:db_step|cnt[5]   ; debounce:db_step|cnt[6]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.498      ;
+; 1.232 ; debounce:db_reset|cnt[15] ; debounce:db_reset|cnt[16] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.498      ;
+; 1.232 ; debounce:db_step|cnt[15]  ; debounce:db_step|cnt[16]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.498      ;
+; 1.232 ; debounce:db_reset|cnt[14] ; debounce:db_reset|cnt[15] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.498      ;
+; 1.232 ; debounce:db_step|cnt[14]  ; debounce:db_step|cnt[15]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.498      ;
+; 1.249 ; debounce:db_reset|cnt[9]  ; debounce:db_reset|cnt[11] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.515      ;
+; 1.249 ; debounce:db_step|cnt[9]   ; debounce:db_step|cnt[11]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.515      ;
+; 1.254 ; debounce:db_reset|cnt[10] ; debounce:db_reset|cnt[12] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.520      ;
+; 1.254 ; debounce:db_step|cnt[10]  ; debounce:db_step|cnt[12]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.520      ;
+; 1.262 ; debounce:db_reset|cnt[2]  ; debounce:db_reset|cnt[4]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.528      ;
+; 1.262 ; debounce:db_step|cnt[2]   ; debounce:db_step|cnt[4]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.528      ;
+; 1.263 ; debounce:db_reset|cnt[4]  ; debounce:db_reset|cnt[6]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.529      ;
+; 1.263 ; debounce:db_step|cnt[4]   ; debounce:db_step|cnt[6]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 1.529      ;
++-------+---------------------------+---------------------------+--------------+-------------+--------------+------------+------------+
+
+
++---------------------------------------------------------------------------------------------------------------+
+; Slow Model Minimum Pulse Width: 'CLOCK_50'                                                                    ;
++--------+--------------+----------------+------------------+----------+------------+---------------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock    ; Clock Edge ; Target                    ;
++--------+--------------+----------------+------------------+----------+------------+---------------------------+
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[0]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[0]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[10] ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[10] ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[11] ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[11] ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[12] ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[12] ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[13] ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[13] ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[14] ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[14] ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[15] ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[15] ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[16] ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[16] ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[17] ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[17] ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[18] ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[18] ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[1]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[1]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[2]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[2]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[3]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[3]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[4]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[4]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[5]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[5]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[6]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[6]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[7]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[7]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[8]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[8]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[9]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[9]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|q       ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|q       ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|sync[0] ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|sync[0] ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|sync[1] ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|sync[1] ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[0]   ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[0]   ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[10]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[10]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[11]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[11]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[12]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[12]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[13]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[13]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[14]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[14]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[15]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[15]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[16]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[16]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[17]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[17]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[18]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[18]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[1]   ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[1]   ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[2]   ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[2]   ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[3]   ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[3]   ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[4]   ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[4]   ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[5]   ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[5]   ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[6]   ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[6]   ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[7]   ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[7]   ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[8]   ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[8]   ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[9]   ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[9]   ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|q        ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|q        ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|sync[0]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|sync[0]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|sync[1]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|sync[1]  ;
+; 10.000 ; 10.000       ; 0.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; CLOCK_50|combout          ;
+; 10.000 ; 10.000       ; 0.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; CLOCK_50|combout          ;
+; 10.000 ; 10.000       ; 0.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; CLOCK_50~clkctrl|inclk[0] ;
+; 10.000 ; 10.000       ; 0.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; CLOCK_50~clkctrl|inclk[0] ;
+; 10.000 ; 10.000       ; 0.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; CLOCK_50~clkctrl|outclk   ;
+; 10.000 ; 10.000       ; 0.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; CLOCK_50~clkctrl|outclk   ;
+; 10.000 ; 10.000       ; 0.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; db_reset|cnt[0]|clk       ;
+; 10.000 ; 10.000       ; 0.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; db_reset|cnt[0]|clk       ;
+; 10.000 ; 10.000       ; 0.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; db_reset|cnt[10]|clk      ;
+; 10.000 ; 10.000       ; 0.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; db_reset|cnt[10]|clk      ;
+; 10.000 ; 10.000       ; 0.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; db_reset|cnt[11]|clk      ;
+; 10.000 ; 10.000       ; 0.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; db_reset|cnt[11]|clk      ;
++--------+--------------+----------------+------------------+----------+------------+---------------------------+
+
+
++-----------------------------------------------------------------------+
+; Setup Times                                                           ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; KEY[*]    ; CLOCK_50   ; 5.034 ; 5.034 ; Rise       ; CLOCK_50        ;
+;  KEY[0]   ; CLOCK_50   ; 3.170 ; 3.170 ; Rise       ; CLOCK_50        ;
+;  KEY[1]   ; CLOCK_50   ; 5.034 ; 5.034 ; Rise       ; CLOCK_50        ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Hold Times                                                              ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; KEY[*]    ; CLOCK_50   ; -2.940 ; -2.940 ; Rise       ; CLOCK_50        ;
+;  KEY[0]   ; CLOCK_50   ; -2.940 ; -2.940 ; Rise       ; CLOCK_50        ;
+;  KEY[1]   ; CLOCK_50   ; -4.804 ; -4.804 ; Rise       ; CLOCK_50        ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------+
+; Fast Model Setup Summary          ;
++----------+--------+---------------+
+; Clock    ; Slack  ; End Point TNS ;
++----------+--------+---------------+
+; CLOCK_50 ; 18.165 ; 0.000         ;
++----------+--------+---------------+
+
+
++----------------------------------+
+; Fast Model Hold Summary          ;
++----------+-------+---------------+
+; Clock    ; Slack ; End Point TNS ;
++----------+-------+---------------+
+; CLOCK_50 ; 0.155 ; 0.000         ;
++----------+-------+---------------+
+
+
+-------------------------------
+; Fast Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Fast Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++----------------------------------------+
+; Fast Model Minimum Pulse Width Summary ;
++----------+-------+---------------------+
+; Clock    ; Slack ; End Point TNS       ;
++----------+-------+---------------------+
+; CLOCK_50 ; 9.000 ; 0.000               ;
++----------+-------+---------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Setup: 'CLOCK_50'                                                                                                         ;
++--------+---------------------------+---------------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node                 ; To Node                   ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+---------------------------+---------------------------+--------------+-------------+--------------+------------+------------+
+; 18.165 ; debounce:db_step|cnt[18]  ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.606     ; 1.261      ;
+; 18.175 ; debounce:db_step|cnt[9]   ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.606     ; 1.251      ;
+; 18.207 ; debounce:db_step|cnt[12]  ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.606     ; 1.219      ;
+; 18.220 ; debounce:db_step|cnt[11]  ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.606     ; 1.206      ;
+; 18.268 ; debounce:db_step|cnt[13]  ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.606     ; 1.158      ;
+; 18.347 ; debounce:db_step|cnt[8]   ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.608     ; 1.077      ;
+; 18.350 ; debounce:db_step|cnt[10]  ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.606     ; 1.076      ;
+; 18.362 ; debounce:db_step|cnt[7]   ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.608     ; 1.062      ;
+; 18.369 ; debounce:db_step|cnt[0]   ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.608     ; 1.055      ;
+; 18.402 ; debounce:db_step|cnt[1]   ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.608     ; 1.022      ;
+; 18.416 ; debounce:db_step|cnt[14]  ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.606     ; 1.010      ;
+; 18.429 ; debounce:db_step|cnt[16]  ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.606     ; 0.997      ;
+; 18.479 ; debounce:db_step|cnt[5]   ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.608     ; 0.945      ;
+; 18.485 ; debounce:db_step|cnt[6]   ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.608     ; 0.939      ;
+; 18.486 ; debounce:db_step|cnt[17]  ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.606     ; 0.940      ;
+; 18.494 ; debounce:db_step|cnt[4]   ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.608     ; 0.930      ;
+; 18.538 ; debounce:db_step|cnt[3]   ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.608     ; 0.886      ;
+; 18.552 ; debounce:db_step|cnt[15]  ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.606     ; 0.874      ;
+; 18.616 ; debounce:db_step|cnt[2]   ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.608     ; 0.808      ;
+; 18.621 ; debounce:db_step|cnt[0]   ; debounce:db_step|cnt[18]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 1.409      ;
+; 18.625 ; debounce:db_reset|cnt[0]  ; debounce:db_reset|cnt[18] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.410      ;
+; 18.656 ; debounce:db_step|cnt[0]   ; debounce:db_step|cnt[17]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 1.374      ;
+; 18.660 ; debounce:db_reset|cnt[0]  ; debounce:db_reset|cnt[17] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.375      ;
+; 18.690 ; debounce:db_step|cnt[1]   ; debounce:db_step|cnt[18]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 1.340      ;
+; 18.696 ; debounce:db_reset|cnt[1]  ; debounce:db_reset|cnt[18] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.339      ;
+; 18.720 ; debounce:db_reset|cnt[9]  ; debounce:db_reset|q       ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.003     ; 1.309      ;
+; 18.725 ; debounce:db_step|cnt[1]   ; debounce:db_step|cnt[17]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 1.305      ;
+; 18.731 ; debounce:db_reset|cnt[1]  ; debounce:db_reset|cnt[17] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.304      ;
+; 18.741 ; debounce:db_step|cnt[2]   ; debounce:db_step|cnt[18]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 1.289      ;
+; 18.746 ; debounce:db_reset|cnt[2]  ; debounce:db_reset|cnt[18] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.289      ;
+; 18.750 ; debounce:db_step|cnt[0]   ; debounce:db_step|cnt[16]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 1.280      ;
+; 18.754 ; debounce:db_reset|cnt[0]  ; debounce:db_reset|cnt[16] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.281      ;
+; 18.759 ; debounce:db_step|cnt[3]   ; debounce:db_step|cnt[18]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 1.271      ;
+; 18.764 ; debounce:db_reset|cnt[12] ; debounce:db_reset|q       ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.003     ; 1.265      ;
+; 18.765 ; debounce:db_reset|cnt[3]  ; debounce:db_reset|cnt[18] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.270      ;
+; 18.776 ; debounce:db_step|cnt[2]   ; debounce:db_step|cnt[17]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 1.254      ;
+; 18.778 ; debounce:db_reset|cnt[13] ; debounce:db_reset|q       ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.003     ; 1.251      ;
+; 18.781 ; debounce:db_reset|cnt[2]  ; debounce:db_reset|cnt[17] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.254      ;
+; 18.785 ; debounce:db_step|cnt[0]   ; debounce:db_step|cnt[15]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 1.245      ;
+; 18.789 ; debounce:db_reset|cnt[0]  ; debounce:db_reset|cnt[15] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.246      ;
+; 18.794 ; debounce:db_step|cnt[3]   ; debounce:db_step|cnt[17]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 1.236      ;
+; 18.800 ; debounce:db_reset|cnt[3]  ; debounce:db_reset|cnt[17] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.235      ;
+; 18.810 ; debounce:db_step|cnt[4]   ; debounce:db_step|cnt[18]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 1.220      ;
+; 18.815 ; debounce:db_reset|cnt[4]  ; debounce:db_reset|cnt[18] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.220      ;
+; 18.819 ; debounce:db_step|cnt[1]   ; debounce:db_step|cnt[16]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 1.211      ;
+; 18.820 ; debounce:db_step|cnt[0]   ; debounce:db_step|cnt[14]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 1.210      ;
+; 18.824 ; debounce:db_reset|cnt[0]  ; debounce:db_reset|cnt[14] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.211      ;
+; 18.824 ; debounce:db_reset|cnt[11] ; debounce:db_reset|q       ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.003     ; 1.205      ;
+; 18.825 ; debounce:db_reset|cnt[1]  ; debounce:db_reset|cnt[16] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.210      ;
+; 18.829 ; debounce:db_step|cnt[5]   ; debounce:db_step|cnt[18]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 1.201      ;
+; 18.834 ; debounce:db_reset|cnt[5]  ; debounce:db_reset|cnt[18] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.201      ;
+; 18.845 ; debounce:db_step|cnt[4]   ; debounce:db_step|cnt[17]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 1.185      ;
+; 18.850 ; debounce:db_reset|cnt[4]  ; debounce:db_reset|cnt[17] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.185      ;
+; 18.854 ; debounce:db_step|cnt[1]   ; debounce:db_step|cnt[15]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 1.176      ;
+; 18.855 ; debounce:db_step|cnt[0]   ; debounce:db_step|cnt[13]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 1.175      ;
+; 18.859 ; debounce:db_reset|cnt[0]  ; debounce:db_reset|cnt[13] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.176      ;
+; 18.860 ; debounce:db_reset|cnt[1]  ; debounce:db_reset|cnt[15] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.175      ;
+; 18.864 ; debounce:db_step|cnt[5]   ; debounce:db_step|cnt[17]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 1.166      ;
+; 18.865 ; debounce:db_reset|cnt[18] ; debounce:db_reset|q       ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.003     ; 1.164      ;
+; 18.869 ; debounce:db_reset|cnt[5]  ; debounce:db_reset|cnt[17] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.166      ;
+; 18.870 ; debounce:db_step|cnt[2]   ; debounce:db_step|cnt[16]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 1.160      ;
+; 18.875 ; debounce:db_reset|cnt[2]  ; debounce:db_reset|cnt[16] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.160      ;
+; 18.879 ; debounce:db_step|cnt[6]   ; debounce:db_step|cnt[18]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 1.151      ;
+; 18.884 ; debounce:db_reset|cnt[6]  ; debounce:db_reset|cnt[18] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.151      ;
+; 18.888 ; debounce:db_step|cnt[3]   ; debounce:db_step|cnt[16]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 1.142      ;
+; 18.889 ; debounce:db_step|cnt[1]   ; debounce:db_step|cnt[14]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 1.141      ;
+; 18.890 ; debounce:db_step|cnt[0]   ; debounce:db_step|cnt[12]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 1.140      ;
+; 18.894 ; debounce:db_reset|cnt[0]  ; debounce:db_reset|cnt[12] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.141      ;
+; 18.894 ; debounce:db_reset|cnt[3]  ; debounce:db_reset|cnt[16] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.141      ;
+; 18.895 ; debounce:db_reset|cnt[1]  ; debounce:db_reset|cnt[14] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.140      ;
+; 18.904 ; debounce:db_reset|cnt[7]  ; debounce:db_reset|q       ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.000      ; 1.128      ;
+; 18.905 ; debounce:db_step|cnt[2]   ; debounce:db_step|cnt[15]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 1.125      ;
+; 18.906 ; debounce:db_step|sync[1]  ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.607     ; 0.519      ;
+; 18.907 ; debounce:db_reset|cnt[10] ; debounce:db_reset|q       ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.003     ; 1.122      ;
+; 18.910 ; debounce:db_reset|q       ; debounce:db_reset|cnt[9]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.125      ;
+; 18.910 ; debounce:db_reset|q       ; debounce:db_reset|cnt[10] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.125      ;
+; 18.910 ; debounce:db_reset|q       ; debounce:db_reset|cnt[11] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.125      ;
+; 18.910 ; debounce:db_reset|q       ; debounce:db_reset|cnt[12] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.125      ;
+; 18.910 ; debounce:db_reset|q       ; debounce:db_reset|cnt[13] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.125      ;
+; 18.910 ; debounce:db_reset|q       ; debounce:db_reset|cnt[14] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.125      ;
+; 18.910 ; debounce:db_reset|q       ; debounce:db_reset|cnt[15] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.125      ;
+; 18.910 ; debounce:db_reset|q       ; debounce:db_reset|cnt[16] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.125      ;
+; 18.910 ; debounce:db_reset|q       ; debounce:db_reset|cnt[17] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.125      ;
+; 18.910 ; debounce:db_reset|q       ; debounce:db_reset|cnt[18] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.125      ;
+; 18.910 ; debounce:db_reset|cnt[2]  ; debounce:db_reset|cnt[15] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.125      ;
+; 18.914 ; debounce:db_step|cnt[7]   ; debounce:db_step|cnt[18]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 1.116      ;
+; 18.914 ; debounce:db_step|cnt[6]   ; debounce:db_step|cnt[17]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 1.116      ;
+; 18.919 ; debounce:db_reset|cnt[7]  ; debounce:db_reset|cnt[18] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.116      ;
+; 18.919 ; debounce:db_reset|cnt[6]  ; debounce:db_reset|cnt[17] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.116      ;
+; 18.919 ; debounce:db_reset|cnt[3]  ; debounce:db_reset|q       ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.000      ; 1.113      ;
+; 18.923 ; debounce:db_step|cnt[3]   ; debounce:db_step|cnt[15]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 1.107      ;
+; 18.924 ; debounce:db_step|cnt[1]   ; debounce:db_step|cnt[13]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 1.106      ;
+; 18.925 ; debounce:db_step|cnt[0]   ; debounce:db_step|cnt[11]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 1.105      ;
+; 18.929 ; debounce:db_reset|cnt[0]  ; debounce:db_reset|cnt[11] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.106      ;
+; 18.929 ; debounce:db_reset|cnt[6]  ; debounce:db_reset|q       ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.000      ; 1.103      ;
+; 18.929 ; debounce:db_reset|cnt[3]  ; debounce:db_reset|cnt[15] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.106      ;
+; 18.930 ; debounce:db_reset|cnt[1]  ; debounce:db_reset|cnt[13] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.003      ; 1.105      ;
+; 18.934 ; debounce:db_reset|cnt[2]  ; debounce:db_reset|q       ; CLOCK_50     ; CLOCK_50    ; 20.000       ; 0.000      ; 1.098      ;
+; 18.939 ; debounce:db_step|cnt[4]   ; debounce:db_step|cnt[16]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 1.091      ;
+; 18.940 ; debounce:db_step|cnt[2]   ; debounce:db_step|cnt[14]  ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.002     ; 1.090      ;
++--------+---------------------------+---------------------------+--------------+-------------+--------------+------------+------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Hold: 'CLOCK_50'                                                                                                         ;
++-------+---------------------------+---------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                 ; To Node                   ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+---------------------------+---------------------------+--------------+-------------+--------------+------------+------------+
+; 0.155 ; debounce:db_step|q        ; debounce:db_step|cnt[0]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.608      ; 0.915      ;
+; 0.155 ; debounce:db_step|q        ; debounce:db_step|cnt[1]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.608      ; 0.915      ;
+; 0.155 ; debounce:db_step|q        ; debounce:db_step|cnt[2]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.608      ; 0.915      ;
+; 0.155 ; debounce:db_step|q        ; debounce:db_step|cnt[3]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.608      ; 0.915      ;
+; 0.155 ; debounce:db_step|q        ; debounce:db_step|cnt[4]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.608      ; 0.915      ;
+; 0.155 ; debounce:db_step|q        ; debounce:db_step|cnt[5]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.608      ; 0.915      ;
+; 0.155 ; debounce:db_step|q        ; debounce:db_step|cnt[6]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.608      ; 0.915      ;
+; 0.155 ; debounce:db_step|q        ; debounce:db_step|cnt[7]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.608      ; 0.915      ;
+; 0.155 ; debounce:db_step|q        ; debounce:db_step|cnt[8]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.608      ; 0.915      ;
+; 0.156 ; debounce:db_step|q        ; debounce:db_step|cnt[9]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.606      ; 0.914      ;
+; 0.156 ; debounce:db_step|q        ; debounce:db_step|cnt[10]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.606      ; 0.914      ;
+; 0.156 ; debounce:db_step|q        ; debounce:db_step|cnt[11]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.606      ; 0.914      ;
+; 0.156 ; debounce:db_step|q        ; debounce:db_step|cnt[12]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.606      ; 0.914      ;
+; 0.156 ; debounce:db_step|q        ; debounce:db_step|cnt[13]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.606      ; 0.914      ;
+; 0.156 ; debounce:db_step|q        ; debounce:db_step|cnt[14]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.606      ; 0.914      ;
+; 0.156 ; debounce:db_step|q        ; debounce:db_step|cnt[15]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.606      ; 0.914      ;
+; 0.156 ; debounce:db_step|q        ; debounce:db_step|cnt[16]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.606      ; 0.914      ;
+; 0.156 ; debounce:db_step|q        ; debounce:db_step|cnt[17]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.606      ; 0.914      ;
+; 0.156 ; debounce:db_step|q        ; debounce:db_step|cnt[18]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.606      ; 0.914      ;
+; 0.215 ; debounce:db_reset|q       ; debounce:db_reset|q       ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; debounce:db_step|q        ; debounce:db_step|q        ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.367      ;
+; 0.242 ; debounce:db_reset|cnt[18] ; debounce:db_reset|cnt[18] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.394      ;
+; 0.242 ; debounce:db_step|cnt[18]  ; debounce:db_step|cnt[18]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.394      ;
+; 0.318 ; debounce:db_reset|sync[1] ; debounce:db_reset|q       ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.470      ;
+; 0.324 ; debounce:db_step|sync[0]  ; debounce:db_step|sync[1]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.476      ;
+; 0.355 ; debounce:db_reset|cnt[9]  ; debounce:db_reset|cnt[9]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.507      ;
+; 0.355 ; debounce:db_step|cnt[9]   ; debounce:db_step|cnt[9]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.507      ;
+; 0.358 ; debounce:db_step|cnt[0]   ; debounce:db_step|cnt[0]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.510      ;
+; 0.359 ; debounce:db_reset|cnt[0]  ; debounce:db_reset|cnt[0]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.511      ;
+; 0.359 ; debounce:db_reset|cnt[10] ; debounce:db_reset|cnt[10] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.511      ;
+; 0.359 ; debounce:db_step|cnt[10]  ; debounce:db_step|cnt[10]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.511      ;
+; 0.363 ; debounce:db_reset|cnt[2]  ; debounce:db_reset|cnt[2]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.515      ;
+; 0.363 ; debounce:db_step|cnt[2]   ; debounce:db_step|cnt[2]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.515      ;
+; 0.364 ; debounce:db_reset|cnt[4]  ; debounce:db_reset|cnt[4]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.516      ;
+; 0.364 ; debounce:db_step|cnt[4]   ; debounce:db_step|cnt[4]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.516      ;
+; 0.365 ; debounce:db_reset|cnt[6]  ; debounce:db_reset|cnt[6]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.517      ;
+; 0.365 ; debounce:db_reset|cnt[7]  ; debounce:db_reset|cnt[7]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.517      ;
+; 0.365 ; debounce:db_reset|cnt[8]  ; debounce:db_reset|cnt[8]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.517      ;
+; 0.365 ; debounce:db_step|cnt[6]   ; debounce:db_step|cnt[6]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.517      ;
+; 0.365 ; debounce:db_step|cnt[7]   ; debounce:db_step|cnt[7]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.517      ;
+; 0.365 ; debounce:db_step|cnt[8]   ; debounce:db_step|cnt[8]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.517      ;
+; 0.366 ; debounce:db_step|cnt[11]  ; debounce:db_step|cnt[11]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.518      ;
+; 0.367 ; debounce:db_reset|cnt[11] ; debounce:db_reset|cnt[11] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.519      ;
+; 0.367 ; debounce:db_reset|cnt[13] ; debounce:db_reset|cnt[13] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.519      ;
+; 0.367 ; debounce:db_reset|cnt[16] ; debounce:db_reset|cnt[16] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.519      ;
+; 0.367 ; debounce:db_step|cnt[16]  ; debounce:db_step|cnt[16]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.519      ;
+; 0.368 ; debounce:db_step|cnt[13]  ; debounce:db_step|cnt[13]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.520      ;
+; 0.369 ; debounce:db_reset|cnt[17] ; debounce:db_reset|cnt[17] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.521      ;
+; 0.369 ; debounce:db_step|cnt[17]  ; debounce:db_step|cnt[17]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.521      ;
+; 0.376 ; debounce:db_reset|cnt[1]  ; debounce:db_reset|cnt[1]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.528      ;
+; 0.377 ; debounce:db_reset|cnt[3]  ; debounce:db_reset|cnt[3]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.529      ;
+; 0.377 ; debounce:db_reset|cnt[12] ; debounce:db_reset|cnt[12] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.529      ;
+; 0.377 ; debounce:db_step|cnt[1]   ; debounce:db_step|cnt[1]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.529      ;
+; 0.377 ; debounce:db_step|cnt[12]  ; debounce:db_step|cnt[12]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.529      ;
+; 0.378 ; debounce:db_reset|cnt[5]  ; debounce:db_reset|cnt[5]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.530      ;
+; 0.378 ; debounce:db_reset|cnt[14] ; debounce:db_reset|cnt[14] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.530      ;
+; 0.378 ; debounce:db_reset|cnt[15] ; debounce:db_reset|cnt[15] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.530      ;
+; 0.378 ; debounce:db_step|cnt[3]   ; debounce:db_step|cnt[3]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.530      ;
+; 0.378 ; debounce:db_step|cnt[5]   ; debounce:db_step|cnt[5]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.530      ;
+; 0.378 ; debounce:db_step|cnt[14]  ; debounce:db_step|cnt[14]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.530      ;
+; 0.378 ; debounce:db_step|cnt[15]  ; debounce:db_step|cnt[15]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.530      ;
+; 0.404 ; debounce:db_reset|sync[0] ; debounce:db_reset|sync[1] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.556      ;
+; 0.493 ; debounce:db_reset|cnt[9]  ; debounce:db_reset|cnt[10] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.645      ;
+; 0.493 ; debounce:db_step|cnt[9]   ; debounce:db_step|cnt[10]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.645      ;
+; 0.497 ; debounce:db_step|cnt[10]  ; debounce:db_step|cnt[11]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.649      ;
+; 0.497 ; debounce:db_reset|cnt[10] ; debounce:db_reset|cnt[11] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.649      ;
+; 0.501 ; debounce:db_reset|cnt[2]  ; debounce:db_reset|cnt[3]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.653      ;
+; 0.501 ; debounce:db_step|cnt[2]   ; debounce:db_step|cnt[3]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.653      ;
+; 0.502 ; debounce:db_reset|cnt[4]  ; debounce:db_reset|cnt[5]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.654      ;
+; 0.502 ; debounce:db_step|cnt[4]   ; debounce:db_step|cnt[5]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.654      ;
+; 0.503 ; debounce:db_reset|cnt[6]  ; debounce:db_reset|cnt[7]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.655      ;
+; 0.503 ; debounce:db_reset|cnt[7]  ; debounce:db_reset|cnt[8]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.655      ;
+; 0.503 ; debounce:db_step|cnt[6]   ; debounce:db_step|cnt[7]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.655      ;
+; 0.503 ; debounce:db_step|cnt[7]   ; debounce:db_step|cnt[8]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.655      ;
+; 0.504 ; debounce:db_step|cnt[11]  ; debounce:db_step|cnt[12]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.656      ;
+; 0.505 ; debounce:db_reset|cnt[11] ; debounce:db_reset|cnt[12] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.505 ; debounce:db_reset|cnt[13] ; debounce:db_reset|cnt[14] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.657      ;
+; 0.506 ; debounce:db_step|cnt[13]  ; debounce:db_step|cnt[14]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.658      ;
+; 0.509 ; debounce:db_reset|cnt[17] ; debounce:db_reset|cnt[18] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.661      ;
+; 0.509 ; debounce:db_step|cnt[17]  ; debounce:db_step|cnt[18]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.661      ;
+; 0.516 ; debounce:db_reset|cnt[1]  ; debounce:db_reset|cnt[2]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.668      ;
+; 0.517 ; debounce:db_step|cnt[1]   ; debounce:db_step|cnt[2]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.669      ;
+; 0.517 ; debounce:db_reset|cnt[3]  ; debounce:db_reset|cnt[4]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.669      ;
+; 0.517 ; debounce:db_reset|cnt[12] ; debounce:db_reset|cnt[13] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.669      ;
+; 0.517 ; debounce:db_step|cnt[12]  ; debounce:db_step|cnt[13]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.669      ;
+; 0.518 ; debounce:db_step|cnt[3]   ; debounce:db_step|cnt[4]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.670      ;
+; 0.518 ; debounce:db_reset|cnt[5]  ; debounce:db_reset|cnt[6]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.670      ;
+; 0.518 ; debounce:db_step|cnt[5]   ; debounce:db_step|cnt[6]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.670      ;
+; 0.518 ; debounce:db_reset|cnt[15] ; debounce:db_reset|cnt[16] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.670      ;
+; 0.518 ; debounce:db_step|cnt[15]  ; debounce:db_step|cnt[16]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.670      ;
+; 0.518 ; debounce:db_reset|cnt[14] ; debounce:db_reset|cnt[15] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.670      ;
+; 0.518 ; debounce:db_step|cnt[14]  ; debounce:db_step|cnt[15]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.670      ;
+; 0.528 ; debounce:db_step|cnt[9]   ; debounce:db_step|cnt[11]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.680      ;
+; 0.528 ; debounce:db_reset|cnt[9]  ; debounce:db_reset|cnt[11] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.680      ;
+; 0.532 ; debounce:db_step|cnt[10]  ; debounce:db_step|cnt[12]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.684      ;
+; 0.532 ; debounce:db_reset|cnt[10] ; debounce:db_reset|cnt[12] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.684      ;
+; 0.536 ; debounce:db_reset|cnt[2]  ; debounce:db_reset|cnt[4]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.688      ;
+; 0.536 ; debounce:db_step|cnt[2]   ; debounce:db_step|cnt[4]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.688      ;
+; 0.537 ; debounce:db_reset|cnt[4]  ; debounce:db_reset|cnt[6]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.689      ;
+; 0.537 ; debounce:db_step|cnt[4]   ; debounce:db_step|cnt[6]   ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.000      ; 0.689      ;
++-------+---------------------------+---------------------------+--------------+-------------+--------------+------------+------------+
+
+
++---------------------------------------------------------------------------------------------------------------+
+; Fast Model Minimum Pulse Width: 'CLOCK_50'                                                                    ;
++--------+--------------+----------------+------------------+----------+------------+---------------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock    ; Clock Edge ; Target                    ;
++--------+--------------+----------------+------------------+----------+------------+---------------------------+
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[0]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[0]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[10] ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[10] ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[11] ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[11] ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[12] ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[12] ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[13] ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[13] ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[14] ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[14] ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[15] ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[15] ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[16] ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[16] ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[17] ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[17] ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[18] ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[18] ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[1]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[1]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[2]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[2]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[3]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[3]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[4]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[4]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[5]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[5]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[6]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[6]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[7]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[7]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[8]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[8]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[9]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|cnt[9]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|q       ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|q       ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|sync[0] ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|sync[0] ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_reset|sync[1] ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_reset|sync[1] ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[0]   ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[0]   ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[10]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[10]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[11]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[11]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[12]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[12]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[13]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[13]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[14]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[14]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[15]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[15]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[16]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[16]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[17]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[17]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[18]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[18]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[1]   ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[1]   ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[2]   ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[2]   ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[3]   ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[3]   ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[4]   ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[4]   ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[5]   ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[5]   ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[6]   ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[6]   ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[7]   ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[7]   ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[8]   ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[8]   ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[9]   ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|cnt[9]   ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|q        ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|q        ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|sync[0]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|sync[0]  ;
+; 9.000  ; 10.000       ; 1.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; debounce:db_step|sync[1]  ;
+; 9.000  ; 10.000       ; 1.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; debounce:db_step|sync[1]  ;
+; 10.000 ; 10.000       ; 0.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; CLOCK_50|combout          ;
+; 10.000 ; 10.000       ; 0.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; CLOCK_50|combout          ;
+; 10.000 ; 10.000       ; 0.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; CLOCK_50~clkctrl|inclk[0] ;
+; 10.000 ; 10.000       ; 0.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; CLOCK_50~clkctrl|inclk[0] ;
+; 10.000 ; 10.000       ; 0.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; CLOCK_50~clkctrl|outclk   ;
+; 10.000 ; 10.000       ; 0.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; CLOCK_50~clkctrl|outclk   ;
+; 10.000 ; 10.000       ; 0.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; db_reset|cnt[0]|clk       ;
+; 10.000 ; 10.000       ; 0.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; db_reset|cnt[0]|clk       ;
+; 10.000 ; 10.000       ; 0.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; db_reset|cnt[10]|clk      ;
+; 10.000 ; 10.000       ; 0.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; db_reset|cnt[10]|clk      ;
+; 10.000 ; 10.000       ; 0.000          ; High Pulse Width ; CLOCK_50 ; Rise       ; db_reset|cnt[11]|clk      ;
+; 10.000 ; 10.000       ; 0.000          ; Low Pulse Width  ; CLOCK_50 ; Rise       ; db_reset|cnt[11]|clk      ;
++--------+--------------+----------------+------------------+----------+------------+---------------------------+
+
+
++-----------------------------------------------------------------------+
+; Setup Times                                                           ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; KEY[*]    ; CLOCK_50   ; 2.672 ; 2.672 ; Rise       ; CLOCK_50        ;
+;  KEY[0]   ; CLOCK_50   ; 1.780 ; 1.780 ; Rise       ; CLOCK_50        ;
+;  KEY[1]   ; CLOCK_50   ; 2.672 ; 2.672 ; Rise       ; CLOCK_50        ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Hold Times                                                              ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; KEY[*]    ; CLOCK_50   ; -1.660 ; -1.660 ; Rise       ; CLOCK_50        ;
+;  KEY[0]   ; CLOCK_50   ; -1.660 ; -1.660 ; Rise       ; CLOCK_50        ;
+;  KEY[1]   ; CLOCK_50   ; -2.552 ; -2.552 ; Rise       ; CLOCK_50        ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++------------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                          ;
++------------------+--------+-------+----------+---------+---------------------+
+; Clock            ; Setup  ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
++------------------+--------+-------+----------+---------+---------------------+
+; Worst-case Slack ; 16.443 ; 0.155 ; N/A      ; N/A     ; 9.000               ;
+;  CLOCK_50        ; 16.443 ; 0.155 ; N/A      ; N/A     ; 9.000               ;
+; Design-wide TNS  ; 0.0    ; 0.0   ; 0.0      ; 0.0     ; 0.0                 ;
+;  CLOCK_50        ; 0.000  ; 0.000 ; N/A      ; N/A     ; 0.000               ;
++------------------+--------+-------+----------+---------+---------------------+
+
+
++-----------------------------------------------------------------------+
+; Setup Times                                                           ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; KEY[*]    ; CLOCK_50   ; 5.034 ; 5.034 ; Rise       ; CLOCK_50        ;
+;  KEY[0]   ; CLOCK_50   ; 3.170 ; 3.170 ; Rise       ; CLOCK_50        ;
+;  KEY[1]   ; CLOCK_50   ; 5.034 ; 5.034 ; Rise       ; CLOCK_50        ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Hold Times                                                              ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; KEY[*]    ; CLOCK_50   ; -1.660 ; -1.660 ; Rise       ; CLOCK_50        ;
+;  KEY[0]   ; CLOCK_50   ; -1.660 ; -1.660 ; Rise       ; CLOCK_50        ;
+;  KEY[1]   ; CLOCK_50   ; -2.552 ; -2.552 ; Rise       ; CLOCK_50        ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-------------------------------------------------------------------+
+; Setup Transfers                                                   ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; CLOCK_50   ; CLOCK_50 ; 500      ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------+
+; Hold Transfers                                                    ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; CLOCK_50   ; CLOCK_50 ; 500      ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths                            ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 1     ; 1    ;
+; Unconstrained Input Ports       ; 8     ; 8    ;
+; Unconstrained Input Port Paths  ; 26    ; 26   ;
+; Unconstrained Output Ports      ; 32    ; 32   ;
+; Unconstrained Output Port Paths ; 109   ; 109  ;
++---------------------------------+-------+------+
+
+
++------------------------------------+
+; TimeQuest Timing Analyzer Messages ;
++------------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 32-bit TimeQuest Timing Analyzer
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+    Info: Processing started: Mon Nov 30 01:39:23 2026
+Info: Command: quartus_sta DE2_CycloneII_Lab -c DE2_CycloneII_Lab
+Info: qsta_default_script.tcl version: #1
+Warning (20028): Parallel compilation is not licensed and has been disabled
+Info (332104): Reading SDC File: 'de2_cyclone_ii.sdc'
+Warning (332060): Node: debounce:db_step|q was determined to be a clock but was found without an associated clock assignment.
+Info: Found TIMEQUEST_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow Model
+Info (332146): Worst-case setup slack is 16.443
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    16.443         0.000 CLOCK_50 
+Info (332146): Worst-case hold slack is 0.391
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.391         0.000 CLOCK_50 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 9.000
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     9.000         0.000 CLOCK_50 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info: Analyzing Fast Model
+Warning (332060): Node: debounce:db_step|q was determined to be a clock but was found without an associated clock assignment.
+Info (332146): Worst-case setup slack is 18.165
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    18.165         0.000 CLOCK_50 
+Info (332146): Worst-case hold slack is 0.155
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.155         0.000 CLOCK_50 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 9.000
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     9.000         0.000 CLOCK_50 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info (332102): Design is not fully constrained for setup requirements
+Info (332102): Design is not fully constrained for hold requirements
+Info: Quartus II 32-bit TimeQuest Timing Analyzer was successful. 0 errors, 3 warnings
+    Info: Peak virtual memory: 327 megabytes
+    Info: Processing ended: Mon Nov 30 01:39:24 2026
+    Info: Elapsed time: 00:00:01
+    Info: Total CPU time (on all processors): 00:00:01
+
+

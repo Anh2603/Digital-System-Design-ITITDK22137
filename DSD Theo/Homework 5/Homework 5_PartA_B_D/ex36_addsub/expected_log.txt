@@ -1,0 +1,12 @@
+# REFERENCE ONLY: original tutorial transcript for Example 36.
+# This is not a new simulation run or personal submission evidence.
+# Personalized banners, IDs and seeded random data will differ.
+# Checked 500 vectors: 0 errors
+#   time | operation | results
+# 510 ns | 100 +  30 | gate=130 df=130 bh=130                 
+# 520 ns | 100 -  30 | gate= 70 df= 70 bh= 70                 
+# 530 ns |  10 -  20 | gate=246 df=246 bh=246  (= -10 mod 256)
+# 540 ns |  10 +  20 | gate= 30 df= 30 bh= 30                 
+# RESULT: 0 mismatches -> PASS
+# ** Note: $finish    : testbench.sv(35)
+#    Time: 540 ns  Iteration: 0  Instance: /tb

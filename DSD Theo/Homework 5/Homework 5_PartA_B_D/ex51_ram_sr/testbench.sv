@@ -1,0 +1,59 @@
+// ======================= STUDENT IDENTIFICATION =======================
+`define STUDENT_NAME "Nguyen Trung Anh"
+`define STUDENT_ID   "ITITDK22137"
+`define ID_NUM       22137  // numeric portion of the student ID
+`define ID_SEED      37     // final two numeric digits of the student ID
+// ======================================================================
+`timescale 1ns/1ps
+module tb;
+  integer seed = `ID_SEED;
+  integer student_id = `ID_NUM;
+  reg [8*16:1] student_name = `STUDENT_NAME;
+
+  reg        clk = 0, we = 0;
+  reg  [4:0] a = 0;
+  reg  [3:0] di = 0;
+  wire [3:0] d_gate, d_df, d_bh;
+  integer    err = 0;
+  reg  [8*16:1] what;
+
+  ram_sr_gate     u_gate (.clk(clk), .we(we), .a(a), .di(di), .dout(d_gate));
+  ram_sr_dataflow u_df   (.clk(clk), .we(we), .a(a), .di(di), .dout(d_df));
+  ram_sr_behav    u_bh   (.clk(clk), .we(we), .a(a), .di(di), .dout(d_bh));
+
+  always #10 clk = ~clk;
+
+  // apply one operation in the clock-low phase, check 8 ns after the edge
+  task op(input w, input [4:0] ad, input [3:0] d, input [8*16:1] txt);
+    begin
+      @(negedge clk) begin we = w; a = ad; di = d; what = txt; end
+      @(posedge clk) #8;
+      if ((d_gate ^ 0) !== (d_bh ^ 0) || (d_df ^ 0) !== (d_bh ^ 0)) err = err + 1;
+      $display("%t | %s | we=%b a=%2d di=%h | dout gate=%h df=%h bh=%h | %s", $time,
+               what, we, a, di, d_gate, d_df, d_bh,
+               ((d_gate ^ 0) === (d_bh ^ 0) && (d_df ^ 0) === (d_bh ^ 0)) ? "OK" : "MISMATCH");
+    end
+  endtask
+
+  initial begin
+    $display("==============================================================");
+    $display(" DSD HW5 | Example 51 | Single-Port RAM with Synchronous Read (read through)");
+    $display(" Student : %0s   ID : %0s", `STUDENT_NAME, `STUDENT_ID);
+    $display("==============================================================");
+
+    $timeformat(-9, 0, " ns", 6);
+    $dumpfile("dump.vcd"); $dumpvars(0, tb);
+    op(1, 1,4'hA, "write [1]=A   ");
+    op(1, 2,4'h5, "write [2]=5   ");
+    op(1, 3,4'hC, "write [3]=C   ");
+    op(0, 1,4'h0, "read  [1]     ");
+    op(0, 2,4'h0, "read  [2]     ");
+    op(0, 3,4'h0, "read  [3]     ");
+    op(1, 2,4'h9, "wr [2]=9 (R+W)");
+    op(0, 2,4'h0, "read  [2]     ");
+    op(0, 1,4'h0, "read  [1]     ");
+    $display("RESULT [%0s %0s] Example 51: %0d mismatches -> %s",
+             `STUDENT_NAME, `STUDENT_ID, err, err ? "FAIL" : "PASS");
+    $finish;
+  end
+endmodule

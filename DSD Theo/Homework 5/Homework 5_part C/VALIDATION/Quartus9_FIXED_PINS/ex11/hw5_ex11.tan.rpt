@@ -1,0 +1,477 @@
+Classic Timing Analyzer report for hw5_ex11
+Sat Oct 31 01:20:47 2026
+Quartus II Version 9.0 Build 132 02/25/2009 SJ Full Version
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Timing Analyzer Summary
+  3. Timing Analyzer Settings
+  4. Clock Settings Summary
+  5. Parallel Compilation
+  6. Clock Setup: 'KEY[0]'
+  7. tsu
+  8. tco
+  9. tpd
+ 10. th
+ 11. Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2009 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Timing Analyzer Summary                                                                                                                                                                                                    ;
++------------------------------+-------+---------------+------------------------------------------------+--------------------------------------+--------------------------------------+------------+----------+--------------+
+; Type                         ; Slack ; Required Time ; Actual Time                                    ; From                                 ; To                                   ; From Clock ; To Clock ; Failed Paths ;
++------------------------------+-------+---------------+------------------------------------------------+--------------------------------------+--------------------------------------+------------+----------+--------------+
+; Worst-case tsu               ; N/A   ; None          ; 4.854 ns                                       ; KEY[1]                               ; cnt_aload_behav:dut|tmp[3]~_emulated ; --         ; KEY[0]   ; 0            ;
+; Worst-case tco               ; N/A   ; None          ; 11.951 ns                                      ; cnt_aload_behav:dut|tmp[1]~_emulated ; HEX0[0]                              ; KEY[0]     ; --       ; 0            ;
+; Worst-case tpd               ; N/A   ; None          ; 14.958 ns                                      ; KEY[1]                               ; HEX0[0]                              ; --         ; --       ; 0            ;
+; Worst-case th                ; N/A   ; None          ; 0.403 ns                                       ; SW[3]                                ; cnt_aload_behav:dut|tmp[3]~_emulated ; --         ; KEY[0]   ; 0            ;
+; Clock Setup: 'KEY[0]'        ; N/A   ; None          ; Restricted to 450.05 MHz ( period = 2.222 ns ) ; cnt_aload_behav:dut|tmp[1]~_emulated ; cnt_aload_behav:dut|tmp[3]~_emulated ; KEY[0]     ; KEY[0]   ; 0            ;
+; Total number of failed paths ;       ;               ;                                                ;                                      ;                                      ;            ;          ; 0            ;
++------------------------------+-------+---------------+------------------------------------------------+--------------------------------------+--------------------------------------+------------+----------+--------------+
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; Timing Analyzer Settings                                                                                           ;
++---------------------------------------------------------------------+--------------------+------+----+-------------+
+; Option                                                              ; Setting            ; From ; To ; Entity Name ;
++---------------------------------------------------------------------+--------------------+------+----+-------------+
+; Device Name                                                         ; EP2C35F672C6       ;      ;    ;             ;
+; Timing Models                                                       ; Final              ;      ;    ;             ;
+; Default hold multicycle                                             ; Same as Multicycle ;      ;    ;             ;
+; Cut paths between unrelated clock domains                           ; On                 ;      ;    ;             ;
+; Cut off read during write signal paths                              ; On                 ;      ;    ;             ;
+; Cut off feedback from I/O pins                                      ; On                 ;      ;    ;             ;
+; Report Combined Fast/Slow Timing                                    ; Off                ;      ;    ;             ;
+; Ignore Clock Settings                                               ; Off                ;      ;    ;             ;
+; Analyze latches as synchronous elements                             ; On                 ;      ;    ;             ;
+; Enable Recovery/Removal analysis                                    ; Off                ;      ;    ;             ;
+; Enable Clock Latency                                                ; Off                ;      ;    ;             ;
+; Use TimeQuest Timing Analyzer                                       ; Off                ;      ;    ;             ;
+; Number of source nodes to report per destination node               ; 10                 ;      ;    ;             ;
+; Number of destination nodes to report                               ; 10                 ;      ;    ;             ;
+; Number of paths to report                                           ; 200                ;      ;    ;             ;
+; Report Minimum Timing Checks                                        ; Off                ;      ;    ;             ;
+; Use Fast Timing Models                                              ; Off                ;      ;    ;             ;
+; Report IO Paths Separately                                          ; Off                ;      ;    ;             ;
+; Perform Multicorner Analysis                                        ; On                 ;      ;    ;             ;
+; Reports the worst-case path for each clock domain and analysis      ; Off                ;      ;    ;             ;
+; Removes common clock path pessimism (CCPP) during slack computation ; Off                ;      ;    ;             ;
+; Output I/O Timing Endpoint                                          ; Near End           ;      ;    ;             ;
++---------------------------------------------------------------------+--------------------+------+----+-------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Settings Summary                                                                                                                                                             ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+; Clock Node Name ; Clock Setting Name ; Type     ; Fmax Requirement ; Early Latency ; Late Latency ; Based on ; Multiply Base Fmax by ; Divide Base Fmax by ; Offset ; Phase offset ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+; KEY[0]          ;                    ; User Pin ; None             ; 0.000 ns      ; 0.000 ns     ; --       ; N/A                   ; N/A                 ; N/A    ;              ;
+; KEY[1]          ;                    ; User Pin ; None             ; 0.000 ns      ; 0.000 ns     ; --       ; N/A                   ; N/A                 ; N/A    ;              ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 16          ;
+; Maximum allowed            ; 4           ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 1           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     1 processor            ; 100.0%      ;
+;     2-16 processors        ;   0.0%      ;
++----------------------------+-------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Setup: 'KEY[0]'                                                                                                                                                                                                                            ;
++-------+------------------------------------------------+--------------------------------------+--------------------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; Slack ; Actual fmax (period)                           ; From                                 ; To                                   ; From Clock ; To Clock ; Required Setup Relationship ; Required Longest P2P Time ; Actual Longest P2P Time ;
++-------+------------------------------------------------+--------------------------------------+--------------------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; N/A   ; Restricted to 450.05 MHz ( period = 2.222 ns ) ; cnt_aload_behav:dut|tmp[1]~_emulated ; cnt_aload_behav:dut|tmp[3]~_emulated ; KEY[0]     ; KEY[0]   ; None                        ; None                      ; 1.633 ns                ;
+; N/A   ; Restricted to 450.05 MHz ( period = 2.222 ns ) ; cnt_aload_behav:dut|tmp[0]~_emulated ; cnt_aload_behav:dut|tmp[2]~_emulated ; KEY[0]     ; KEY[0]   ; None                        ; None                      ; 1.481 ns                ;
+; N/A   ; Restricted to 450.05 MHz ( period = 2.222 ns ) ; cnt_aload_behav:dut|tmp[0]~_emulated ; cnt_aload_behav:dut|tmp[3]~_emulated ; KEY[0]     ; KEY[0]   ; None                        ; None                      ; 1.480 ns                ;
+; N/A   ; Restricted to 450.05 MHz ( period = 2.222 ns ) ; cnt_aload_behav:dut|tmp[3]~_emulated ; cnt_aload_behav:dut|tmp[3]~_emulated ; KEY[0]     ; KEY[0]   ; None                        ; None                      ; 1.231 ns                ;
+; N/A   ; Restricted to 450.05 MHz ( period = 2.222 ns ) ; cnt_aload_behav:dut|tmp[0]~_emulated ; cnt_aload_behav:dut|tmp[0]~_emulated ; KEY[0]     ; KEY[0]   ; None                        ; None                      ; 1.212 ns                ;
+; N/A   ; Restricted to 450.05 MHz ( period = 2.222 ns ) ; cnt_aload_behav:dut|tmp[0]~_emulated ; cnt_aload_behav:dut|tmp[1]~_emulated ; KEY[0]     ; KEY[0]   ; None                        ; None                      ; 1.207 ns                ;
+; N/A   ; Restricted to 450.05 MHz ( period = 2.222 ns ) ; cnt_aload_behav:dut|tmp[2]~_emulated ; cnt_aload_behav:dut|tmp[2]~_emulated ; KEY[0]     ; KEY[0]   ; None                        ; None                      ; 1.123 ns                ;
+; N/A   ; Restricted to 450.05 MHz ( period = 2.222 ns ) ; cnt_aload_behav:dut|tmp[2]~_emulated ; cnt_aload_behav:dut|tmp[3]~_emulated ; KEY[0]     ; KEY[0]   ; None                        ; None                      ; 1.117 ns                ;
+; N/A   ; Restricted to 450.05 MHz ( period = 2.222 ns ) ; cnt_aload_behav:dut|tmp[1]~_emulated ; cnt_aload_behav:dut|tmp[2]~_emulated ; KEY[0]     ; KEY[0]   ; None                        ; None                      ; 1.092 ns                ;
+; N/A   ; Restricted to 450.05 MHz ( period = 2.222 ns ) ; cnt_aload_behav:dut|tmp[1]~_emulated ; cnt_aload_behav:dut|tmp[1]~_emulated ; KEY[0]     ; KEY[0]   ; None                        ; None                      ; 1.091 ns                ;
++-------+------------------------------------------------+--------------------------------------+--------------------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+
+
++----------------------------------------------------------------------------------------------+
+; tsu                                                                                          ;
++-------+--------------+------------+--------+--------------------------------------+----------+
+; Slack ; Required tsu ; Actual tsu ; From   ; To                                   ; To Clock ;
++-------+--------------+------------+--------+--------------------------------------+----------+
+; N/A   ; None         ; 4.854 ns   ; KEY[1] ; cnt_aload_behav:dut|tmp[3]~_emulated ; KEY[0]   ;
+; N/A   ; None         ; 4.703 ns   ; KEY[1] ; cnt_aload_behav:dut|tmp[2]~_emulated ; KEY[0]   ;
+; N/A   ; None         ; 4.434 ns   ; KEY[1] ; cnt_aload_behav:dut|tmp[0]~_emulated ; KEY[0]   ;
+; N/A   ; None         ; 4.429 ns   ; KEY[1] ; cnt_aload_behav:dut|tmp[1]~_emulated ; KEY[0]   ;
+; N/A   ; None         ; 2.059 ns   ; SW[2]  ; cnt_aload_behav:dut|tmp[2]~latch     ; KEY[1]   ;
+; N/A   ; None         ; 1.513 ns   ; SW[0]  ; cnt_aload_behav:dut|tmp[0]~latch     ; KEY[1]   ;
+; N/A   ; None         ; 1.434 ns   ; SW[1]  ; cnt_aload_behav:dut|tmp[1]~latch     ; KEY[1]   ;
+; N/A   ; None         ; 0.963 ns   ; SW[3]  ; cnt_aload_behav:dut|tmp[3]~latch     ; KEY[1]   ;
+; N/A   ; None         ; 0.688 ns   ; SW[2]  ; cnt_aload_behav:dut|tmp[2]~_emulated ; KEY[0]   ;
+; N/A   ; None         ; 0.682 ns   ; SW[2]  ; cnt_aload_behav:dut|tmp[3]~_emulated ; KEY[0]   ;
+; N/A   ; None         ; 0.658 ns   ; SW[0]  ; cnt_aload_behav:dut|tmp[2]~_emulated ; KEY[0]   ;
+; N/A   ; None         ; 0.657 ns   ; SW[0]  ; cnt_aload_behav:dut|tmp[3]~_emulated ; KEY[0]   ;
+; N/A   ; None         ; 0.603 ns   ; SW[1]  ; cnt_aload_behav:dut|tmp[3]~_emulated ; KEY[0]   ;
+; N/A   ; None         ; 0.389 ns   ; SW[0]  ; cnt_aload_behav:dut|tmp[0]~_emulated ; KEY[0]   ;
+; N/A   ; None         ; 0.384 ns   ; SW[0]  ; cnt_aload_behav:dut|tmp[1]~_emulated ; KEY[0]   ;
+; N/A   ; None         ; 0.062 ns   ; SW[1]  ; cnt_aload_behav:dut|tmp[2]~_emulated ; KEY[0]   ;
+; N/A   ; None         ; 0.061 ns   ; SW[1]  ; cnt_aload_behav:dut|tmp[1]~_emulated ; KEY[0]   ;
+; N/A   ; None         ; -0.173 ns  ; SW[3]  ; cnt_aload_behav:dut|tmp[3]~_emulated ; KEY[0]   ;
++-------+--------------+------------+--------+--------------------------------------+----------+
+
+
++-------------------------------------------------------------------------------------------------+
+; tco                                                                                             ;
++-------+--------------+------------+--------------------------------------+---------+------------+
+; Slack ; Required tco ; Actual tco ; From                                 ; To      ; From Clock ;
++-------+--------------+------------+--------------------------------------+---------+------------+
+; N/A   ; None         ; 11.951 ns  ; cnt_aload_behav:dut|tmp[1]~_emulated ; HEX0[0] ; KEY[0]     ;
+; N/A   ; None         ; 11.031 ns  ; cnt_aload_behav:dut|tmp[3]~_emulated ; HEX0[0] ; KEY[0]     ;
+; N/A   ; None         ; 11.014 ns  ; cnt_aload_behav:dut|tmp[3]~_emulated ; HEX0[1] ; KEY[0]     ;
+; N/A   ; None         ; 10.984 ns  ; cnt_aload_behav:dut|tmp[3]~_emulated ; HEX0[2] ; KEY[0]     ;
+; N/A   ; None         ; 10.972 ns  ; cnt_aload_behav:dut|tmp[1]~latch     ; HEX0[0] ; KEY[1]     ;
+; N/A   ; None         ; 10.887 ns  ; cnt_aload_behav:dut|tmp[2]~_emulated ; HEX0[0] ; KEY[0]     ;
+; N/A   ; None         ; 10.702 ns  ; cnt_aload_behav:dut|tmp[2]~_emulated ; HEX0[1] ; KEY[0]     ;
+; N/A   ; None         ; 10.701 ns  ; cnt_aload_behav:dut|tmp[0]~_emulated ; HEX0[0] ; KEY[0]     ;
+; N/A   ; None         ; 10.672 ns  ; cnt_aload_behav:dut|tmp[2]~_emulated ; HEX0[2] ; KEY[0]     ;
+; N/A   ; None         ; 10.665 ns  ; cnt_aload_behav:dut|tmp[2]~_emulated ; HEX0[5] ; KEY[0]     ;
+; N/A   ; None         ; 10.657 ns  ; cnt_aload_behav:dut|tmp[2]~_emulated ; HEX0[3] ; KEY[0]     ;
+; N/A   ; None         ; 10.655 ns  ; cnt_aload_behav:dut|tmp[2]~_emulated ; HEX0[6] ; KEY[0]     ;
+; N/A   ; None         ; 10.641 ns  ; cnt_aload_behav:dut|tmp[2]~_emulated ; HEX0[4] ; KEY[0]     ;
+; N/A   ; None         ; 10.513 ns  ; cnt_aload_behav:dut|tmp[0]~_emulated ; HEX0[1] ; KEY[0]     ;
+; N/A   ; None         ; 10.482 ns  ; cnt_aload_behav:dut|tmp[0]~_emulated ; HEX0[2] ; KEY[0]     ;
+; N/A   ; None         ; 10.471 ns  ; cnt_aload_behav:dut|tmp[1]~_emulated ; HEX0[5] ; KEY[0]     ;
+; N/A   ; None         ; 10.468 ns  ; cnt_aload_behav:dut|tmp[1]~_emulated ; HEX0[3] ; KEY[0]     ;
+; N/A   ; None         ; 10.462 ns  ; cnt_aload_behav:dut|tmp[1]~_emulated ; HEX0[6] ; KEY[0]     ;
+; N/A   ; None         ; 10.450 ns  ; cnt_aload_behav:dut|tmp[1]~_emulated ; HEX0[4] ; KEY[0]     ;
+; N/A   ; None         ; 10.433 ns  ; cnt_aload_behav:dut|tmp[3]~_emulated ; HEX0[5] ; KEY[0]     ;
+; N/A   ; None         ; 10.423 ns  ; cnt_aload_behav:dut|tmp[3]~_emulated ; HEX0[6] ; KEY[0]     ;
+; N/A   ; None         ; 10.422 ns  ; cnt_aload_behav:dut|tmp[3]~_emulated ; HEX0[3] ; KEY[0]     ;
+; N/A   ; None         ; 10.407 ns  ; cnt_aload_behav:dut|tmp[3]~_emulated ; HEX0[4] ; KEY[0]     ;
+; N/A   ; None         ; 10.396 ns  ; cnt_aload_behav:dut|tmp[1]~_emulated ; HEX0[1] ; KEY[0]     ;
+; N/A   ; None         ; 10.366 ns  ; cnt_aload_behav:dut|tmp[1]~_emulated ; HEX0[2] ; KEY[0]     ;
+; N/A   ; None         ; 10.328 ns  ; cnt_aload_behav:dut|tmp[0]~_emulated ; HEX0[5] ; KEY[0]     ;
+; N/A   ; None         ; 10.317 ns  ; cnt_aload_behav:dut|tmp[0]~_emulated ; HEX0[3] ; KEY[0]     ;
+; N/A   ; None         ; 10.314 ns  ; cnt_aload_behav:dut|tmp[0]~_emulated ; HEX0[6] ; KEY[0]     ;
+; N/A   ; None         ; 10.311 ns  ; cnt_aload_behav:dut|tmp[1]~_emulated ; LEDR[1] ; KEY[0]     ;
+; N/A   ; None         ; 10.303 ns  ; cnt_aload_behav:dut|tmp[0]~_emulated ; HEX0[4] ; KEY[0]     ;
+; N/A   ; None         ; 10.256 ns  ; cnt_aload_behav:dut|tmp[0]~_emulated ; LEDR[0] ; KEY[0]     ;
+; N/A   ; None         ; 9.833 ns   ; cnt_aload_behav:dut|tmp[3]~latch     ; HEX0[0] ; KEY[1]     ;
+; N/A   ; None         ; 9.816 ns   ; cnt_aload_behav:dut|tmp[3]~latch     ; HEX0[1] ; KEY[1]     ;
+; N/A   ; None         ; 9.786 ns   ; cnt_aload_behav:dut|tmp[3]~latch     ; HEX0[2] ; KEY[1]     ;
+; N/A   ; None         ; 9.711 ns   ; cnt_aload_behav:dut|tmp[2]~_emulated ; LEDR[2] ; KEY[0]     ;
+; N/A   ; None         ; 9.492 ns   ; cnt_aload_behav:dut|tmp[1]~latch     ; HEX0[5] ; KEY[1]     ;
+; N/A   ; None         ; 9.489 ns   ; cnt_aload_behav:dut|tmp[1]~latch     ; HEX0[3] ; KEY[1]     ;
+; N/A   ; None         ; 9.483 ns   ; cnt_aload_behav:dut|tmp[1]~latch     ; HEX0[6] ; KEY[1]     ;
+; N/A   ; None         ; 9.471 ns   ; cnt_aload_behav:dut|tmp[1]~latch     ; HEX0[4] ; KEY[1]     ;
+; N/A   ; None         ; 9.461 ns   ; cnt_aload_behav:dut|tmp[2]~latch     ; HEX0[0] ; KEY[1]     ;
+; N/A   ; None         ; 9.417 ns   ; cnt_aload_behav:dut|tmp[1]~latch     ; HEX0[1] ; KEY[1]     ;
+; N/A   ; None         ; 9.392 ns   ; cnt_aload_behav:dut|tmp[0]~latch     ; HEX0[0] ; KEY[1]     ;
+; N/A   ; None         ; 9.387 ns   ; cnt_aload_behav:dut|tmp[1]~latch     ; HEX0[2] ; KEY[1]     ;
+; N/A   ; None         ; 9.334 ns   ; cnt_aload_behav:dut|tmp[3]~_emulated ; LEDR[3] ; KEY[0]     ;
+; N/A   ; None         ; 9.332 ns   ; cnt_aload_behav:dut|tmp[1]~latch     ; LEDR[1] ; KEY[1]     ;
+; N/A   ; None         ; 9.276 ns   ; cnt_aload_behav:dut|tmp[2]~latch     ; HEX0[1] ; KEY[1]     ;
+; N/A   ; None         ; 9.246 ns   ; cnt_aload_behav:dut|tmp[2]~latch     ; HEX0[2] ; KEY[1]     ;
+; N/A   ; None         ; 9.239 ns   ; cnt_aload_behav:dut|tmp[2]~latch     ; HEX0[5] ; KEY[1]     ;
+; N/A   ; None         ; 9.235 ns   ; cnt_aload_behav:dut|tmp[3]~latch     ; HEX0[5] ; KEY[1]     ;
+; N/A   ; None         ; 9.231 ns   ; cnt_aload_behav:dut|tmp[2]~latch     ; HEX0[3] ; KEY[1]     ;
+; N/A   ; None         ; 9.229 ns   ; cnt_aload_behav:dut|tmp[2]~latch     ; HEX0[6] ; KEY[1]     ;
+; N/A   ; None         ; 9.225 ns   ; cnt_aload_behav:dut|tmp[3]~latch     ; HEX0[6] ; KEY[1]     ;
+; N/A   ; None         ; 9.224 ns   ; cnt_aload_behav:dut|tmp[3]~latch     ; HEX0[3] ; KEY[1]     ;
+; N/A   ; None         ; 9.215 ns   ; cnt_aload_behav:dut|tmp[2]~latch     ; HEX0[4] ; KEY[1]     ;
+; N/A   ; None         ; 9.209 ns   ; cnt_aload_behav:dut|tmp[3]~latch     ; HEX0[4] ; KEY[1]     ;
+; N/A   ; None         ; 9.204 ns   ; cnt_aload_behav:dut|tmp[0]~latch     ; HEX0[1] ; KEY[1]     ;
+; N/A   ; None         ; 9.173 ns   ; cnt_aload_behav:dut|tmp[0]~latch     ; HEX0[2] ; KEY[1]     ;
+; N/A   ; None         ; 9.019 ns   ; cnt_aload_behav:dut|tmp[0]~latch     ; HEX0[5] ; KEY[1]     ;
+; N/A   ; None         ; 9.008 ns   ; cnt_aload_behav:dut|tmp[0]~latch     ; HEX0[3] ; KEY[1]     ;
+; N/A   ; None         ; 9.005 ns   ; cnt_aload_behav:dut|tmp[0]~latch     ; HEX0[6] ; KEY[1]     ;
+; N/A   ; None         ; 8.994 ns   ; cnt_aload_behav:dut|tmp[0]~latch     ; HEX0[4] ; KEY[1]     ;
+; N/A   ; None         ; 8.947 ns   ; cnt_aload_behav:dut|tmp[0]~latch     ; LEDR[0] ; KEY[1]     ;
+; N/A   ; None         ; 8.285 ns   ; cnt_aload_behav:dut|tmp[2]~latch     ; LEDR[2] ; KEY[1]     ;
+; N/A   ; None         ; 8.136 ns   ; cnt_aload_behav:dut|tmp[3]~latch     ; LEDR[3] ; KEY[1]     ;
++-------+--------------+------------+--------------------------------------+---------+------------+
+
+
++----------------------------------------------------------------+
+; tpd                                                            ;
++-------+-------------------+-----------------+--------+---------+
+; Slack ; Required P2P Time ; Actual P2P Time ; From   ; To      ;
++-------+-------------------+-----------------+--------+---------+
+; N/A   ; None              ; 14.958 ns       ; KEY[1] ; HEX0[0] ;
+; N/A   ; None              ; 13.999 ns       ; KEY[1] ; HEX0[1] ;
+; N/A   ; None              ; 13.969 ns       ; KEY[1] ; HEX0[2] ;
+; N/A   ; None              ; 13.520 ns       ; KEY[1] ; HEX0[5] ;
+; N/A   ; None              ; 13.512 ns       ; KEY[1] ; HEX0[3] ;
+; N/A   ; None              ; 13.510 ns       ; KEY[1] ; HEX0[6] ;
+; N/A   ; None              ; 13.496 ns       ; KEY[1] ; HEX0[4] ;
+; N/A   ; None              ; 13.318 ns       ; KEY[1] ; LEDR[1] ;
+; N/A   ; None              ; 13.264 ns       ; KEY[1] ; LEDR[0] ;
+; N/A   ; None              ; 12.566 ns       ; KEY[1] ; LEDR[2] ;
+; N/A   ; None              ; 12.319 ns       ; KEY[1] ; LEDR[3] ;
+; N/A   ; None              ; 11.215 ns       ; KEY[3] ; HEX0[0] ;
+; N/A   ; None              ; 11.167 ns       ; KEY[3] ; HEX0[1] ;
+; N/A   ; None              ; 11.162 ns       ; KEY[3] ; HEX0[2] ;
+; N/A   ; None              ; 10.950 ns       ; KEY[3] ; HEX0[3] ;
+; N/A   ; None              ; 10.940 ns       ; KEY[3] ; HEX0[6] ;
+; N/A   ; None              ; 10.940 ns       ; KEY[3] ; HEX0[4] ;
+; N/A   ; None              ; 10.928 ns       ; KEY[3] ; HEX0[5] ;
+; N/A   ; None              ; 10.747 ns       ; KEY[3] ; HEX4[1] ;
+; N/A   ; None              ; 10.738 ns       ; KEY[3] ; HEX4[6] ;
+; N/A   ; None              ; 10.732 ns       ; KEY[3] ; HEX4[2] ;
+; N/A   ; None              ; 10.731 ns       ; KEY[3] ; HEX4[0] ;
+; N/A   ; None              ; 10.707 ns       ; SW[1]  ; HEX0[0] ;
+; N/A   ; None              ; 10.609 ns       ; KEY[3] ; HEX7[5] ;
+; N/A   ; None              ; 10.604 ns       ; KEY[3] ; HEX7[1] ;
+; N/A   ; None              ; 10.604 ns       ; KEY[3] ; HEX7[0] ;
+; N/A   ; None              ; 10.583 ns       ; KEY[3] ; HEX6[4] ;
+; N/A   ; None              ; 10.583 ns       ; KEY[3] ; HEX6[3] ;
+; N/A   ; None              ; 10.574 ns       ; KEY[3] ; HEX7[4] ;
+; N/A   ; None              ; 10.574 ns       ; KEY[3] ; HEX7[3] ;
+; N/A   ; None              ; 10.574 ns       ; KEY[3] ; HEX7[2] ;
+; N/A   ; None              ; 10.563 ns       ; KEY[3] ; HEX6[5] ;
+; N/A   ; None              ; 10.464 ns       ; KEY[3] ; HEX4[5] ;
+; N/A   ; None              ; 10.460 ns       ; KEY[3] ; HEX4[4] ;
+; N/A   ; None              ; 10.445 ns       ; KEY[3] ; HEX4[3] ;
+; N/A   ; None              ; 10.238 ns       ; SW[2]  ; HEX0[0] ;
+; N/A   ; None              ; 10.053 ns       ; SW[2]  ; HEX0[1] ;
+; N/A   ; None              ; 10.023 ns       ; SW[2]  ; HEX0[2] ;
+; N/A   ; None              ; 10.016 ns       ; SW[2]  ; HEX0[5] ;
+; N/A   ; None              ; 10.008 ns       ; KEY[3] ; HEX6[2] ;
+; N/A   ; None              ; 10.008 ns       ; KEY[3] ; HEX6[1] ;
+; N/A   ; None              ; 10.008 ns       ; KEY[3] ; HEX6[0] ;
+; N/A   ; None              ; 10.008 ns       ; SW[2]  ; HEX0[3] ;
+; N/A   ; None              ; 10.006 ns       ; SW[2]  ; HEX0[6] ;
+; N/A   ; None              ; 9.993 ns        ; KEY[3] ; HEX5[3] ;
+; N/A   ; None              ; 9.992 ns        ; SW[2]  ; HEX0[4] ;
+; N/A   ; None              ; 9.987 ns        ; KEY[3] ; HEX5[0] ;
+; N/A   ; None              ; 9.973 ns        ; KEY[3] ; HEX5[5] ;
+; N/A   ; None              ; 9.973 ns        ; KEY[3] ; HEX5[4] ;
+; N/A   ; None              ; 9.957 ns        ; KEY[3] ; HEX5[2] ;
+; N/A   ; None              ; 9.957 ns        ; KEY[3] ; HEX5[1] ;
+; N/A   ; None              ; 9.923 ns        ; KEY[0] ; LEDG[8] ;
+; N/A   ; None              ; 9.664 ns        ; SW[0]  ; HEX0[0] ;
+; N/A   ; None              ; 9.476 ns        ; SW[0]  ; HEX0[1] ;
+; N/A   ; None              ; 9.445 ns        ; SW[0]  ; HEX0[2] ;
+; N/A   ; None              ; 9.413 ns        ; SW[3]  ; HEX0[0] ;
+; N/A   ; None              ; 9.396 ns        ; SW[3]  ; HEX0[1] ;
+; N/A   ; None              ; 9.366 ns        ; SW[3]  ; HEX0[2] ;
+; N/A   ; None              ; 9.291 ns        ; SW[0]  ; HEX0[5] ;
+; N/A   ; None              ; 9.280 ns        ; SW[0]  ; HEX0[3] ;
+; N/A   ; None              ; 9.277 ns        ; SW[0]  ; HEX0[6] ;
+; N/A   ; None              ; 9.266 ns        ; SW[0]  ; HEX0[4] ;
+; N/A   ; None              ; 9.227 ns        ; SW[1]  ; HEX0[5] ;
+; N/A   ; None              ; 9.224 ns        ; SW[1]  ; HEX0[3] ;
+; N/A   ; None              ; 9.219 ns        ; SW[0]  ; LEDR[0] ;
+; N/A   ; None              ; 9.218 ns        ; SW[1]  ; HEX0[6] ;
+; N/A   ; None              ; 9.206 ns        ; SW[1]  ; HEX0[4] ;
+; N/A   ; None              ; 9.152 ns        ; SW[1]  ; HEX0[1] ;
+; N/A   ; None              ; 9.122 ns        ; SW[1]  ; HEX0[2] ;
+; N/A   ; None              ; 9.067 ns        ; SW[1]  ; LEDR[1] ;
+; N/A   ; None              ; 9.062 ns        ; SW[2]  ; LEDR[2] ;
+; N/A   ; None              ; 8.880 ns        ; KEY[3] ; HEX1[1] ;
+; N/A   ; None              ; 8.880 ns        ; KEY[3] ; HEX1[0] ;
+; N/A   ; None              ; 8.815 ns        ; SW[3]  ; HEX0[5] ;
+; N/A   ; None              ; 8.805 ns        ; SW[3]  ; HEX0[6] ;
+; N/A   ; None              ; 8.804 ns        ; SW[3]  ; HEX0[3] ;
+; N/A   ; None              ; 8.789 ns        ; SW[3]  ; HEX0[4] ;
+; N/A   ; None              ; 8.726 ns        ; KEY[3] ; HEX1[6] ;
+; N/A   ; None              ; 8.708 ns        ; KEY[3] ; HEX1[3] ;
+; N/A   ; None              ; 8.708 ns        ; KEY[3] ; HEX1[2] ;
+; N/A   ; None              ; 8.463 ns        ; SW[1]  ; HEX4[2] ;
+; N/A   ; None              ; 8.426 ns        ; KEY[3] ; HEX2[2] ;
+; N/A   ; None              ; 8.409 ns        ; SW[1]  ; HEX4[6] ;
+; N/A   ; None              ; 8.389 ns        ; KEY[3] ; HEX3[0] ;
+; N/A   ; None              ; 8.386 ns        ; KEY[3] ; HEX2[1] ;
+; N/A   ; None              ; 8.341 ns        ; KEY[3] ; HEX3[4] ;
+; N/A   ; None              ; 8.341 ns        ; KEY[3] ; HEX3[3] ;
+; N/A   ; None              ; 8.341 ns        ; KEY[3] ; HEX3[1] ;
+; N/A   ; None              ; 8.299 ns        ; KEY[3] ; HEX3[6] ;
+; N/A   ; None              ; 8.280 ns        ; SW[0]  ; HEX4[2] ;
+; N/A   ; None              ; 8.260 ns        ; SW[0]  ; HEX4[6] ;
+; N/A   ; None              ; 8.189 ns        ; SW[1]  ; HEX4[4] ;
+; N/A   ; None              ; 8.175 ns        ; SW[1]  ; HEX4[3] ;
+; N/A   ; None              ; 8.159 ns        ; SW[1]  ; HEX4[1] ;
+; N/A   ; None              ; 8.134 ns        ; SW[1]  ; HEX4[0] ;
+; N/A   ; None              ; 8.035 ns        ; SW[0]  ; HEX4[4] ;
+; N/A   ; None              ; 8.030 ns        ; SW[2]  ; HEX4[2] ;
+; N/A   ; None              ; 8.016 ns        ; SW[0]  ; HEX4[3] ;
+; N/A   ; None              ; 8.007 ns        ; SW[0]  ; HEX4[1] ;
+; N/A   ; None              ; 7.991 ns        ; SW[0]  ; HEX4[0] ;
+; N/A   ; None              ; 7.976 ns        ; SW[2]  ; HEX4[6] ;
+; N/A   ; None              ; 7.875 ns        ; SW[1]  ; HEX4[5] ;
+; N/A   ; None              ; 7.757 ns        ; SW[2]  ; HEX4[4] ;
+; N/A   ; None              ; 7.741 ns        ; SW[2]  ; HEX4[3] ;
+; N/A   ; None              ; 7.727 ns        ; SW[2]  ; HEX4[1] ;
+; N/A   ; None              ; 7.720 ns        ; SW[0]  ; HEX4[5] ;
+; N/A   ; None              ; 7.716 ns        ; SW[3]  ; LEDR[3] ;
+; N/A   ; None              ; 7.709 ns        ; SW[2]  ; HEX4[0] ;
+; N/A   ; None              ; 7.482 ns        ; SW[3]  ; HEX4[2] ;
+; N/A   ; None              ; 7.444 ns        ; SW[2]  ; HEX4[5] ;
+; N/A   ; None              ; 7.442 ns        ; SW[3]  ; HEX4[6] ;
+; N/A   ; None              ; 7.203 ns        ; SW[3]  ; HEX4[4] ;
+; N/A   ; None              ; 7.191 ns        ; SW[3]  ; HEX4[3] ;
+; N/A   ; None              ; 7.189 ns        ; SW[3]  ; HEX4[1] ;
+; N/A   ; None              ; 7.174 ns        ; SW[3]  ; HEX4[0] ;
+; N/A   ; None              ; 6.896 ns        ; SW[3]  ; HEX4[5] ;
++-------+-------------------+-----------------+--------+---------+
+
+
++----------------------------------------------------------------------------------------------------+
+; th                                                                                                 ;
++---------------+-------------+-----------+--------+--------------------------------------+----------+
+; Minimum Slack ; Required th ; Actual th ; From   ; To                                   ; To Clock ;
++---------------+-------------+-----------+--------+--------------------------------------+----------+
+; N/A           ; None        ; 0.403 ns  ; SW[3]  ; cnt_aload_behav:dut|tmp[3]~_emulated ; KEY[0]   ;
+; N/A           ; None        ; 0.169 ns  ; SW[1]  ; cnt_aload_behav:dut|tmp[1]~_emulated ; KEY[0]   ;
+; N/A           ; None        ; 0.168 ns  ; SW[1]  ; cnt_aload_behav:dut|tmp[2]~_emulated ; KEY[0]   ;
+; N/A           ; None        ; -0.119 ns ; SW[3]  ; cnt_aload_behav:dut|tmp[3]~latch     ; KEY[1]   ;
+; N/A           ; None        ; -0.154 ns ; SW[0]  ; cnt_aload_behav:dut|tmp[1]~_emulated ; KEY[0]   ;
+; N/A           ; None        ; -0.159 ns ; SW[0]  ; cnt_aload_behav:dut|tmp[0]~_emulated ; KEY[0]   ;
+; N/A           ; None        ; -0.373 ns ; SW[1]  ; cnt_aload_behav:dut|tmp[3]~_emulated ; KEY[0]   ;
+; N/A           ; None        ; -0.427 ns ; SW[0]  ; cnt_aload_behav:dut|tmp[3]~_emulated ; KEY[0]   ;
+; N/A           ; None        ; -0.428 ns ; SW[0]  ; cnt_aload_behav:dut|tmp[2]~_emulated ; KEY[0]   ;
+; N/A           ; None        ; -0.452 ns ; SW[2]  ; cnt_aload_behav:dut|tmp[3]~_emulated ; KEY[0]   ;
+; N/A           ; None        ; -0.458 ns ; SW[2]  ; cnt_aload_behav:dut|tmp[2]~_emulated ; KEY[0]   ;
+; N/A           ; None        ; -0.608 ns ; SW[1]  ; cnt_aload_behav:dut|tmp[1]~latch     ; KEY[1]   ;
+; N/A           ; None        ; -0.820 ns ; SW[0]  ; cnt_aload_behav:dut|tmp[0]~latch     ; KEY[1]   ;
+; N/A           ; None        ; -1.363 ns ; SW[2]  ; cnt_aload_behav:dut|tmp[2]~latch     ; KEY[1]   ;
+; N/A           ; None        ; -3.956 ns ; KEY[1] ; cnt_aload_behav:dut|tmp[3]~_emulated ; KEY[0]   ;
+; N/A           ; None        ; -3.962 ns ; KEY[1] ; cnt_aload_behav:dut|tmp[2]~_emulated ; KEY[0]   ;
+; N/A           ; None        ; -4.082 ns ; KEY[1] ; cnt_aload_behav:dut|tmp[1]~_emulated ; KEY[0]   ;
+; N/A           ; None        ; -4.204 ns ; KEY[1] ; cnt_aload_behav:dut|tmp[0]~_emulated ; KEY[0]   ;
++---------------+-------------+-----------+--------+--------------------------------------+----------+
+
+
++--------------------------+
+; Timing Analyzer Messages ;
++--------------------------+
+Info: *******************************************************************
+Info: Running Quartus II Classic Timing Analyzer
+    Info: Version 9.0 Build 132 02/25/2009 SJ Full Version
+    Info: Processing started: Sat Oct 31 01:20:47 2026
+Info: Command: quartus_tan --read_settings_files=off --write_settings_files=off hw5_ex11 -c hw5_ex11 --timing_analysis_only
+Info: Parallel compilation is enabled and will use 4 of the 16 processors detected
+Warning: Timing Analysis is analyzing one or more combinational loops as latches
+    Warning: Node "cnt_aload_behav:dut|tmp[0]~latch" is a latch
+    Warning: Node "cnt_aload_behav:dut|tmp[1]~latch" is a latch
+    Warning: Node "cnt_aload_behav:dut|tmp[2]~latch" is a latch
+    Warning: Node "cnt_aload_behav:dut|tmp[3]~latch" is a latch
+Warning: Found pins functioning as undefined clocks and/or memory enables
+    Info: Assuming node "KEY[0]" is an undefined clock
+    Info: Assuming node "KEY[1]" is a latch enable and/or memory write/read enable. Will not compute fmax for this pin.
+Info: Clock "KEY[0]" Internal fmax is restricted to 450.05 MHz between source register "cnt_aload_behav:dut|tmp[1]~_emulated" and destination register "cnt_aload_behav:dut|tmp[3]~_emulated"
+    Info: fmax restricted to clock pin edge rate 2.222 ns. Expand message to see actual delay path.
+        Info: + Longest register to register delay is 1.633 ns
+            Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LCFF_X40_Y8_N13; Fanout = 1; REG Node = 'cnt_aload_behav:dut|tmp[1]~_emulated'
+            Info: 2: + IC(0.296 ns) + CELL(0.150 ns) = 0.446 ns; Loc. = LCCOMB_X40_Y8_N14; Fanout = 11; COMB Node = 'cnt_aload_behav:dut|tmp[1]~head_lut'
+            Info: 3: + IC(0.289 ns) + CELL(0.271 ns) = 1.006 ns; Loc. = LCCOMB_X40_Y8_N16; Fanout = 1; COMB Node = 'cnt_aload_behav:dut|Add0~0'
+            Info: 4: + IC(0.268 ns) + CELL(0.275 ns) = 1.549 ns; Loc. = LCCOMB_X40_Y8_N28; Fanout = 1; COMB Node = 'cnt_aload_behav:dut|tmp[3]~data_lut'
+            Info: 5: + IC(0.000 ns) + CELL(0.084 ns) = 1.633 ns; Loc. = LCFF_X40_Y8_N29; Fanout = 1; REG Node = 'cnt_aload_behav:dut|tmp[3]~_emulated'
+            Info: Total cell delay = 0.780 ns ( 47.76 % )
+            Info: Total interconnect delay = 0.853 ns ( 52.24 % )
+        Info: - Smallest clock skew is 0.000 ns
+            Info: + Shortest clock path from clock "KEY[0]" to destination register is 3.718 ns
+                Info: 1: + IC(0.000 ns) + CELL(0.862 ns) = 0.862 ns; Loc. = PIN_G26; Fanout = 5; CLK Node = 'KEY[0]'
+                Info: 2: + IC(2.319 ns) + CELL(0.537 ns) = 3.718 ns; Loc. = LCFF_X40_Y8_N29; Fanout = 1; REG Node = 'cnt_aload_behav:dut|tmp[3]~_emulated'
+                Info: Total cell delay = 1.399 ns ( 37.63 % )
+                Info: Total interconnect delay = 2.319 ns ( 62.37 % )
+            Info: - Longest clock path from clock "KEY[0]" to source register is 3.718 ns
+                Info: 1: + IC(0.000 ns) + CELL(0.862 ns) = 0.862 ns; Loc. = PIN_G26; Fanout = 5; CLK Node = 'KEY[0]'
+                Info: 2: + IC(2.319 ns) + CELL(0.537 ns) = 3.718 ns; Loc. = LCFF_X40_Y8_N13; Fanout = 1; REG Node = 'cnt_aload_behav:dut|tmp[1]~_emulated'
+                Info: Total cell delay = 1.399 ns ( 37.63 % )
+                Info: Total interconnect delay = 2.319 ns ( 62.37 % )
+        Info: + Micro clock to output delay of source is 0.250 ns
+        Info: + Micro setup delay of destination is -0.036 ns
+Info: tsu for register "cnt_aload_behav:dut|tmp[3]~_emulated" (data pin = "KEY[1]", clock pin = "KEY[0]") is 4.854 ns
+    Info: + Longest pin to register delay is 8.608 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.842 ns) = 0.842 ns; Loc. = PIN_N23; Fanout = 5; CLK Node = 'KEY[1]'
+        Info: 2: + IC(6.142 ns) + CELL(0.437 ns) = 7.421 ns; Loc. = LCCOMB_X40_Y8_N14; Fanout = 11; COMB Node = 'cnt_aload_behav:dut|tmp[1]~head_lut'
+        Info: 3: + IC(0.289 ns) + CELL(0.271 ns) = 7.981 ns; Loc. = LCCOMB_X40_Y8_N16; Fanout = 1; COMB Node = 'cnt_aload_behav:dut|Add0~0'
+        Info: 4: + IC(0.268 ns) + CELL(0.275 ns) = 8.524 ns; Loc. = LCCOMB_X40_Y8_N28; Fanout = 1; COMB Node = 'cnt_aload_behav:dut|tmp[3]~data_lut'
+        Info: 5: + IC(0.000 ns) + CELL(0.084 ns) = 8.608 ns; Loc. = LCFF_X40_Y8_N29; Fanout = 1; REG Node = 'cnt_aload_behav:dut|tmp[3]~_emulated'
+        Info: Total cell delay = 1.909 ns ( 22.18 % )
+        Info: Total interconnect delay = 6.699 ns ( 77.82 % )
+    Info: + Micro setup delay of destination is -0.036 ns
+    Info: - Shortest clock path from clock "KEY[0]" to destination register is 3.718 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.862 ns) = 0.862 ns; Loc. = PIN_G26; Fanout = 5; CLK Node = 'KEY[0]'
+        Info: 2: + IC(2.319 ns) + CELL(0.537 ns) = 3.718 ns; Loc. = LCFF_X40_Y8_N29; Fanout = 1; REG Node = 'cnt_aload_behav:dut|tmp[3]~_emulated'
+        Info: Total cell delay = 1.399 ns ( 37.63 % )
+        Info: Total interconnect delay = 2.319 ns ( 62.37 % )
+Info: tco from clock "KEY[0]" to destination pin "HEX0[0]" through register "cnt_aload_behav:dut|tmp[1]~_emulated" is 11.951 ns
+    Info: + Longest clock path from clock "KEY[0]" to source register is 3.718 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.862 ns) = 0.862 ns; Loc. = PIN_G26; Fanout = 5; CLK Node = 'KEY[0]'
+        Info: 2: + IC(2.319 ns) + CELL(0.537 ns) = 3.718 ns; Loc. = LCFF_X40_Y8_N13; Fanout = 1; REG Node = 'cnt_aload_behav:dut|tmp[1]~_emulated'
+        Info: Total cell delay = 1.399 ns ( 37.63 % )
+        Info: Total interconnect delay = 2.319 ns ( 62.37 % )
+    Info: + Micro clock to output delay of source is 0.250 ns
+    Info: + Longest register to pin delay is 7.983 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LCFF_X40_Y8_N13; Fanout = 1; REG Node = 'cnt_aload_behav:dut|tmp[1]~_emulated'
+        Info: 2: + IC(0.296 ns) + CELL(0.150 ns) = 0.446 ns; Loc. = LCCOMB_X40_Y8_N14; Fanout = 11; COMB Node = 'cnt_aload_behav:dut|tmp[1]~head_lut'
+        Info: 3: + IC(1.515 ns) + CELL(0.413 ns) = 2.374 ns; Loc. = LCCOMB_X40_Y8_N10; Fanout = 1; COMB Node = 'de2_hex8:u_display|hex7seg:d0|WideOr6~2'
+        Info: 4: + IC(0.996 ns) + CELL(0.413 ns) = 3.783 ns; Loc. = LCCOMB_X36_Y4_N24; Fanout = 1; COMB Node = 'de2_hex8:u_display|hex7seg:d0|WideOr6~3'
+        Info: 5: + IC(1.402 ns) + CELL(2.798 ns) = 7.983 ns; Loc. = PIN_AF10; Fanout = 0; PIN Node = 'HEX0[0]'
+        Info: Total cell delay = 3.774 ns ( 47.28 % )
+        Info: Total interconnect delay = 4.209 ns ( 52.72 % )
+Info: Longest tpd from source pin "KEY[1]" to destination pin "HEX0[0]" is 14.958 ns
+    Info: 1: + IC(0.000 ns) + CELL(0.842 ns) = 0.842 ns; Loc. = PIN_N23; Fanout = 5; CLK Node = 'KEY[1]'
+    Info: 2: + IC(6.142 ns) + CELL(0.437 ns) = 7.421 ns; Loc. = LCCOMB_X40_Y8_N14; Fanout = 11; COMB Node = 'cnt_aload_behav:dut|tmp[1]~head_lut'
+    Info: 3: + IC(1.515 ns) + CELL(0.413 ns) = 9.349 ns; Loc. = LCCOMB_X40_Y8_N10; Fanout = 1; COMB Node = 'de2_hex8:u_display|hex7seg:d0|WideOr6~2'
+    Info: 4: + IC(0.996 ns) + CELL(0.413 ns) = 10.758 ns; Loc. = LCCOMB_X36_Y4_N24; Fanout = 1; COMB Node = 'de2_hex8:u_display|hex7seg:d0|WideOr6~3'
+    Info: 5: + IC(1.402 ns) + CELL(2.798 ns) = 14.958 ns; Loc. = PIN_AF10; Fanout = 0; PIN Node = 'HEX0[0]'
+    Info: Total cell delay = 4.903 ns ( 32.78 % )
+    Info: Total interconnect delay = 10.055 ns ( 67.22 % )
+Info: th for register "cnt_aload_behav:dut|tmp[3]~_emulated" (data pin = "SW[3]", clock pin = "KEY[0]") is 0.403 ns
+    Info: + Longest clock path from clock "KEY[0]" to destination register is 3.718 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.862 ns) = 0.862 ns; Loc. = PIN_G26; Fanout = 5; CLK Node = 'KEY[0]'
+        Info: 2: + IC(2.319 ns) + CELL(0.537 ns) = 3.718 ns; Loc. = LCFF_X40_Y8_N29; Fanout = 1; REG Node = 'cnt_aload_behav:dut|tmp[3]~_emulated'
+        Info: Total cell delay = 1.399 ns ( 37.63 % )
+        Info: Total interconnect delay = 2.319 ns ( 62.37 % )
+    Info: + Micro hold delay of destination is 0.266 ns
+    Info: - Shortest pin to register delay is 3.581 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.999 ns) = 0.999 ns; Loc. = PIN_AE14; Fanout = 9; PIN Node = 'SW[3]'
+        Info: 2: + IC(1.404 ns) + CELL(0.419 ns) = 2.822 ns; Loc. = LCCOMB_X40_Y8_N22; Fanout = 9; COMB Node = 'cnt_aload_behav:dut|tmp[3]~head_lut'
+        Info: 3: + IC(0.259 ns) + CELL(0.416 ns) = 3.497 ns; Loc. = LCCOMB_X40_Y8_N28; Fanout = 1; COMB Node = 'cnt_aload_behav:dut|tmp[3]~data_lut'
+        Info: 4: + IC(0.000 ns) + CELL(0.084 ns) = 3.581 ns; Loc. = LCFF_X40_Y8_N29; Fanout = 1; REG Node = 'cnt_aload_behav:dut|tmp[3]~_emulated'
+        Info: Total cell delay = 1.918 ns ( 53.56 % )
+        Info: Total interconnect delay = 1.663 ns ( 46.44 % )
+Info: Quartus II Classic Timing Analyzer was successful. 0 errors, 6 warnings
+    Info: Peak virtual memory: 193 megabytes
+    Info: Processing ended: Sat Oct 31 01:20:47 2026
+    Info: Elapsed time: 00:00:00
+    Info: Total CPU time (on all processors): 00:00:00
+
+

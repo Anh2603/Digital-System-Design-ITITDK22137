@@ -1,0 +1,548 @@
+{
+  "example": 35,
+  "tool": "Quartus II 9.0 Build 132",
+  "exit_code": 3,
+  "full_compilation_success": false,
+  "expected_pin_count": 106,
+  "matched_fitted_pins": 0,
+  "pin_mismatches": [
+    {
+      "port": "CLOCK_50",
+      "expected": "N2",
+      "actual": null
+    },
+    {
+      "port": "KEY[0]",
+      "expected": "G26",
+      "actual": null
+    },
+    {
+      "port": "KEY[1]",
+      "expected": "N23",
+      "actual": null
+    },
+    {
+      "port": "KEY[2]",
+      "expected": "P23",
+      "actual": null
+    },
+    {
+      "port": "KEY[3]",
+      "expected": "W26",
+      "actual": null
+    },
+    {
+      "port": "SW[0]",
+      "expected": "N25",
+      "actual": null
+    },
+    {
+      "port": "SW[1]",
+      "expected": "N26",
+      "actual": null
+    },
+    {
+      "port": "SW[2]",
+      "expected": "P25",
+      "actual": null
+    },
+    {
+      "port": "SW[3]",
+      "expected": "AE14",
+      "actual": null
+    },
+    {
+      "port": "SW[4]",
+      "expected": "AF14",
+      "actual": null
+    },
+    {
+      "port": "SW[5]",
+      "expected": "AD13",
+      "actual": null
+    },
+    {
+      "port": "SW[6]",
+      "expected": "AC13",
+      "actual": null
+    },
+    {
+      "port": "SW[7]",
+      "expected": "C13",
+      "actual": null
+    },
+    {
+      "port": "SW[8]",
+      "expected": "B13",
+      "actual": null
+    },
+    {
+      "port": "SW[9]",
+      "expected": "A13",
+      "actual": null
+    },
+    {
+      "port": "SW[10]",
+      "expected": "N1",
+      "actual": null
+    },
+    {
+      "port": "SW[11]",
+      "expected": "P1",
+      "actual": null
+    },
+    {
+      "port": "SW[12]",
+      "expected": "P2",
+      "actual": null
+    },
+    {
+      "port": "SW[13]",
+      "expected": "T7",
+      "actual": null
+    },
+    {
+      "port": "SW[14]",
+      "expected": "U3",
+      "actual": null
+    },
+    {
+      "port": "SW[15]",
+      "expected": "U4",
+      "actual": null
+    },
+    {
+      "port": "SW[16]",
+      "expected": "V1",
+      "actual": null
+    },
+    {
+      "port": "SW[17]",
+      "expected": "V2",
+      "actual": null
+    },
+    {
+      "port": "LEDR[0]",
+      "expected": "AE23",
+      "actual": null
+    },
+    {
+      "port": "LEDR[1]",
+      "expected": "AF23",
+      "actual": null
+    },
+    {
+      "port": "LEDR[2]",
+      "expected": "AB21",
+      "actual": null
+    },
+    {
+      "port": "LEDR[3]",
+      "expected": "AC22",
+      "actual": null
+    },
+    {
+      "port": "LEDR[4]",
+      "expected": "AD22",
+      "actual": null
+    },
+    {
+      "port": "LEDR[5]",
+      "expected": "AD23",
+      "actual": null
+    },
+    {
+      "port": "LEDR[6]",
+      "expected": "AD21",
+      "actual": null
+    },
+    {
+      "port": "LEDR[7]",
+      "expected": "AC21",
+      "actual": null
+    },
+    {
+      "port": "LEDR[8]",
+      "expected": "AA14",
+      "actual": null
+    },
+    {
+      "port": "LEDR[9]",
+      "expected": "Y13",
+      "actual": null
+    },
+    {
+      "port": "LEDR[10]",
+      "expected": "AA13",
+      "actual": null
+    },
+    {
+      "port": "LEDR[11]",
+      "expected": "AC14",
+      "actual": null
+    },
+    {
+      "port": "LEDR[12]",
+      "expected": "AD15",
+      "actual": null
+    },
+    {
+      "port": "LEDR[13]",
+      "expected": "AE15",
+      "actual": null
+    },
+    {
+      "port": "LEDR[14]",
+      "expected": "AF13",
+      "actual": null
+    },
+    {
+      "port": "LEDR[15]",
+      "expected": "AE13",
+      "actual": null
+    },
+    {
+      "port": "LEDR[16]",
+      "expected": "AE12",
+      "actual": null
+    },
+    {
+      "port": "LEDR[17]",
+      "expected": "AD12",
+      "actual": null
+    },
+    {
+      "port": "LEDG[0]",
+      "expected": "AE22",
+      "actual": null
+    },
+    {
+      "port": "LEDG[1]",
+      "expected": "AF22",
+      "actual": null
+    },
+    {
+      "port": "LEDG[2]",
+      "expected": "W19",
+      "actual": null
+    },
+    {
+      "port": "LEDG[3]",
+      "expected": "V18",
+      "actual": null
+    },
+    {
+      "port": "LEDG[4]",
+      "expected": "U18",
+      "actual": null
+    },
+    {
+      "port": "LEDG[5]",
+      "expected": "U17",
+      "actual": null
+    },
+    {
+      "port": "LEDG[6]",
+      "expected": "AA20",
+      "actual": null
+    },
+    {
+      "port": "LEDG[7]",
+      "expected": "Y18",
+      "actual": null
+    },
+    {
+      "port": "LEDG[8]",
+      "expected": "Y12",
+      "actual": null
+    },
+    {
+      "port": "HEX0[0]",
+      "expected": "AF10",
+      "actual": null
+    },
+    {
+      "port": "HEX0[1]",
+      "expected": "AB12",
+      "actual": null
+    },
+    {
+      "port": "HEX0[2]",
+      "expected": "AC12",
+      "actual": null
+    },
+    {
+      "port": "HEX0[3]",
+      "expected": "AD11",
+      "actual": null
+    },
+    {
+      "port": "HEX0[4]",
+      "expected": "AE11",
+      "actual": null
+    },
+    {
+      "port": "HEX0[5]",
+      "expected": "V14",
+      "actual": null
+    },
+    {
+      "port": "HEX0[6]",
+      "expected": "V13",
+      "actual": null
+    },
+    {
+      "port": "HEX1[0]",
+      "expected": "V20",
+      "actual": null
+    },
+    {
+      "port": "HEX1[1]",
+      "expected": "V21",
+      "actual": null
+    },
+    {
+      "port": "HEX1[2]",
+      "expected": "W21",
+      "actual": null
+    },
+    {
+      "port": "HEX1[3]",
+      "expected": "Y22",
+      "actual": null
+    },
+    {
+      "port": "HEX1[4]",
+      "expected": "AA24",
+      "actual": null
+    },
+    {
+      "port": "HEX1[5]",
+      "expected": "AA23",
+      "actual": null
+    },
+    {
+      "port": "HEX1[6]",
+      "expected": "AB24",
+      "actual": null
+    },
+    {
+      "port": "HEX2[0]",
+      "expected": "AB23",
+      "actual": null
+    },
+    {
+      "port": "HEX2[1]",
+      "expected": "V22",
+      "actual": null
+    },
+    {
+      "port": "HEX2[2]",
+      "expected": "AC25",
+      "actual": null
+    },
+    {
+      "port": "HEX2[3]",
+      "expected": "AC26",
+      "actual": null
+    },
+    {
+      "port": "HEX2[4]",
+      "expected": "AB26",
+      "actual": null
+    },
+    {
+      "port": "HEX2[5]",
+      "expected": "AB25",
+      "actual": null
+    },
+    {
+      "port": "HEX2[6]",
+      "expected": "Y24",
+      "actual": null
+    },
+    {
+      "port": "HEX3[0]",
+      "expected": "Y23",
+      "actual": null
+    },
+    {
+      "port": "HEX3[1]",
+      "expected": "AA25",
+      "actual": null
+    },
+    {
+      "port": "HEX3[2]",
+      "expected": "AA26",
+      "actual": null
+    },
+    {
+      "port": "HEX3[3]",
+      "expected": "Y26",
+      "actual": null
+    },
+    {
+      "port": "HEX3[4]",
+      "expected": "Y25",
+      "actual": null
+    },
+    {
+      "port": "HEX3[5]",
+      "expected": "U22",
+      "actual": null
+    },
+    {
+      "port": "HEX3[6]",
+      "expected": "W24",
+      "actual": null
+    },
+    {
+      "port": "HEX4[0]",
+      "expected": "U9",
+      "actual": null
+    },
+    {
+      "port": "HEX4[1]",
+      "expected": "U1",
+      "actual": null
+    },
+    {
+      "port": "HEX4[2]",
+      "expected": "U2",
+      "actual": null
+    },
+    {
+      "port": "HEX4[3]",
+      "expected": "T4",
+      "actual": null
+    },
+    {
+      "port": "HEX4[4]",
+      "expected": "R7",
+      "actual": null
+    },
+    {
+      "port": "HEX4[5]",
+      "expected": "R6",
+      "actual": null
+    },
+    {
+      "port": "HEX4[6]",
+      "expected": "T3",
+      "actual": null
+    },
+    {
+      "port": "HEX5[0]",
+      "expected": "T2",
+      "actual": null
+    },
+    {
+      "port": "HEX5[1]",
+      "expected": "P6",
+      "actual": null
+    },
+    {
+      "port": "HEX5[2]",
+      "expected": "P7",
+      "actual": null
+    },
+    {
+      "port": "HEX5[3]",
+      "expected": "T9",
+      "actual": null
+    },
+    {
+      "port": "HEX5[4]",
+      "expected": "R5",
+      "actual": null
+    },
+    {
+      "port": "HEX5[5]",
+      "expected": "R4",
+      "actual": null
+    },
+    {
+      "port": "HEX5[6]",
+      "expected": "R3",
+      "actual": null
+    },
+    {
+      "port": "HEX6[0]",
+      "expected": "R2",
+      "actual": null
+    },
+    {
+      "port": "HEX6[1]",
+      "expected": "P4",
+      "actual": null
+    },
+    {
+      "port": "HEX6[2]",
+      "expected": "P3",
+      "actual": null
+    },
+    {
+      "port": "HEX6[3]",
+      "expected": "M2",
+      "actual": null
+    },
+    {
+      "port": "HEX6[4]",
+      "expected": "M3",
+      "actual": null
+    },
+    {
+      "port": "HEX6[5]",
+      "expected": "M5",
+      "actual": null
+    },
+    {
+      "port": "HEX6[6]",
+      "expected": "M4",
+      "actual": null
+    },
+    {
+      "port": "HEX7[0]",
+      "expected": "L3",
+      "actual": null
+    },
+    {
+      "port": "HEX7[1]",
+      "expected": "L2",
+      "actual": null
+    },
+    {
+      "port": "HEX7[2]",
+      "expected": "L9",
+      "actual": null
+    },
+    {
+      "port": "HEX7[3]",
+      "expected": "L6",
+      "actual": null
+    },
+    {
+      "port": "HEX7[4]",
+      "expected": "L7",
+      "actual": null
+    },
+    {
+      "port": "HEX7[5]",
+      "expected": "P9",
+      "actual": null
+    },
+    {
+      "port": "HEX7[6]",
+      "expected": "N9",
+      "actual": null
+    }
+  ],
+  "invalid_pin_warnings": [],
+  "seconds": 1.0,
+  "work_directory": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\10\\28\\01a18034-d190-7a22-8277-5f5844009b39\\dsd_fixedpins_ex35_au1rgx00\\project",
+  "hardware_status": "Not tested on DE2",
+  "quartus13_status": "Not compiled in Quartus 13.0 SP1",
+  "success": false,
+  "license_blocked": true,
+  "fitted_pin_status": "Not verified: Quartus license blocked compilation"
+}

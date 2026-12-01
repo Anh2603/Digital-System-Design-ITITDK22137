@@ -1,0 +1,7 @@
+uvm-verilator/
+**/obj_dir*/
+**/build.log
+**/sim.log
+**/core
+*.vcd
+*.fst

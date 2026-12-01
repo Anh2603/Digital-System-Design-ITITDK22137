@@ -1,0 +1,1533 @@
+transcript on
+
+# Run 9 testbenches
+foreach tb {
+    tb_mux2
+    tb_adder
+    tb_signext
+    tb_flopenr
+    tb_regfile
+    tb_aludec
+    tb_maindec
+    tb_mem
+    tb_alu
+} {
+    puts "========== $tb =========="
+    vsim work.$tb
+    run -all
+    catch {quit -sim}
+}
+# ========== tb_mux2 ==========
+# vsim work.tb_mux2 
+# Loading work.tb_mux2
+# Loading work.mux2
+# mux2: 512 tests, 0 errors -> PASS
+# ** Note: $finish    : tb/tb_mux2.v(21)
+#    Time: 512 ns  Iteration: 0  Instance: /tb_mux2
+# 1
+# Break in Module tb_mux2 at tb/tb_mux2.v line 21
+# ========== tb_adder ==========
+# vsim work.tb_adder 
+# Loading work.tb_adder
+# Loading work.adder
+# adder: 1004 tests, 0 errors -> PASS
+# ** Note: $finish    : tb/tb_adder.v(26)
+#    Time: 1004 ns  Iteration: 0  Instance: /tb_adder
+# 1
+# Break in Module tb_adder at tb/tb_adder.v line 26
+# ========== tb_signext ==========
+# vsim work.tb_signext 
+# Loading work.tb_signext
+# Loading work.signext
+# Loading work.sl2
+# imm=0005  signext=00000005  sl2=00000014         ok
+# imm=7fff  signext=00007fff  sl2=0001fffc         ok
+# imm=fff7  signext=fffffff7  sl2=ffffffdc         ok
+# imm=8000  signext=ffff8000  sl2=fffe0000         ok
+# imm=0001  signext=00000001  sl2=00000004         ok
+# signext/sl2: 0 errors -> PASS
+# ** Note: $finish    : tb/tb_signext.v(25)
+#    Time: 5 ns  Iteration: 0  Instance: /tb_signext
+# 1
+# Break in Module tb_signext at tb/tb_signext.v line 25
+# ========== tb_flopenr ==========
+# vsim work.tb_flopenr 
+# Loading work.tb_flopenr
+# Loading work.flopr
+# Loading work.flopenr
+# 12000 q=00000000  qe=00000000  ok
+# 22000 q=00000004  qe=00000004  ok
+# 25000 q=00000004  qe=00000004  ok
+# 32000 q=00000044  qe=00000044  ok
+# 42000 q=00000088  qe=00000044  ok
+# 52000 q=00000088  qe=00000088  ok
+# 53000 q=00000000  qe=00000000  ok
+# flopr/flopenr: 0 errors -> PASS
+# ** Note: $finish    : tb/tb_flopenr.v(27)
+#    Time: 53 ns  Iteration: 0  Instance: /tb_flopenr
+# 1
+# Break in Module tb_flopenr at tb/tb_flopenr.v line 27
+# ========== tb_regfile ==========
+# vsim work.tb_regfile 
+# Loading work.tb_regfile
+# Loading work.regfile
+# $0 = 00000000   $31 = 1f1f1f1f
+# regfile: 0 errors -> PASS
+# ** Note: $finish    : tb/tb_regfile.v(33)
+#    Time: 358 ns  Iteration: 0  Instance: /tb_regfile
+# 1
+# Break in Module tb_regfile at tb/tb_regfile.v line 33
+# ========== tb_aludec ==========
+# vsim work.tb_aludec 
+# Loading work.tb_aludec
+# Loading work.aludec
+# ok  aluop=00 funct=xxxxxx -> alucontrol=010
+# ok  aluop=01 funct=xxxxxx -> alucontrol=110
+# ok  aluop=10 funct=100000 -> alucontrol=010
+# ok  aluop=10 funct=100010 -> alucontrol=110
+# ok  aluop=10 funct=100100 -> alucontrol=000
+# ok  aluop=10 funct=100101 -> alucontrol=001
+# ok  aluop=10 funct=101010 -> alucontrol=111
+# aludec: 0 errors -> PASS
+# ** Note: $finish    : tb/tb_aludec.v(28)
+#    Time: 7 ns  Iteration: 0  Instance: /tb_aludec
+# 1
+# Break in Module tb_aludec at tb/tb_aludec.v line 28
+# ========== tb_maindec ==========
+# vsim work.tb_maindec 
+# Loading work.tb_maindec
+# Loading work.maindec
+# op=000000 -> 110000010  expected 110000010     ok
+# op=100011 -> 101001000  expected 101001000     ok
+# op=101011 -> 001010000  expected 0x101x000     ok
+# op=000100 -> 000100001  expected 0x010x001     ok
+# op=001000 -> 101000000  expected 101000000     ok
+# op=000010 -> 000000100  expected 0xxx0x1xx     ok
+# maindec: 0 errors -> PASS
+# ** Note: $finish    : tb/tb_maindec.v(32)
+#    Time: 6 ns  Iteration: 0  Instance: /tb_maindec
+# 1
+# Break in Module tb_maindec at tb/tb_maindec.v line 32
+# ========== tb_mem ==========
+# vsim work.tb_mem 
+# Loading work.tb_mem
+# Loading work.imem
+# Loading work.dmem
+# pc=00000000 instr=20020005
+# pc=00000004 instr=2003000c
+# pc=00000008 instr=2067fff7
+# pc=0000000c instr=00e22025
+# pc=00000010 instr=00642824
+# pc=00000014 instr=00a42820
+# pc=00000018 instr=10a7000a
+# pc=0000001c instr=0064202a
+# pc=00000020 instr=10800001
+# pc=00000024 instr=20050000
+# pc=00000028 instr=00e2202a
+# pc=0000002c instr=00853820
+# pc=00000030 instr=00e23822
+# pc=00000034 instr=ac670044
+# pc=00000038 instr=8c020050
+# pc=0000003c instr=08000011
+# pc=00000040 instr=20020001
+# pc=00000044 instr=ac020054
+# dmem: 0 errors -> PASS
+# ** Note: $finish    : tb/tb_mem.v(32)
+#    Time: 58 ns  Iteration: 0  Instance: /tb_mem
+# 1
+# Break in Module tb_mem at tb/tb_mem.v line 32
+# ========== tb_alu ==========
+# vsim work.tb_alu 
+# Loading work.tb_alu
+# Loading work.alu
+# ok #0: ctl=000 a=0000000f b=000000f0 -> 00000000 z=1
+# ok #1: ctl=000 a=ffffffff b=12345678 -> 12345678 z=0
+# ok #2: ctl=001 a=0000000f b=000000f0 -> 000000ff z=0
+# ok #3: ctl=001 a=00000000 b=00000000 -> 00000000 z=1
+# ok #4: ctl=010 a=00000005 b=00000007 -> 0000000c z=0
+# ok #5: ctl=010 a=ffffffff b=00000001 -> 00000000 z=1
+# ok #6: ctl=010 a=7fffffff b=00000001 -> 80000000 z=0
+# ok #7: ctl=110 a=0000000c b=00000005 -> 00000007 z=0
+# ok #8: ctl=110 a=00000005 b=00000005 -> 00000000 z=1
+# ok #9: ctl=110 a=00000005 b=0000000c -> fffffff9 z=0
+# ok #10: ctl=111 a=00000003 b=00000005 -> 00000001 z=0
+# ok #11: ctl=111 a=00000005 b=00000003 -> 00000000 z=1
+# ok #12: ctl=111 a=ffffffff b=00000001 -> 00000001 z=0
+# ok #13: ctl=111 a=00000001 b=ffffffff -> 00000000 z=1
+# ok #14: ctl=111 a=80000000 b=7fffffff -> 00000001 z=0
+# ok #15: ctl=111 a=7fffffff b=80000000 -> 00000000 z=1
+# alu: 16 vectors, 0 errors -> PASS
+# ** Note: $finish    : tb/tb_alu.v(31)
+#    Time: 16 ns  Iteration: 0  Instance: /tb_alu
+# 1
+# Break in Module tb_alu at tb/tb_alu.v line 31
+
+transcript off
+
+# Print only actual PASS/FAIL summary lines
+set f [open E1_2_results.log r]
+# fileaaf6998
+set content [read $f]
+# transcript on
+# 
+# Run 9 testbenches
+# foreach tb {
+#     tb_mux2
+#     tb_adder
+#     tb_signext
+#     tb_flopenr
+#     tb_regfile
+#     tb_aludec
+#     tb_maindec
+#     tb_mem
+#     tb_alu
+# } {
+#     puts "========== $tb =========="
+#     vsim work.$tb
+#     run -all
+#     catch {quit -sim}
+# }
+# ========== tb_mux2 ==========
+# vsim work.tb_mux2 
+# Loading work.tb_mux2
+# Loading work.mux2
+# mux2: 512 tests, 0 errors -> PASS
+# ** Note: $finish    : tb/tb_mux2.v(21)
+#    Time: 512 ns  Iteration: 0  Instance: /tb_mux2
+# 1
+# Break in Module tb_mux2 at tb/tb_mux2.v line 21
+# ========== tb_adder ==========
+# vsim work.tb_adder 
+# Loading work.tb_adder
+# Loading work.adder
+# adder: 1004 tests, 0 errors -> PASS
+# ** Note: $finish    : tb/tb_adder.v(26)
+#    Time: 1004 ns  Iteration: 0  Instance: /tb_adder
+# 1
+# Break in Module tb_adder at tb/tb_adder.v line 26
+# ========== tb_signext ==========
+# vsim work.tb_signext 
+# Loading work.tb_signext
+# Loading work.signext
+# Loading work.sl2
+# imm=0005  signext=00000005  sl2=00000014         ok
+# imm=7fff  signext=00007fff  sl2=0001fffc         ok
+# imm=fff7  signext=fffffff7  sl2=ffffffdc         ok
+# imm=8000  signext=ffff8000  sl2=fffe0000         ok
+# imm=0001  signext=00000001  sl2=00000004         ok
+# signext/sl2: 0 errors -> PASS
+# ** Note: $finish    : tb/tb_signext.v(25)
+#    Time: 5 ns  Iteration: 0  Instance: /tb_signext
+# 1
+# Break in Module tb_signext at tb/tb_signext.v line 25
+# ========== tb_flopenr ==========
+# vsim work.tb_flopenr 
+# Loading work.tb_flopenr
+# Loading work.flopr
+# Loading work.flopenr
+# 12000 q=00000000  qe=00000000  ok
+# 22000 q=00000004  qe=00000004  ok
+# 25000 q=00000004  qe=00000004  ok
+# 32000 q=00000044  qe=00000044  ok
+# 42000 q=00000088  qe=00000044  ok
+# 52000 q=00000088  qe=00000088  ok
+# 53000 q=00000000  qe=00000000  ok
+# flopr/flopenr: 0 errors -> PASS
+# ** Note: $finish    : tb/tb_flopenr.v(27)
+#    Time: 53 ns  Iteration: 0  Instance: /tb_flopenr
+# 1
+# Break in Module tb_flopenr at tb/tb_flopenr.v line 27
+# ========== tb_regfile ==========
+# vsim work.tb_regfile 
+# Loading work.tb_regfile
+# Loading work.regfile
+# $0 = 00000000   $31 = 1f1f1f1f
+# regfile: 0 errors -> PASS
+# ** Note: $finish    : tb/tb_regfile.v(33)
+#    Time: 358 ns  Iteration: 0  Instance: /tb_regfile
+# 1
+# Break in Module tb_regfile at tb/tb_regfile.v line 33
+# ========== tb_aludec ==========
+# vsim work.tb_aludec 
+# Loading work.tb_aludec
+# Loading work.aludec
+# ok  aluop=00 funct=xxxxxx -> alucontrol=010
+# ok  aluop=01 funct=xxxxxx -> alucontrol=110
+# ok  aluop=10 funct=100000 -> alucontrol=010
+# ok  aluop=10 funct=100010 -> alucontrol=110
+# ok  aluop=10 funct=100100 -> alucontrol=000
+# ok  aluop=10 funct=100101 -> alucontrol=001
+# ok  aluop=10 funct=101010 -> alucontrol=111
+# aludec: 0 errors -> PASS
+# ** Note: $finish    : tb/tb_aludec.v(28)
+#    Time: 7 ns  Iteration: 0  Instance: /tb_aludec
+# 1
+# Break in Module tb_aludec at tb/tb_aludec.v line 28
+# ========== tb_maindec ==========
+# vsim work.tb_maindec 
+# Loading work.tb_maindec
+# Loading work.maindec
+# op=000000 -> 110000010  expected 110000010     ok
+# op=100011 -> 101001000  expected 101001000     ok
+# op=101011 -> 001010000  expected 0x101x000     ok
+# op=000100 -> 000100001  expected 0x010x001     ok
+# op=001000 -> 101000000  expected 101000000     ok
+# op=000010 -> 000000100  expected 0xxx0x1xx     ok
+# maindec: 0 errors -> PASS
+# ** Note: $finish    : tb/tb_maindec.v(32)
+#    Time: 6 ns  Iteration: 0  Instance: /tb_maindec
+# 1
+# Break in Module tb_maindec at tb/tb_maindec.v line 32
+# ========== tb_mem ==========
+# vsim work.tb_mem 
+# Loading work.tb_mem
+# Loading work.imem
+# Loading work.dmem
+# pc=00000000 instr=20020005
+# pc=00000004 instr=2003000c
+# pc=00000008 instr=2067fff7
+# pc=0000000c instr=00e22025
+# pc=00000010 instr=00642824
+# pc=00000014 instr=00a42820
+# pc=00000018 instr=10a7000a
+# pc=0000001c instr=0064202a
+# pc=00000020 instr=10800001
+# pc=00000024 instr=20050000
+# pc=00000028 instr=00e2202a
+# pc=0000002c instr=00853820
+# pc=00000030 instr=00e23822
+# pc=00000034 instr=ac670044
+# pc=00000038 instr=8c020050
+# pc=0000003c instr=08000011
+# pc=00000040 instr=20020001
+# pc=00000044 instr=ac020054
+# dmem: 0 errors -> PASS
+# ** Note: $finish    : tb/tb_mem.v(32)
+#    Time: 58 ns  Iteration: 0  Instance: /tb_mem
+# 1
+# Break in Module tb_mem at tb/tb_mem.v line 32
+# ========== tb_alu ==========
+# vsim work.tb_alu 
+# Loading work.tb_alu
+# Loading work.alu
+# ok #0: ctl=000 a=0000000f b=000000f0 -> 00000000 z=1
+# ok #1: ctl=000 a=ffffffff b=12345678 -> 12345678 z=0
+# ok #2: ctl=001 a=0000000f b=000000f0 -> 000000ff z=0
+# ok #3: ctl=001 a=00000000 b=00000000 -> 00000000 z=1
+# ok #4: ctl=010 a=00000005 b=00000007 -> 0000000c z=0
+# ok #5: ctl=010 a=ffffffff b=00000001 -> 00000000 z=1
+# ok #6: ctl=010 a=7fffffff b=00000001 -> 80000000 z=0
+# ok #7: ctl=110 a=0000000c b=00000005 -> 00000007 z=0
+# ok #8: ctl=110 a=00000005 b=00000005 -> 00000000 z=1
+# ok #9: ctl=110 a=00000005 b=0000000c -> fffffff9 z=0
+# ok #10: ctl=111 a=00000003 b=00000005 -> 00000001 z=0
+# ok #11: ctl=111 a=00000005 b=00000003 -> 00000000 z=1
+# ok #12: ctl=111 a=ffffffff b=00000001 -> 00000001 z=0
+# ok #13: ctl=111 a=00000001 b=ffffffff -> 00000000 z=1
+# ok #14: ctl=111 a=80000000 b=7fffffff -> 00000001 z=0
+# ok #15: ctl=111 a=7fffffff b=80000000 -> 00000000 z=1
+# alu: 16 vectors, 0 errors -> PASS
+# ** Note: $finish    : tb/tb_alu.v(31)
+#    Time: 16 ns  Iteration: 0  Instance: /tb_alu
+# 1
+# Break in Module tb_alu at tb/tb_alu.v line 31
+# 
+# transcript off
+# 
+# Print only actual PASS/FAIL summary lines
+# set f [open E1_2_results.log r]
+# fileaaf6998
+# set content [read $f]
+# 
+close $f
+
+puts "========== E1.2 TEST SUMMARY =========="
+# ========== E1.2 TEST SUMMARY ==========
+
+foreach line [split $content "\n"] {
+    if {[string first "-> PASS" $line] >= 0 || [string first "-> FAIL" $line] >= 0} {
+        puts $line
+    }
+}
+# mux2: 512 tests, 0 errors -> PASS
+# adder: 1004 tests, 0 errors -> PASS
+# signext/sl2: 0 errors -> PASS
+# flopr/flopenr: 0 errors -> PASS
+# regfile: 0 errors -> PASS
+# aludec: 0 errors -> PASS
+# maindec: 0 errors -> PASS
+# dmem: 0 errors -> PASS
+# alu: 16 vectors, 0 errors -> PASS
+
+
+cd "D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab5/DSD_Lab8_student/lab8"
+# reading modelsim.ini
+
+catch {quit -sim}
+# 0
+
+vlog rtl/alu.v
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module alu
+# 
+# Top level modules:
+# 	alu
+vlog tb/tb_alu.v
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module tb_alu
+# 
+# Top level modules:
+# 	tb_alu
+
+vsim work.tb_alu
+# vsim work.tb_alu 
+# Loading work.tb_alu
+# Loading work.alu
+
+view wave
+# .main_pane.mdi.interior.cs.vm.paneset.cli_9.wf.clip.cs.pw.wf
+
+add wave sim:/tb_alu/alucontrol
+add wave sim:/tb_alu/a
+add wave sim:/tb_alu/b
+add wave sim:/tb_alu/result
+add wave sim:/tb_alu/zero
+add wave sim:/tb_alu/exp_result
+add wave sim:/tb_alu/exp_zero
+
+radix hex
+# hexadecimal
+
+run -all
+# ok #0: ctl=000 a=0000000f b=000000f0 -> 00000000 z=1
+# ok #1: ctl=000 a=ffffffff b=12345678 -> 12345678 z=0
+# ok #2: ctl=001 a=0000000f b=000000f0 -> 000000ff z=0
+# ok #3: ctl=001 a=00000000 b=00000000 -> 00000000 z=1
+# ok #4: ctl=010 a=00000005 b=00000007 -> 0000000c z=0
+# ok #5: ctl=010 a=ffffffff b=00000001 -> 00000000 z=1
+# ok #6: ctl=010 a=7fffffff b=00000001 -> 80000000 z=0
+# ok #7: ctl=110 a=0000000c b=00000005 -> 00000007 z=0
+# ok #8: ctl=110 a=00000005 b=00000005 -> 00000000 z=1
+# ok #9: ctl=110 a=00000005 b=0000000c -> fffffff9 z=0
+# ok #10: ctl=111 a=00000003 b=00000005 -> 00000001 z=0
+# ok #11: ctl=111 a=00000005 b=00000003 -> 00000000 z=1
+# ok #12: ctl=111 a=ffffffff b=00000001 -> 00000001 z=0
+# ok #13: ctl=111 a=00000001 b=ffffffff -> 00000000 z=1
+# ok #14: ctl=111 a=80000000 b=7fffffff -> 00000001 z=0
+# ok #15: ctl=111 a=7fffffff b=80000000 -> 00000000 z=1
+# alu: 16 vectors, 0 errors -> PASS
+# ** Note: $finish    : tb/tb_alu.v(31)
+#    Time: 16 ns  Iteration: 0  Instance: /tb_alu
+# 1
+# Break in Module tb_alu at tb/tb_alu.v line 31
+wave zoomfull
+# {16 ns} {16002 ps}
+
+wave zoomfull
+# {0 ps} {16800 ps}
+
+cd "D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab5/DSD_Lab8_student/lab8"
+# Cannot change directory while a simulation is in progress.
+# Use the "quit -sim" command to unload the design first.
+
+# Close previous simulation
+catch {quit -sim}
+# 0
+
+# Prepare work library
+vlib work
+# ** Warning: (vlib-34) Library already exists at "work".
+vmap work work
+# Modifying modelsim.ini
+
+# Compile Experiment 2
+vlog rtl/maindec.v
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module maindec
+# 
+# Top level modules:
+# 	maindec
+vlog rtl/aludec.v
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module aludec
+# 
+# Top level modules:
+# 	aludec
+vlog rtl/controller.v
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module controller
+# 
+# Top level modules:
+# 	controller
+vlog tb/tb_controller.v
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module tb_controller
+# 
+# Top level modules:
+# 	tb_controller
+
+# Load controller testbench
+vsim work.tb_controller
+# vsim work.tb_controller 
+# Loading work.tb_controller
+# Loading work.controller
+# Loading work.maindec
+# Loading work.aludec
+
+# Open waveform window
+view wave
+# .main_pane.mdi.interior.cs.vm.paneset.cli_9.wf.clip.cs.pw.wf
+
+# Display controller signals
+foreach s {
+    op
+    funct
+    zero
+    regwrite
+    regdst
+    alusrc
+    branch
+    memwrite
+    memtoreg
+    jump
+    pcsrc
+    alucontrol
+} {
+    catch {add wave sim:/tb_controller/$s}
+}
+
+# Use hexadecimal display
+radix hex
+# hexadecimal
+
+# Execute all test cases
+run -all
+# add   zero=0 -> RegW=1 RegDst=1 ALUSrc=0 MemW=0 MemtoReg=0 Jump=0 PCSrc=0 ALUCtl=010         ok
+# sub   zero=0 -> RegW=1 RegDst=1 ALUSrc=0 MemW=0 MemtoReg=0 Jump=0 PCSrc=0 ALUCtl=110         ok
+# and   zero=0 -> RegW=1 RegDst=1 ALUSrc=0 MemW=0 MemtoReg=0 Jump=0 PCSrc=0 ALUCtl=000         ok
+# or    zero=0 -> RegW=1 RegDst=1 ALUSrc=0 MemW=0 MemtoReg=0 Jump=0 PCSrc=0 ALUCtl=001         ok
+# slt   zero=0 -> RegW=1 RegDst=1 ALUSrc=0 MemW=0 MemtoReg=0 Jump=0 PCSrc=0 ALUCtl=111         ok
+# addi  zero=0 -> RegW=1 RegDst=0 ALUSrc=1 MemW=0 MemtoReg=0 Jump=0 PCSrc=0 ALUCtl=010         ok
+# lw    zero=0 -> RegW=1 RegDst=0 ALUSrc=1 MemW=0 MemtoReg=1 Jump=0 PCSrc=0 ALUCtl=010         ok
+# sw    zero=0 -> RegW=0 RegDst=0 ALUSrc=1 MemW=1 MemtoReg=0 Jump=0 PCSrc=0 ALUCtl=010         ok
+# beq   zero=0 -> RegW=0 RegDst=0 ALUSrc=0 MemW=0 MemtoReg=0 Jump=0 PCSrc=0 ALUCtl=110         ok
+# beq   zero=1 -> RegW=0 RegDst=0 ALUSrc=0 MemW=0 MemtoReg=0 Jump=0 PCSrc=1 ALUCtl=110         ok
+# j     zero=0 -> RegW=0 RegDst=0 ALUSrc=0 MemW=0 MemtoReg=0 Jump=1 PCSrc=0 ALUCtl=010         ok
+# controller: 11 rows, 0 errors -> PASS
+# ** Note: $finish    : tb/tb_controller.v(43)
+#    Time: 11 ns  Iteration: 0  Instance: /tb_controller
+# 1
+# Break in Module tb_controller at tb/tb_controller.v line 43
+
+# Show entire waveform
+wave zoomfull
+# {0 ps} {11550 ps}
+
+
+cd "D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab5/DSD_Lab8_student/lab8"
+# Cannot change directory while a simulation is in progress.
+# Use the "quit -sim" command to unload the design first.
+
+catch {quit -sim}
+# 0
+
+vlib work
+# ** Warning: (vlib-34) Library already exists at "work".
+vmap work work
+# Modifying modelsim.ini
+
+foreach f [glob rtl/*.v] {
+    vlog $f
+}
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module adder
+# 
+# Top level modules:
+# 	adder
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module alu
+# 
+# Top level modules:
+# 	alu
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module aludec
+# 
+# Top level modules:
+# 	aludec
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module controller
+# 
+# Top level modules:
+# 	controller
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module datapath
+# 
+# Top level modules:
+# 	datapath
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module dmem
+# 
+# Top level modules:
+# 	dmem
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module fetch
+# 
+# Top level modules:
+# 	fetch
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module flopenr
+# 
+# Top level modules:
+# 	flopenr
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module flopr
+# 
+# Top level modules:
+# 	flopr
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module imem
+# 
+# Top level modules:
+# 	imem
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module maindec
+# 
+# Top level modules:
+# 	maindec
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module mips
+# 
+# Top level modules:
+# 	mips
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module mux2
+# 
+# Top level modules:
+# 	mux2
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module regfile
+# 
+# Top level modules:
+# 	regfile
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module signext
+# 
+# Top level modules:
+# 	signext
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module sl2
+# 
+# Top level modules:
+# 	sl2
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module top
+# 
+# Top level modules:
+# 	top
+
+vlog tb/tb_fetch.v
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module tb_fetch
+# 
+# Top level modules:
+# 	tb_fetch
+vlog tb/tb_top.v
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module tb_top
+# 
+# Top level modules:
+# 	tb_top
+
+vsim work.tb_fetch
+# vsim work.tb_fetch 
+# Loading work.tb_fetch
+# Loading work.fetch
+# Loading work.flopenr
+# Loading work.adder
+# Loading work.imem
+
+view wave
+# .main_pane.mdi.interior.cs.vm.paneset.cli_0.wf.clip.cs.pw.wf
+add wave sim:/tb_fetch/clk
+add wave sim:/tb_fetch/reset
+add wave sim:/tb_fetch/pc
+add wave sim:/tb_fetch/instr
+
+radix hex
+# hexadecimal
+run -all
+# cycle  reset  pc        instr
+#   0      1    00000000  20020005
+#   1      1    00000000  20020005
+#   2      0    00000000  20020005
+#   3      0    00000004  2003000c
+#   4      0    00000008  2067fff7
+#   5      0    0000000c  00e22025
+#   6      0    00000010  00642824
+#   7      0    00000014  00a42820
+#   8      0    00000018  10a7000a
+#   9      0    0000001c  0064202a
+# ** Note: $finish    : tb/tb_fetch.v(18)
+#    Time: 95 ns  Iteration: 0  Instance: /tb_fetch
+# 1
+# Break in Module tb_fetch at tb/tb_fetch.v line 18
+wave zoomfull
+# {95 ns} {95002 ps}
+
+wave zoomfull
+# {0 ps} {99750 ps}
+
+cd "D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab5/DSD_Lab8_student/lab8"
+# Cannot change directory while a simulation is in progress.
+# Use the "quit -sim" command to unload the design first.
+
+catch {quit -sim}
+# 0
+
+vlog tb/tb_top.v
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module tb_top
+# 
+# Top level modules:
+# 	tb_top
+
+puts "========== STEP B: ALU =========="
+# ========== STEP B: ALU ==========
+vsim -GPROG=prog_b_alu work.tb_top
+# vsim -GPROG=prog_b_alu work.tb_top 
+# Loading work.tb_top
+# ** Error: (vsim-3050) 'prog_b_alu' is not a valid value for parameter 'PROG'.
+#         Region: /tb_top
+# Loading work.top
+# Loading work.mips
+# Loading work.controller
+# Loading work.maindec
+# Loading work.aludec
+# Loading work.datapath
+# Loading work.flopenr
+# Loading work.adder
+# Loading work.regfile
+# Loading work.mux2
+# Loading work.signext
+# Loading work.alu
+# Loading work.sl2
+# Loading work.imem
+# Loading work.dmem
+# Error loading design
+run -all
+# No Design Loaded!
+
+catch {quit -sim}
+# 0
+
+puts "========== STEP C: MEMORY =========="
+# ========== STEP C: MEMORY ==========
+vsim -GPROG=prog_c_mem work.tb_top
+# vsim -GPROG=prog_c_mem work.tb_top 
+# Loading work.tb_top
+# ** Error: (vsim-3050) 'prog_c_mem' is not a valid value for parameter 'PROG'.
+#         Region: /tb_top
+# Loading work.top
+# Loading work.mips
+# Loading work.controller
+# Loading work.maindec
+# Loading work.aludec
+# Loading work.datapath
+# Loading work.flopenr
+# Loading work.adder
+# Loading work.regfile
+# Loading work.mux2
+# Loading work.signext
+# Loading work.alu
+# Loading work.sl2
+# Loading work.imem
+# Loading work.dmem
+# Error loading design
+run -all
+# No Design Loaded!
+
+catch {quit -sim}
+# 0
+
+puts "========== STEP D: BRANCH =========="
+# ========== STEP D: BRANCH ==========
+vsim -GPROG=prog_d_branch work.tb_top
+# vsim -GPROG=prog_d_branch work.tb_top 
+# Loading work.tb_top
+# ** Error: (vsim-3050) 'prog_d_branch' is not a valid value for parameter 'PROG'.
+#         Region: /tb_top
+# Loading work.top
+# Loading work.mips
+# Loading work.controller
+# Loading work.maindec
+# Loading work.aludec
+# Loading work.datapath
+# Loading work.flopenr
+# Loading work.adder
+# Loading work.regfile
+# Loading work.mux2
+# Loading work.signext
+# Loading work.alu
+# Loading work.sl2
+# Loading work.imem
+# Loading work.dmem
+# Error loading design
+run -all
+# No Design Loaded!
+
+puts "========== END EXPERIMENT 3 =========="
+# ========== END EXPERIMENT 3 ==========
+
+
+cd "D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab5/DSD_Lab8_student/lab8"
+# reading modelsim.ini
+
+catch {quit -sim}
+# 0
+
+puts "========== STEP B: ALU =========="
+# ========== STEP B: ALU ==========
+
+vsim {-GPROG="prog_b_alu"} work.tb_top
+# vsim -GPROG=\"prog_b_alu\" work.tb_top 
+# Loading work.tb_top
+# Loading work.top
+# Loading work.mips
+# Loading work.controller
+# Loading work.maindec
+# Loading work.aludec
+# Loading work.datapath
+# Loading work.flopenr
+# Loading work.adder
+# Loading work.regfile
+# Loading work.mux2
+# Loading work.signext
+# Loading work.alu
+# Loading work.sl2
+# Loading work.imem
+# Loading work.dmem
+run -all
+# prog_b_alu: 11 instructions checked, 0 errors -> PASS
+# registers at the end (non-zero):
+#   $8 = 00000020
+#   $9 = 00000037
+#   $16 = 00000020
+#   $17 = 00000037
+#   $18 = 00000057
+#   $19 = ffffffe9
+#   $20 = 00000001
+#   $22 = ffffffe0
+#   $23 = 00000037
+# ** Note: $finish    : tb/tb_top.v(47)
+#    Time: 135 ns  Iteration: 0  Instance: /tb_top
+# 1
+# Break in Module tb_top at tb/tb_top.v line 47
+
+catch {quit -sim}
+# 0
+
+puts "========== STEP C: MEMORY =========="
+# ========== STEP C: MEMORY ==========
+
+vsim {-GPROG="prog_c_mem"} work.tb_top
+# vsim -GPROG=\"prog_c_mem\" work.tb_top 
+# Loading work.tb_top
+# Loading work.top
+# Loading work.mips
+# Loading work.controller
+# Loading work.maindec
+# Loading work.aludec
+# Loading work.datapath
+# Loading work.flopenr
+# Loading work.adder
+# Loading work.regfile
+# Loading work.mux2
+# Loading work.signext
+# Loading work.alu
+# Loading work.sl2
+# Loading work.imem
+# Loading work.dmem
+run -all
+# prog_c_mem: 11 instructions checked, 0 errors -> PASS
+# registers at the end (non-zero):
+#   $8 = 00000070
+#   $16 = 00000021
+#   $17 = 00000021
+#   $18 = 00000063
+#   $19 = 00000021
+#   $20 = 00000063
+#   $21 = 00000084
+# ** Note: $finish    : tb/tb_top.v(47)
+#    Time: 135 ns  Iteration: 0  Instance: /tb_top
+# 1
+# Break in Module tb_top at tb/tb_top.v line 47
+
+catch {quit -sim}
+# 0
+
+puts "========== STEP D: BRANCH =========="
+# ========== STEP D: BRANCH ==========
+
+vsim {-GPROG="prog_d_branch"} work.tb_top
+# vsim -GPROG=\"prog_d_branch\" work.tb_top 
+# Loading work.tb_top
+# Loading work.top
+# Loading work.mips
+# Loading work.controller
+# Loading work.maindec
+# Loading work.aludec
+# Loading work.datapath
+# Loading work.flopenr
+# Loading work.adder
+# Loading work.regfile
+# Loading work.mux2
+# Loading work.signext
+# Loading work.alu
+# Loading work.sl2
+# Loading work.imem
+# Loading work.dmem
+run -all
+# prog_d_branch: 46 instructions checked, 0 errors -> PASS
+# registers at the end (non-zero):
+#   $8 = 00000037
+#   $9 = 0000000b
+#   $10 = 0000000b
+# ** Note: $finish    : tb/tb_top.v(47)
+#    Time: 485 ns  Iteration: 0  Instance: /tb_top
+# 1
+# Break in Module tb_top at tb/tb_top.v line 47
+
+catch {quit -sim}
+# 0
+
+puts "========== END EXPERIMENT 3 =========="
+# ========== END EXPERIMENT 3 ==========
+
+
+cd "D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab5/DSD_Lab8_student/lab8"
+# reading modelsim.ini
+
+catch {quit -sim}
+# 0
+
+# Compile RTL and testbench
+foreach f [glob rtl/*.v] {
+    vlog $f
+}
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module adder
+# 
+# Top level modules:
+# 	adder
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module alu
+# 
+# Top level modules:
+# 	alu
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module aludec
+# 
+# Top level modules:
+# 	aludec
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module controller
+# 
+# Top level modules:
+# 	controller
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module datapath
+# 
+# Top level modules:
+# 	datapath
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module dmem
+# 
+# Top level modules:
+# 	dmem
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module fetch
+# 
+# Top level modules:
+# 	fetch
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module flopenr
+# 
+# Top level modules:
+# 	flopenr
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module flopr
+# 
+# Top level modules:
+# 	flopr
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module imem
+# 
+# Top level modules:
+# 	imem
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module maindec
+# 
+# Top level modules:
+# 	maindec
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module mips
+# 
+# Top level modules:
+# 	mips
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module mux2
+# 
+# Top level modules:
+# 	mux2
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module regfile
+# 
+# Top level modules:
+# 	regfile
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module signext
+# 
+# Top level modules:
+# 	signext
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module sl2
+# 
+# Top level modules:
+# 	sl2
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module top
+# 
+# Top level modules:
+# 	top
+vlog tb/tb_top.v
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module tb_top
+# 
+# Top level modules:
+# 	tb_top
+
+# Load the Step C program
+vsim {-GPROG="prog_c_mem"} work.tb_top
+# vsim -GPROG=\"prog_c_mem\" work.tb_top 
+# Loading work.tb_top
+# Loading work.top
+# Loading work.mips
+# Loading work.controller
+# Loading work.maindec
+# Loading work.aludec
+# Loading work.datapath
+# Loading work.flopenr
+# Loading work.adder
+# Loading work.regfile
+# Loading work.mux2
+# Loading work.signext
+# Loading work.alu
+# Loading work.sl2
+# Loading work.imem
+# Loading work.dmem
+
+# Open waveform
+view wave
+# .main_pane.mdi.interior.cs.vm.paneset.cli_0.wf.clip.cs.pw.wf
+
+# Clock and instruction
+add wave sim:/tb_top/clk
+add wave sim:/tb_top/dut/mips/pc
+add wave sim:/tb_top/dut/mips/instr
+
+# Datapath signals
+add wave sim:/tb_top/dut/mips/dp/srca
+add wave sim:/tb_top/dut/mips/dp/signimm
+add wave sim:/tb_top/dut/mips/dp/srcb
+add wave sim:/tb_top/dut/mips/dp/aluout
+add wave sim:/tb_top/dut/mips/dp/readdata
+
+# Writeback signals
+add wave sim:/tb_top/dut/mips/dp/memtoreg
+add wave sim:/tb_top/dut/mips/dp/result
+add wave sim:/tb_top/dut/mips/dp/regwrite
+
+radix hex
+# hexadecimal
+
+# Run until the lw instruction is active
+run 96 ns
+
+wave zoomfull
+# {0 ps} {100800 ps}
+
+
+cd "D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab5/DSD_Lab8_student/lab8"
+# Cannot change directory while a simulation is in progress.
+# Use the "quit -sim" command to unload the design first.
+
+catch {quit -sim}
+# 0
+
+# Compile RTL and testbench
+foreach f [glob rtl/*.v] {
+    vlog $f
+}
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module adder
+# 
+# Top level modules:
+# 	adder
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module alu
+# 
+# Top level modules:
+# 	alu
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module aludec
+# 
+# Top level modules:
+# 	aludec
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module controller
+# 
+# Top level modules:
+# 	controller
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module datapath
+# 
+# Top level modules:
+# 	datapath
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module dmem
+# 
+# Top level modules:
+# 	dmem
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module fetch
+# 
+# Top level modules:
+# 	fetch
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module flopenr
+# 
+# Top level modules:
+# 	flopenr
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module flopr
+# 
+# Top level modules:
+# 	flopr
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module imem
+# 
+# Top level modules:
+# 	imem
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module maindec
+# 
+# Top level modules:
+# 	maindec
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module mips
+# 
+# Top level modules:
+# 	mips
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module mux2
+# 
+# Top level modules:
+# 	mux2
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module regfile
+# 
+# Top level modules:
+# 	regfile
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module signext
+# 
+# Top level modules:
+# 	signext
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module sl2
+# 
+# Top level modules:
+# 	sl2
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module top
+# 
+# Top level modules:
+# 	top
+vlog tb/tb_top.v
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module tb_top
+# 
+# Top level modules:
+# 	tb_top
+
+# Load Step D program
+vsim {-GPROG="prog_d_branch"} work.tb_top
+# vsim -GPROG=\"prog_d_branch\" work.tb_top 
+# Loading work.tb_top
+# Loading work.top
+# Loading work.mips
+# Loading work.controller
+# Loading work.maindec
+# Loading work.aludec
+# Loading work.datapath
+# Loading work.flopenr
+# Loading work.adder
+# Loading work.regfile
+# Loading work.mux2
+# Loading work.signext
+# Loading work.alu
+# Loading work.sl2
+# Loading work.imem
+# Loading work.dmem
+
+# Open waveform window
+view wave
+# .main_pane.mdi.interior.cs.vm.paneset.cli_0.wf.clip.cs.pw.wf
+
+# Clock and instruction
+add wave sim:/tb_top/clk
+add wave sim:/tb_top/dut/mips/pc
+add wave sim:/tb_top/dut/mips/instr
+
+# Branch and jump control
+add wave sim:/tb_top/dut/mips/branch
+add wave sim:/tb_top/dut/mips/zero
+add wave sim:/tb_top/dut/mips/pcsrc
+add wave sim:/tb_top/dut/mips/jump
+
+# PC calculation
+add wave sim:/tb_top/dut/mips/dp/pcplus4
+add wave sim:/tb_top/dut/mips/dp/pcbranch
+add wave sim:/tb_top/dut/mips/dp/pcnext
+
+radix hex
+# hexadecimal
+
+# Run the complete program
+run -all
+# prog_d_branch: 46 instructions checked, 0 errors -> PASS
+# registers at the end (non-zero):
+#   $8 = 00000037
+#   $9 = 0000000b
+#   $10 = 0000000b
+# ** Note: $finish    : tb/tb_top.v(47)
+#    Time: 485 ns  Iteration: 0  Instance: /tb_top
+# 1
+# Break in Module tb_top at tb/tb_top.v line 47
+
+# Display full waveform
+wave zoomfull
+# {0 ps} {509250 ps}
+
+
+cd "D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab5/DSD_Lab8_student/lab8"
+# Cannot change directory while a simulation is in progress.
+# Use the "quit -sim" command to unload the design first.
+
+catch {quit -sim}
+# 0
+
+vlib work
+# ** Warning: (vlib-34) Library already exists at "work".
+vmap work work
+# Modifying modelsim.ini
+
+# Compile RTL files
+foreach f [glob rtl/*.v] {
+    vlog $f
+}
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module adder
+# 
+# Top level modules:
+# 	adder
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module alu
+# 
+# Top level modules:
+# 	alu
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module aludec
+# 
+# Top level modules:
+# 	aludec
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module controller
+# 
+# Top level modules:
+# 	controller
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module datapath
+# 
+# Top level modules:
+# 	datapath
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module dmem
+# 
+# Top level modules:
+# 	dmem
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module fetch
+# 
+# Top level modules:
+# 	fetch
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module flopenr
+# 
+# Top level modules:
+# 	flopenr
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module flopr
+# 
+# Top level modules:
+# 	flopr
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module imem
+# 
+# Top level modules:
+# 	imem
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module maindec
+# 
+# Top level modules:
+# 	maindec
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module mips
+# 
+# Top level modules:
+# 	mips
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module mux2
+# 
+# Top level modules:
+# 	mux2
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module regfile
+# 
+# Top level modules:
+# 	regfile
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module signext
+# 
+# Top level modules:
+# 	signext
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module sl2
+# 
+# Top level modules:
+# 	sl2
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module top
+# 
+# Top level modules:
+# 	top
+
+# Compile manual testbench
+vlog tb/tb_top_manual.v
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module tb_top_manual
+# 
+# Top level modules:
+# 	tb_top_manual
+
+# Load testbench
+vsim work.tb_top_manual
+# vsim work.tb_top_manual 
+# Loading work.tb_top_manual
+# Loading work.top
+# Loading work.mips
+# Loading work.controller
+# Loading work.maindec
+# Loading work.aludec
+# Loading work.datapath
+# Loading work.flopenr
+# Loading work.adder
+# Loading work.regfile
+# Loading work.mux2
+# Loading work.signext
+# Loading work.alu
+# Loading work.sl2
+# Loading work.imem
+# Loading work.dmem
+
+# Run simulation
+run -all
+# cycle  pc        instr     | regwrite  reg  value     | memwrite  addr  data
+#   0    00000000  20020005  |    1     $2   00000005  |    0        5   00000005
+#   1    00000004  2003000c  |    1     $3   0000000c  |    0       12   xxxxxxxx
+#   2    00000008  2067fff7  |    1     $7   00000003  |    0        3   xxxxxxxx
+#   3    0000000c  00e22025  |    1     $4   00000007  |    0        7   00000005
+#   4    00000010  00642824  |    1     $5   00000004  |    0        4   00000007
+#   5    00000014  00a42820  |    1     $5   0000000b  |    0       11   00000007
+#   6    00000018  10a7000a  |    0     $7   00000008  |    0        8   00000003
+#   7    0000001c  0064202a  |    1     $4   00000000  |    0        0   00000007
+#   8    00000020  10800001  |    0     $0   00000000  |    0        0   00000000
+#   9    00000028  00e2202a  |    1     $4   00000001  |    0        1   00000005
+#  10    0000002c  00853820  |    1     $7   0000000c  |    0       12   0000000b
+#  11    00000030  00e23822  |    1     $7   00000007  |    0        7   00000005
+#  12    00000034  ac670044  |    0     $7   00000050  |    1       80   00000007
+#  13    00000038  8c020050  |    1     $2   00000007  |    0       80   00000005
+#  14    0000003c  08000011  |    0     $0   00000000  |    0        0   00000000
+#  15    00000044  ac020054  |    0     $2   00000054  |    1       84   00000007
+# Wrote 7 to address 84 - compare with the expected value 7
+# ** Note: $finish    : tb/tb_top_manual.v(25)
+#    Time: 175 ns  Iteration: 0  Instance: /tb_top_manual
+# 1
+# Break in Module tb_top_manual at tb/tb_top_manual.v line 25
+
+
+cd "D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab5/DSD_Lab8_student/lab8"
+# Cannot change directory while a simulation is in progress.
+# Use the "quit -sim" command to unload the design first.
+
+catch {quit -sim}
+# 0
+
+vlib work
+# ** Warning: (vlib-34) Library already exists at "work".
+vmap work work
+# Modifying modelsim.ini
+
+# Compile all processor modules
+foreach f [glob rtl/*.v] {
+    vlog $f
+}
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module adder
+# 
+# Top level modules:
+# 	adder
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module alu
+# 
+# Top level modules:
+# 	alu
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module aludec
+# 
+# Top level modules:
+# 	aludec
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module controller
+# 
+# Top level modules:
+# 	controller
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module datapath
+# 
+# Top level modules:
+# 	datapath
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module dmem
+# 
+# Top level modules:
+# 	dmem
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module fetch
+# 
+# Top level modules:
+# 	fetch
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module flopenr
+# 
+# Top level modules:
+# 	flopenr
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module flopr
+# 
+# Top level modules:
+# 	flopr
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module imem
+# 
+# Top level modules:
+# 	imem
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module maindec
+# 
+# Top level modules:
+# 	maindec
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module mips
+# 
+# Top level modules:
+# 	mips
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module mux2
+# 
+# Top level modules:
+# 	mux2
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module regfile
+# 
+# Top level modules:
+# 	regfile
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module signext
+# 
+# Top level modules:
+# 	signext
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module sl2
+# 
+# Top level modules:
+# 	sl2
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module top
+# 
+# Top level modules:
+# 	top
+
+# Compile manual testbench
+vlog tb/tb_top_manual.v
+# Model Technology ModelSim ALTERA vlog 6.4a Compiler 2008.08 Oct 22 2008
+# -- Compiling module tb_top_manual
+# 
+# Top level modules:
+# 	tb_top_manual
+
+# Load simulation
+vsim work.tb_top_manual
+# vsim work.tb_top_manual 
+# Loading work.tb_top_manual
+# Loading work.top
+# Loading work.mips
+# Loading work.controller
+# Loading work.maindec
+# Loading work.aludec
+# Loading work.datapath
+# Loading work.flopenr
+# Loading work.adder
+# Loading work.regfile
+# Loading work.mux2
+# Loading work.signext
+# Loading work.alu
+# Loading work.sl2
+# Loading work.imem
+# Loading work.dmem
+
+# Run complete test program
+run -all
+# cycle  pc        instr     | regwrite  reg  value     | memwrite  addr  data
+#   0    00000000  20020005  |    1     $2   00000005  |    0        5   00000005
+#   1    00000004  2003000c  |    1     $3   0000000c  |    0       12   xxxxxxxx
+#   2    00000008  2067fff7  |    1     $7   00000003  |    0        3   xxxxxxxx
+#   3    0000000c  00e22025  |    1     $4   00000007  |    0        7   00000005
+#   4    00000010  00642824  |    1     $5   00000004  |    0        4   00000007
+#   5    00000014  00a42820  |    1     $5   0000000b  |    0       11   00000007
+#   6    00000018  10a7000a  |    0     $7   00000008  |    0        8   00000003
+#   7    0000001c  0064202a  |    1     $4   00000000  |    0        0   00000007
+#   8    00000020  10800001  |    0     $0   00000000  |    0        0   00000000
+#   9    00000028  00e2202a  |    1     $4   00000001  |    0        1   00000005
+#  10    0000002c  00853820  |    1     $7   0000000c  |    0       12   0000000b
+#  11    00000030  00e23822  |    1     $7   00000007  |    0        7   00000005
+#  12    00000034  ac670044  |    0     $7   00000050  |    1       80   00000007
+#  13    00000038  8c020050  |    1     $2   00000007  |    0       80   00000005
+#  14    0000003c  08000011  |    0     $0   00000000  |    0        0   00000000
+#  15    00000044  ac020054  |    0     $2   00000054  |    1       84   00000007
+# Wrote 7 to address 84 - compare with the expected value 7
+# ** Note: $finish    : tb/tb_top_manual.v(25)
+#    Time: 175 ns  Iteration: 0  Instance: /tb_top_manual
+# 1
+# Break in Module tb_top_manual at tb/tb_top_manual.v line 25
+

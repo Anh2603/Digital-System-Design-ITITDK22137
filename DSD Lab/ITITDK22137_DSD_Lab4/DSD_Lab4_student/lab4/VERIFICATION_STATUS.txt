@@ -1,0 +1,18 @@
+DSD LAB 4 / DE2 CYCLONE II - VERIFICATION NOTES
+================================================
+Hardware shown in user photo: original ALTERA DE2, Cyclone II EP2C35F672C6N.
+Quartus qsf targets EP2C35F672C6, 3.3-V LVTTL.
+Pin assignments transcribed from Altera DE2 User Manual v1.6 Tables 4.1-4.5:
+https://www-ug.eecg.toronto.edu/msl/manuals/DE2_User_Manual.pdf
+
+Static package check: run python check_package.py (reports verified static properties).
+10 experiment top modules and the same Verilog source files as previous package.
+50 MHz timing constraint in board/lab4.sdc.
+ROM 64 words copied to quartus project folder.
+Quartus Windows scripts now target legacy Quartus II 9.x / 13.0 SP1.
+Old Quartus 17.1 / Cyclone IV references and old DE2-115 pin CSV removed.
+
+NOT YET VERIFIED: real Quartus II compilation and generated .sof; iverilog/
+ModelSim testbench pass if not installed; hardware programming and board behavior.
+Please save Flow Summary and Programmer Messages for final confirmation.
+IMPORTANT: a .sof for EP4CE115 must NEVER be used for EP2C35.

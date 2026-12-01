@@ -1,0 +1,10 @@
+Checker: pyslang 12.1.0
+Top: de2_top_ex03
+Syntax/elaboration errors: 0
+Pin assignments: 106 unique ports and physical locations
+Quartus 13.0 SP1: Not compiled in Quartus
+Hardware: Not tested on DE2
+
+source:319:13: warning: comparison of differently signed types ('reg[31:0]' and 'integer') [-Wsign-compare]
+    if (cnt == DIV - 1) begin cnt <= 0; slow <= ~slow; end
+        ~~~ ^~ ~~~~~~~

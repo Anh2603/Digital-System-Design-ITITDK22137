@@ -1,0 +1,1105 @@
+Analysis & Synthesis report for DE2_CycloneII_CPU
+Tue Dec 01 15:18:05 2026
+Quartus II 32-bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Analysis & Synthesis RAM Summary
+  9. Registers Removed During Synthesis
+ 10. General Register Statistics
+ 11. Registers Added for RAM Pass-Through Logic
+ 12. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 13. Source assignments for cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|altsyncram:rf_rtl_0|altsyncram_37i1:auto_generated
+ 14. Source assignments for cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|altsyncram:rf_rtl_1|altsyncram_37i1:auto_generated
+ 15. Parameter Settings for User Entity Instance: Top-level Entity: |top_de2_cyclone_ii
+ 16. Parameter Settings for User Entity Instance: cpu_board:board
+ 17. Parameter Settings for User Entity Instance: cpu_board:board|debounce:dbr
+ 18. Parameter Settings for User Entity Instance: cpu_board:board|debounce:dbs
+ 19. Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|maindec:md
+ 20. Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenr:pcreg
+ 21. Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:adrmux
+ 22. Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenr:instrreg
+ 23. Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopr:datareg
+ 24. Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:regdstmux
+ 25. Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:wdmux
+ 26. Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopr:areg
+ 27. Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopr:breg
+ 28. Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:srcamux
+ 29. Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux4:srcbmux
+ 30. Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopr:alureg
+ 31. Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux3:pcmux
+ 32. Parameter Settings for User Entity Instance: cpu_board:board|mem_dbg:memory
+ 33. Parameter Settings for Inferred Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|altsyncram:rf_rtl_0
+ 34. Parameter Settings for Inferred Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|altsyncram:rf_rtl_1
+ 35. altsyncram Parameter Settings by Entity Instance
+ 36. Port Connectivity Checks: "cpu_board:board|mem_dbg:memory"
+ 37. Port Connectivity Checks: "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux3:pcmux"
+ 38. Port Connectivity Checks: "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux4:srcbmux"
+ 39. Elapsed Time Per Partition
+ 40. Analysis & Synthesis Messages
+ 41. Analysis & Synthesis Suppressed Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++--------------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                         ;
++------------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Tue Dec 01 15:18:05 2026           ;
+; Quartus II 32-bit Version          ; 13.0.1 Build 232 06/12/2013 SP 1 SJ Web Edition ;
+; Revision Name                      ; DE2_CycloneII_CPU                               ;
+; Top-level Entity Name              ; top_de2_cyclone_ii                              ;
+; Family                             ; Cyclone II                                      ;
+; Total logic elements               ; 6,766                                           ;
+;     Total combinational functions  ; 3,714                                           ;
+;     Dedicated logic registers      ; 3,440                                           ;
+; Total registers                    ; 3440                                            ;
+; Total pins                         ; 95                                              ;
+; Total virtual pins                 ; 0                                               ;
+; Total memory bits                  ; 2,048                                           ;
+; Embedded Multiplier 9-bit elements ; 0                                               ;
+; Total PLLs                         ; 0                                               ;
++------------------------------------+-------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                        ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                     ; Setting            ; Default Value      ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                     ; EP2C35F672C6       ;                    ;
+; Top-level entity name                                                      ; top_de2_cyclone_ii ; DE2_CycloneII_CPU  ;
+; Family name                                                                ; Cyclone II         ; Cyclone IV GX      ;
+; Use smart compilation                                                      ; Off                ; Off                ;
+; Enable parallel Assembler and TimeQuest Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                                ; Off                ; Off                ;
+; Restructure Multiplexers                                                   ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                                        ; Off                ; Off                ;
+; Preserve fewer node names                                                  ; On                 ; On                 ;
+; Disable OpenCore Plus hardware evaluation                                  ; Off                ; Off                ;
+; Verilog Version                                                            ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                               ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                   ; Auto               ; Auto               ;
+; Safe State Machine                                                         ; Off                ; Off                ;
+; Extract Verilog State Machines                                             ; On                 ; On                 ;
+; Extract VHDL State Machines                                                ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                          ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                 ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                             ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                    ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                  ; On                 ; On                 ;
+; Parallel Synthesis                                                         ; On                 ; On                 ;
+; DSP Block Balancing                                                        ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                         ; On                 ; On                 ;
+; Power-Up Don't Care                                                        ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                               ; Off                ; Off                ;
+; Remove Duplicate Registers                                                 ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                       ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                     ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                      ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                  ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                       ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                        ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                             ; Off                ; Off                ;
+; Optimization Technique                                                     ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                         ; 70                 ; 70                 ;
+; Auto Carry Chains                                                          ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                       ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                      ; Off                ; Off                ;
+; Auto ROM Replacement                                                       ; On                 ; On                 ;
+; Auto RAM Replacement                                                       ; On                 ; On                 ;
+; Auto Shift Register Replacement                                            ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                            ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                              ; On                 ; On                 ;
+; Strict RAM Replacement                                                     ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                          ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                     ; Off                ; Off                ;
+; Auto RAM to Logic Cell Conversion                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                      ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                         ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                         ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                              ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                        ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                          ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                    ; Off                ; Off                ;
+; Report Parameter Settings                                                  ; On                 ; On                 ;
+; Report Source Assignments                                                  ; On                 ; On                 ;
+; Report Connectivity Checks                                                 ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                         ; Off                ; Off                ;
+; Synchronization Register Chain Length                                      ; 2                  ; 2                  ;
+; PowerPlay Power Optimization                                               ; Normal compilation ; Normal compilation ;
+; HDL message level                                                          ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                            ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                   ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                         ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                  ; 100                ; 100                ;
+; Clock MUX Protection                                                       ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                ; Off                ; Off                ;
+; Block Design Naming                                                        ; Auto               ; Auto               ;
+; SDC constraint protection                                                  ; Off                ; Off                ;
+; Synthesis Effort                                                           ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal               ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                       ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                         ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                     ; On                 ; On                 ;
+; Synthesis Seed                                                             ; 1                  ; 1                  ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+
+
+Parallel compilation was disabled, but you have multiple processors available. Enable parallel compilation to reduce compilation time.
++-------------------------------------+
+; Parallel Compilation                ;
++----------------------------+--------+
+; Processors                 ; Number ;
++----------------------------+--------+
+; Number detected on machine ; 16     ;
+; Maximum allowed            ; 1      ;
++----------------------------+--------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                                                                     ;
++----------------------------------+-----------------+------------------------------+------------------------------------------------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                                                                                 ; Library ;
++----------------------------------+-----------------+------------------------------+------------------------------------------------------------------------------------------------------------------------------+---------+
+; ../../src/flopr.v                ; yes             ; User Verilog HDL File        ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab6/DSD_Lab_MultiCycle_DE2_CycloneII/src/flopr.v                                      ;         ;
+; ../../src/flopenr.v              ; yes             ; User Verilog HDL File        ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab6/DSD_Lab_MultiCycle_DE2_CycloneII/src/flopenr.v                                    ;         ;
+; ../../src/mux2.v                 ; yes             ; User Verilog HDL File        ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab6/DSD_Lab_MultiCycle_DE2_CycloneII/src/mux2.v                                       ;         ;
+; ../../src/mux3.v                 ; yes             ; User Verilog HDL File        ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab6/DSD_Lab_MultiCycle_DE2_CycloneII/src/mux3.v                                       ;         ;
+; ../../src/mux4.v                 ; yes             ; User Verilog HDL File        ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab6/DSD_Lab_MultiCycle_DE2_CycloneII/src/mux4.v                                       ;         ;
+; ../../src/sl2.v                  ; yes             ; User Verilog HDL File        ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab6/DSD_Lab_MultiCycle_DE2_CycloneII/src/sl2.v                                        ;         ;
+; ../../src/signext.v              ; yes             ; User Verilog HDL File        ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab6/DSD_Lab_MultiCycle_DE2_CycloneII/src/signext.v                                    ;         ;
+; ../../src/alu.v                  ; yes             ; User Verilog HDL File        ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab6/DSD_Lab_MultiCycle_DE2_CycloneII/src/alu.v                                        ;         ;
+; ../../src/aludec.v               ; yes             ; User Verilog HDL File        ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab6/DSD_Lab_MultiCycle_DE2_CycloneII/src/aludec.v                                     ;         ;
+; ../../src/maindec.v              ; yes             ; User Verilog HDL File        ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab6/DSD_Lab_MultiCycle_DE2_CycloneII/src/maindec.v                                    ;         ;
+; ../../fpga/top_de2_cyclone_ii.v  ; yes             ; User Verilog HDL File        ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab6/DSD_Lab_MultiCycle_DE2_CycloneII/fpga/top_de2_cyclone_ii.v                        ;         ;
+; ../../fpga/cpu_board.v           ; yes             ; User Verilog HDL File        ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab6/DSD_Lab_MultiCycle_DE2_CycloneII/fpga/cpu_board.v                                 ;         ;
+; ../../fpga/mips_dbg.v            ; yes             ; User Verilog HDL File        ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab6/DSD_Lab_MultiCycle_DE2_CycloneII/fpga/mips_dbg.v                                  ;         ;
+; ../../fpga/datapath_dbg.v        ; yes             ; User Verilog HDL File        ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab6/DSD_Lab_MultiCycle_DE2_CycloneII/fpga/datapath_dbg.v                              ;         ;
+; ../../fpga/regfile_dbg.v         ; yes             ; User Verilog HDL File        ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab6/DSD_Lab_MultiCycle_DE2_CycloneII/fpga/regfile_dbg.v                               ;         ;
+; ../../fpga/mem_dbg.v             ; yes             ; User Verilog HDL File        ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab6/DSD_Lab_MultiCycle_DE2_CycloneII/fpga/mem_dbg.v                                   ;         ;
+; ../../fpga/debounce.v            ; yes             ; User Verilog HDL File        ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab6/DSD_Lab_MultiCycle_DE2_CycloneII/fpga/debounce.v                                  ;         ;
+; ../../fpga/hex7seg.v             ; yes             ; User Verilog HDL File        ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab6/DSD_Lab_MultiCycle_DE2_CycloneII/fpga/hex7seg.v                                   ;         ;
+; altsyncram.tdf                   ; yes             ; Megafunction                 ; d:/altera/13.0sp1/quartus/bin/quartus.exe/quartus/libraries/megafunctions/altsyncram.tdf                                     ;         ;
+; stratix_ram_block.inc            ; yes             ; Megafunction                 ; d:/altera/13.0sp1/quartus/bin/quartus.exe/quartus/libraries/megafunctions/stratix_ram_block.inc                              ;         ;
+; lpm_mux.inc                      ; yes             ; Megafunction                 ; d:/altera/13.0sp1/quartus/bin/quartus.exe/quartus/libraries/megafunctions/lpm_mux.inc                                        ;         ;
+; lpm_decode.inc                   ; yes             ; Megafunction                 ; d:/altera/13.0sp1/quartus/bin/quartus.exe/quartus/libraries/megafunctions/lpm_decode.inc                                     ;         ;
+; aglobal130.inc                   ; yes             ; Megafunction                 ; d:/altera/13.0sp1/quartus/bin/quartus.exe/quartus/libraries/megafunctions/aglobal130.inc                                     ;         ;
+; a_rdenreg.inc                    ; yes             ; Megafunction                 ; d:/altera/13.0sp1/quartus/bin/quartus.exe/quartus/libraries/megafunctions/a_rdenreg.inc                                      ;         ;
+; altrom.inc                       ; yes             ; Megafunction                 ; d:/altera/13.0sp1/quartus/bin/quartus.exe/quartus/libraries/megafunctions/altrom.inc                                         ;         ;
+; altram.inc                       ; yes             ; Megafunction                 ; d:/altera/13.0sp1/quartus/bin/quartus.exe/quartus/libraries/megafunctions/altram.inc                                         ;         ;
+; altdpram.inc                     ; yes             ; Megafunction                 ; d:/altera/13.0sp1/quartus/bin/quartus.exe/quartus/libraries/megafunctions/altdpram.inc                                       ;         ;
+; db/altsyncram_37i1.tdf           ; yes             ; Auto-Generated Megafunction  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab6/DSD_Lab_MultiCycle_DE2_CycloneII/quartus/DE2_CycloneII_CPU/db/altsyncram_37i1.tdf ;         ;
++----------------------------------+-----------------+------------------------------+------------------------------------------------------------------------------------------------------------------------------+---------+
+
+
++-----------------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                           ;
++---------------------------------------------+-------------------------+
+; Resource                                    ; Usage                   ;
++---------------------------------------------+-------------------------+
+; Estimated Total logic elements              ; 6,766                   ;
+;                                             ;                         ;
+; Total combinational functions               ; 3714                    ;
+; Logic element usage by number of LUT inputs ;                         ;
+;     -- 4 input functions                    ; 3140                    ;
+;     -- 3 input functions                    ; 381                     ;
+;     -- <=2 input functions                  ; 193                     ;
+;                                             ;                         ;
+; Logic elements by mode                      ;                         ;
+;     -- normal mode                          ; 3594                    ;
+;     -- arithmetic mode                      ; 120                     ;
+;                                             ;                         ;
+; Total registers                             ; 3440                    ;
+;     -- Dedicated logic registers            ; 3440                    ;
+;     -- I/O registers                        ; 0                       ;
+;                                             ;                         ;
+; I/O pins                                    ; 95                      ;
+; Total memory bits                           ; 2048                    ;
+; Embedded Multiplier 9-bit elements          ; 0                       ;
+; Maximum fan-out node                        ; cpu_board:board|cpu_clk ;
+; Maximum fan-out                             ; 3437                    ;
+; Total fan-out                               ; 25512                   ;
+; Average fan-out                             ; 3.49                    ;
++---------------------------------------------+-------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                                                ;
++----------------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------------------------------------------------------------------------------------------------------+--------------+
+; Compilation Hierarchy Node                         ; LC Combinationals ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                                                ; Library Name ;
++----------------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------------------------------------------------------------------------------------------------------+--------------+
+; |top_de2_cyclone_ii                                ; 3714 (0)          ; 3440 (0)     ; 2048        ; 0            ; 0       ; 0         ; 95   ; 0            ; |top_de2_cyclone_ii                                                                                                                ; work         ;
+;    |cpu_board:board|                               ; 3658 (917)        ; 3440 (57)    ; 2048        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|cpu_board:board                                                                                                ; work         ;
+;       |debounce:dbr|                               ; 28 (28)           ; 22 (22)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|cpu_board:board|debounce:dbr                                                                                   ; work         ;
+;       |debounce:dbs|                               ; 28 (28)           ; 22 (22)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|cpu_board:board|debounce:dbs                                                                                   ; work         ;
+;       |mem_dbg:memory|                             ; 2183 (2183)       ; 2048 (2048)  ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|cpu_board:board|mem_dbg:memory                                                                                 ; work         ;
+;       |mips_dbg:cpu|                               ; 502 (8)           ; 1291 (0)     ; 2048        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|cpu_board:board|mips_dbg:cpu                                                                                   ; work         ;
+;          |aludec:ad|                               ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|cpu_board:board|mips_dbg:cpu|aludec:ad                                                                         ; work         ;
+;          |datapath_dbg:dp|                         ; 457 (0)           ; 1287 (0)     ; 2048        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp                                                                   ; work         ;
+;             |alu:alu|                              ; 206 (206)         ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|alu:alu                                                           ; work         ;
+;             |flopenr:instrreg|                     ; 0 (0)             ; 32 (32)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenr:instrreg                                                  ; work         ;
+;             |flopenr:pcreg|                        ; 27 (27)           ; 32 (32)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenr:pcreg                                                     ; work         ;
+;             |flopr:alureg|                         ; 0 (0)             ; 32 (32)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopr:alureg                                                      ; work         ;
+;             |flopr:areg|                           ; 32 (32)           ; 32 (32)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopr:areg                                                        ; work         ;
+;             |flopr:breg|                           ; 32 (32)           ; 32 (32)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopr:breg                                                        ; work         ;
+;             |flopr:datareg|                        ; 0 (0)             ; 32 (32)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopr:datareg                                                     ; work         ;
+;             |mux2:adrmux|                          ; 32 (32)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:adrmux                                                       ; work         ;
+;             |mux2:regdstmux|                       ; 5 (5)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:regdstmux                                                    ; work         ;
+;             |mux2:srcamux|                         ; 32 (32)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:srcamux                                                      ; work         ;
+;             |mux2:wdmux|                           ; 32 (32)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:wdmux                                                        ; work         ;
+;             |mux3:pcmux|                           ; 6 (6)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux3:pcmux                                                        ; work         ;
+;             |mux4:srcbmux|                         ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux4:srcbmux                                                      ; work         ;
+;             |regfile_dbg:rf|                       ; 52 (52)           ; 1095 (1095)  ; 2048        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf                                                    ; work         ;
+;                |altsyncram:rf_rtl_0|               ; 0 (0)             ; 0 (0)        ; 1024        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|altsyncram:rf_rtl_0                                ; work         ;
+;                   |altsyncram_37i1:auto_generated| ; 0 (0)             ; 0 (0)        ; 1024        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|altsyncram:rf_rtl_0|altsyncram_37i1:auto_generated ; work         ;
+;                |altsyncram:rf_rtl_1|               ; 0 (0)             ; 0 (0)        ; 1024        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|altsyncram:rf_rtl_1                                ; work         ;
+;                   |altsyncram_37i1:auto_generated| ; 0 (0)             ; 0 (0)        ; 1024        ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|altsyncram:rf_rtl_1|altsyncram_37i1:auto_generated ; work         ;
+;          |maindec:md|                              ; 30 (30)           ; 4 (4)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|cpu_board:board|mips_dbg:cpu|maindec:md                                                                        ; work         ;
+;    |hex7seg:h0|                                    ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|hex7seg:h0                                                                                                     ; work         ;
+;    |hex7seg:h1|                                    ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|hex7seg:h1                                                                                                     ; work         ;
+;    |hex7seg:h2|                                    ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|hex7seg:h2                                                                                                     ; work         ;
+;    |hex7seg:h3|                                    ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|hex7seg:h3                                                                                                     ; work         ;
+;    |hex7seg:h4|                                    ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|hex7seg:h4                                                                                                     ; work         ;
+;    |hex7seg:h5|                                    ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|hex7seg:h5                                                                                                     ; work         ;
+;    |hex7seg:h6|                                    ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|hex7seg:h6                                                                                                     ; work         ;
+;    |hex7seg:h7|                                    ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_cyclone_ii|hex7seg:h7                                                                                                     ; work         ;
++----------------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------------------------------------------------------------------------------------------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis RAM Summary                                                                                                                                                                                              ;
++---------------------------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+------+
+; Name                                                                                                                      ; Type ; Mode             ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Size ; MIF  ;
++---------------------------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+------+
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|altsyncram:rf_rtl_0|altsyncram_37i1:auto_generated|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 32           ; 32           ; 32           ; 32           ; 1024 ; None ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|altsyncram:rf_rtl_1|altsyncram_37i1:auto_generated|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 32           ; 32           ; 32           ; 32           ; 1024 ; None ;
++---------------------------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                                                                                                            ;
++---------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------+
+; Register name                                                                   ; Reason for Removal                                                                          ;
++---------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------+
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~0             ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~0             ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[2]  ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenr:instrreg|q[16]             ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[4]  ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenr:instrreg|q[17]             ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[6]  ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenr:instrreg|q[18]             ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[8]  ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenr:instrreg|q[19]             ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[10] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenr:instrreg|q[20]             ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[2]  ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenr:instrreg|q[21]             ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[4]  ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenr:instrreg|q[22]             ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[6]  ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenr:instrreg|q[23]             ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[8]  ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenr:instrreg|q[24]             ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[10] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenr:instrreg|q[25]             ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~32            ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~32            ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[42] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[42] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[0]  ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[0]  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[1]  ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[1]  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[3]  ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[3]  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[5]  ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[5]  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[7]  ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[7]  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[9]  ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[9]  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~31            ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~31            ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[41] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[41] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~30            ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~30            ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[40] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[40] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~1             ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~1             ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[11] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[11] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~29            ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~29            ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[39] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[39] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~28            ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~28            ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[38] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[38] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~27            ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~27            ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[37] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[37] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~26            ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~26            ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[36] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[36] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~25            ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~25            ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[35] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[35] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~24            ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~24            ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[34] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[34] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~23            ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~23            ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[33] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[33] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~22            ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~22            ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[32] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[32] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~21            ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~21            ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[31] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[31] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~20            ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~20            ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[30] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[30] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~19            ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~19            ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[29] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[29] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~18            ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~18            ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[28] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[28] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~17            ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~17            ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[27] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[27] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~16            ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~16            ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[26] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[26] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~15            ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~15            ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[25] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[25] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~14            ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~14            ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[24] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[24] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~13            ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~13            ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[23] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[23] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~12            ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~12            ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[22] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[22] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~11            ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~11            ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[21] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[21] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~10            ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~10            ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[20] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[20] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~9             ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~9             ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[19] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[19] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~8             ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~8             ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[18] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[18] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~7             ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~7             ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[17] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[17] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~6             ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~6             ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[16] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[16] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~5             ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~5             ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[15] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[15] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~4             ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~4             ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[14] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[14] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~3             ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~3             ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[13] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[13] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux28~2             ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux60~2             ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[12] ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[12] ;
+; Total Number of Removed Registers = 81                                          ;                                                                                             ;
++---------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 3440  ;
+; Number of registers using Synchronous Clear  ; 102   ;
+; Number of registers using Synchronous Load   ; 90    ;
+; Number of registers using Asynchronous Clear ; 230   ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 3169  ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Registers Added for RAM Pass-Through Logic                                                                                                             ;
++---------------------------------------------------------------------------------+----------------------------------------------------------------------+
+; Register Name                                                                   ; RAM Name                                                             ;
++---------------------------------------------------------------------------------+----------------------------------------------------------------------+
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[0]  ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[1]  ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[2]  ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[3]  ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[4]  ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[5]  ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[6]  ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[7]  ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[8]  ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[9]  ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[10] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[11] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[12] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[13] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[14] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[15] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[16] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[17] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[18] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[19] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[20] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[21] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[22] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[23] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[24] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[25] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[26] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[27] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[28] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[29] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[30] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[31] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[32] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[33] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[34] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[35] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[36] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[37] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[38] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[39] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[40] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[41] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0_bypass[42] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[0]  ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[1]  ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[2]  ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[3]  ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[4]  ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[5]  ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[6]  ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[7]  ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[8]  ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[9]  ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[10] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[11] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[12] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[13] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[14] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[15] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[16] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[17] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[18] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[19] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[20] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[21] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[22] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[23] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[24] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[25] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[26] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[27] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[28] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[29] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[30] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[31] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[32] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[33] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[34] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[35] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[36] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[37] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[38] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[39] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[40] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[41] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1_bypass[42] ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1 ;
++---------------------------------------------------------------------------------+----------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                                     ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                           ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------------------------------------------------------+
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; Yes        ; |top_de2_cyclone_ii|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenr:pcreg|q[0]  ;
+; 3:1                ; 26 bits   ; 52 LEs        ; 52 LEs               ; 0 LEs                  ; Yes        ; |top_de2_cyclone_ii|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenr:pcreg|q[17] ;
+; 4:1                ; 32 bits   ; 64 LEs        ; 64 LEs               ; 0 LEs                  ; Yes        ; |top_de2_cyclone_ii|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopr:breg|q[22]    ;
+; 4:1                ; 32 bits   ; 64 LEs        ; 64 LEs               ; 0 LEs                  ; Yes        ; |top_de2_cyclone_ii|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopr:areg|q[29]    ;
+; 13:1               ; 2 bits    ; 16 LEs        ; 10 LEs               ; 6 LEs                  ; Yes        ; |top_de2_cyclone_ii|cpu_board:board|mips_dbg:cpu|maindec:md|state[0]                 ;
+; 13:1               ; 2 bits    ; 16 LEs        ; 12 LEs               ; 4 LEs                  ; Yes        ; |top_de2_cyclone_ii|cpu_board:board|mips_dbg:cpu|maindec:md|state[1]                 ;
+; 4:1                ; 31 bits   ; 62 LEs        ; 62 LEs               ; 0 LEs                  ; No         ; |top_de2_cyclone_ii|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|alu:alu|Mux12       ;
+; 6:1                ; 2 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |top_de2_cyclone_ii|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|alu:alu|bb[0]       ;
+; 6:1                ; 14 bits   ; 56 LEs        ; 56 LEs               ; 0 LEs                  ; No         ; |top_de2_cyclone_ii|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|alu:alu|bb[30]      ;
+; 8:1                ; 15 bits   ; 75 LEs        ; 60 LEs               ; 15 LEs                 ; No         ; |top_de2_cyclone_ii|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|alu:alu|bb[10]      ;
+; 40:1               ; 32 bits   ; 832 LEs       ; 832 LEs              ; 0 LEs                  ; No         ; |top_de2_cyclone_ii|cpu_board:board|Mux30                                            ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------+
+; Source assignments for cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|altsyncram:rf_rtl_0|altsyncram_37i1:auto_generated ;
++---------------------------------+--------------------+------+-------------------------------------------------------------------------+
+; Assignment                      ; Value              ; From ; To                                                                      ;
++---------------------------------+--------------------+------+-------------------------------------------------------------------------+
+; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                                                                       ;
++---------------------------------+--------------------+------+-------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------+
+; Source assignments for cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|altsyncram:rf_rtl_1|altsyncram_37i1:auto_generated ;
++---------------------------------+--------------------+------+-------------------------------------------------------------------------+
+; Assignment                      ; Value              ; From ; To                                                                      ;
++---------------------------------+--------------------+------+-------------------------------------------------------------------------+
+; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                                                                       ;
++---------------------------------+--------------------+------+-------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: Top-level Entity: |top_de2_cyclone_ii ;
++----------------+-------------+-----------------------------------------------------+
+; Parameter Name ; Value       ; Type                                                ;
++----------------+-------------+-----------------------------------------------------+
+; DIV            ; 23          ; Signed Integer                                      ;
+; DB             ; 19          ; Signed Integer                                      ;
+; MEMFILE        ; memfile.dat ; String                                              ;
++----------------+-------------+-----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board ;
++----------------+-------------+-------------------------------+
+; Parameter Name ; Value       ; Type                          ;
++----------------+-------------+-------------------------------+
+; DIV            ; 23          ; Signed Integer                ;
+; DB             ; 19          ; Signed Integer                ;
+; MEMFILE        ; memfile.dat ; String                        ;
++----------------+-------------+-------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|debounce:dbr ;
++----------------+-------+--------------------------------------------------+
+; Parameter Name ; Value ; Type                                             ;
++----------------+-------+--------------------------------------------------+
+; N              ; 19    ; Signed Integer                                   ;
++----------------+-------+--------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|debounce:dbs ;
++----------------+-------+--------------------------------------------------+
+; Parameter Name ; Value ; Type                                             ;
++----------------+-------+--------------------------------------------------+
+; N              ; 19    ; Signed Integer                                   ;
++----------------+-------+--------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|maindec:md ;
++----------------+--------+------------------------------------------------------------+
+; Parameter Name ; Value  ; Type                                                       ;
++----------------+--------+------------------------------------------------------------+
+; FETCH          ; 0000   ; Unsigned Binary                                            ;
+; DECODE         ; 0001   ; Unsigned Binary                                            ;
+; MEMADR         ; 0010   ; Unsigned Binary                                            ;
+; MEMRD          ; 0011   ; Unsigned Binary                                            ;
+; MEMWB          ; 0100   ; Unsigned Binary                                            ;
+; MEMWR          ; 0101   ; Unsigned Binary                                            ;
+; RTYPEEX        ; 0110   ; Unsigned Binary                                            ;
+; RTYPEWB        ; 0111   ; Unsigned Binary                                            ;
+; BEQEX          ; 1000   ; Unsigned Binary                                            ;
+; ADDIEX         ; 1001   ; Unsigned Binary                                            ;
+; ADDIWB         ; 1010   ; Unsigned Binary                                            ;
+; JEX            ; 1011   ; Unsigned Binary                                            ;
+; BNEEX          ; 1100   ; Unsigned Binary                                            ;
+; LW             ; 100011 ; Unsigned Binary                                            ;
+; SW             ; 101011 ; Unsigned Binary                                            ;
+; RTYPE          ; 000000 ; Unsigned Binary                                            ;
+; BEQ            ; 000100 ; Unsigned Binary                                            ;
+; ADDI           ; 001000 ; Unsigned Binary                                            ;
+; J              ; 000010 ; Unsigned Binary                                            ;
+; BNE            ; 000101 ; Unsigned Binary                                            ;
++----------------+--------+------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenr:pcreg ;
++----------------+-------+--------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                           ;
++----------------+-------+--------------------------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                                                 ;
++----------------+-------+--------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:adrmux ;
++----------------+-------+------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                         ;
++----------------+-------+------------------------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                                               ;
++----------------+-------+------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenr:instrreg ;
++----------------+-------+-----------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                              ;
++----------------+-------+-----------------------------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                                                    ;
++----------------+-------+-----------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopr:datareg ;
++----------------+-------+--------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                           ;
++----------------+-------+--------------------------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                                                 ;
++----------------+-------+--------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:regdstmux ;
++----------------+-------+---------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                            ;
++----------------+-------+---------------------------------------------------------------------------------+
+; WIDTH          ; 5     ; Signed Integer                                                                  ;
++----------------+-------+---------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:wdmux ;
++----------------+-------+-----------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                        ;
++----------------+-------+-----------------------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                                              ;
++----------------+-------+-----------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopr:areg ;
++----------------+-------+-----------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                        ;
++----------------+-------+-----------------------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                                              ;
++----------------+-------+-----------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopr:breg ;
++----------------+-------+-----------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                        ;
++----------------+-------+-----------------------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                                              ;
++----------------+-------+-----------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:srcamux ;
++----------------+-------+-------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                          ;
++----------------+-------+-------------------------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                                                ;
++----------------+-------+-------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux4:srcbmux ;
++----------------+-------+-------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                          ;
++----------------+-------+-------------------------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                                                ;
++----------------+-------+-------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopr:alureg ;
++----------------+-------+-------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                          ;
++----------------+-------+-------------------------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                                                ;
++----------------+-------+-------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux3:pcmux ;
++----------------+-------+-----------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                        ;
++----------------+-------+-----------------------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                                              ;
++----------------+-------+-----------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|mem_dbg:memory ;
++----------------+-------------+----------------------------------------------+
+; Parameter Name ; Value       ; Type                                         ;
++----------------+-------------+----------------------------------------------+
+; MEMFILE        ; memfile.dat ; String                                       ;
++----------------+-------------+----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|altsyncram:rf_rtl_0 ;
++------------------------------------+----------------------+----------------------------------------------------------------------+
+; Parameter Name                     ; Value                ; Type                                                                 ;
++------------------------------------+----------------------+----------------------------------------------------------------------+
+; BYTE_SIZE_BLOCK                    ; 8                    ; Untyped                                                              ;
+; AUTO_CARRY_CHAINS                  ; ON                   ; AUTO_CARRY                                                           ;
+; IGNORE_CARRY_BUFFERS               ; OFF                  ; IGNORE_CARRY                                                         ;
+; AUTO_CASCADE_CHAINS                ; ON                   ; AUTO_CASCADE                                                         ;
+; IGNORE_CASCADE_BUFFERS             ; OFF                  ; IGNORE_CASCADE                                                       ;
+; WIDTH_BYTEENA                      ; 1                    ; Untyped                                                              ;
+; OPERATION_MODE                     ; DUAL_PORT            ; Untyped                                                              ;
+; WIDTH_A                            ; 32                   ; Untyped                                                              ;
+; WIDTHAD_A                          ; 5                    ; Untyped                                                              ;
+; NUMWORDS_A                         ; 32                   ; Untyped                                                              ;
+; OUTDATA_REG_A                      ; UNREGISTERED         ; Untyped                                                              ;
+; ADDRESS_ACLR_A                     ; NONE                 ; Untyped                                                              ;
+; OUTDATA_ACLR_A                     ; NONE                 ; Untyped                                                              ;
+; WRCONTROL_ACLR_A                   ; NONE                 ; Untyped                                                              ;
+; INDATA_ACLR_A                      ; NONE                 ; Untyped                                                              ;
+; BYTEENA_ACLR_A                     ; NONE                 ; Untyped                                                              ;
+; WIDTH_B                            ; 32                   ; Untyped                                                              ;
+; WIDTHAD_B                          ; 5                    ; Untyped                                                              ;
+; NUMWORDS_B                         ; 32                   ; Untyped                                                              ;
+; INDATA_REG_B                       ; CLOCK1               ; Untyped                                                              ;
+; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1               ; Untyped                                                              ;
+; RDCONTROL_REG_B                    ; CLOCK1               ; Untyped                                                              ;
+; ADDRESS_REG_B                      ; CLOCK0               ; Untyped                                                              ;
+; OUTDATA_REG_B                      ; UNREGISTERED         ; Untyped                                                              ;
+; BYTEENA_REG_B                      ; CLOCK1               ; Untyped                                                              ;
+; INDATA_ACLR_B                      ; NONE                 ; Untyped                                                              ;
+; WRCONTROL_ACLR_B                   ; NONE                 ; Untyped                                                              ;
+; ADDRESS_ACLR_B                     ; NONE                 ; Untyped                                                              ;
+; OUTDATA_ACLR_B                     ; NONE                 ; Untyped                                                              ;
+; RDCONTROL_ACLR_B                   ; NONE                 ; Untyped                                                              ;
+; BYTEENA_ACLR_B                     ; NONE                 ; Untyped                                                              ;
+; WIDTH_BYTEENA_A                    ; 1                    ; Untyped                                                              ;
+; WIDTH_BYTEENA_B                    ; 1                    ; Untyped                                                              ;
+; RAM_BLOCK_TYPE                     ; AUTO                 ; Untyped                                                              ;
+; BYTE_SIZE                          ; 8                    ; Untyped                                                              ;
+; READ_DURING_WRITE_MODE_MIXED_PORTS ; OLD_DATA             ; Untyped                                                              ;
+; READ_DURING_WRITE_MODE_PORT_A      ; NEW_DATA_NO_NBE_READ ; Untyped                                                              ;
+; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ ; Untyped                                                              ;
+; INIT_FILE                          ; UNUSED               ; Untyped                                                              ;
+; INIT_FILE_LAYOUT                   ; PORT_A               ; Untyped                                                              ;
+; MAXIMUM_DEPTH                      ; 0                    ; Untyped                                                              ;
+; CLOCK_ENABLE_INPUT_A               ; NORMAL               ; Untyped                                                              ;
+; CLOCK_ENABLE_INPUT_B               ; NORMAL               ; Untyped                                                              ;
+; CLOCK_ENABLE_OUTPUT_A              ; NORMAL               ; Untyped                                                              ;
+; CLOCK_ENABLE_OUTPUT_B              ; NORMAL               ; Untyped                                                              ;
+; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN      ; Untyped                                                              ;
+; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN      ; Untyped                                                              ;
+; ENABLE_ECC                         ; FALSE                ; Untyped                                                              ;
+; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                ; Untyped                                                              ;
+; WIDTH_ECCSTATUS                    ; 3                    ; Untyped                                                              ;
+; DEVICE_FAMILY                      ; Cyclone II           ; Untyped                                                              ;
+; CBXI_PARAMETER                     ; altsyncram_37i1      ; Untyped                                                              ;
++------------------------------------+----------------------+----------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|altsyncram:rf_rtl_1 ;
++------------------------------------+----------------------+----------------------------------------------------------------------+
+; Parameter Name                     ; Value                ; Type                                                                 ;
++------------------------------------+----------------------+----------------------------------------------------------------------+
+; BYTE_SIZE_BLOCK                    ; 8                    ; Untyped                                                              ;
+; AUTO_CARRY_CHAINS                  ; ON                   ; AUTO_CARRY                                                           ;
+; IGNORE_CARRY_BUFFERS               ; OFF                  ; IGNORE_CARRY                                                         ;
+; AUTO_CASCADE_CHAINS                ; ON                   ; AUTO_CASCADE                                                         ;
+; IGNORE_CASCADE_BUFFERS             ; OFF                  ; IGNORE_CASCADE                                                       ;
+; WIDTH_BYTEENA                      ; 1                    ; Untyped                                                              ;
+; OPERATION_MODE                     ; DUAL_PORT            ; Untyped                                                              ;
+; WIDTH_A                            ; 32                   ; Untyped                                                              ;
+; WIDTHAD_A                          ; 5                    ; Untyped                                                              ;
+; NUMWORDS_A                         ; 32                   ; Untyped                                                              ;
+; OUTDATA_REG_A                      ; UNREGISTERED         ; Untyped                                                              ;
+; ADDRESS_ACLR_A                     ; NONE                 ; Untyped                                                              ;
+; OUTDATA_ACLR_A                     ; NONE                 ; Untyped                                                              ;
+; WRCONTROL_ACLR_A                   ; NONE                 ; Untyped                                                              ;
+; INDATA_ACLR_A                      ; NONE                 ; Untyped                                                              ;
+; BYTEENA_ACLR_A                     ; NONE                 ; Untyped                                                              ;
+; WIDTH_B                            ; 32                   ; Untyped                                                              ;
+; WIDTHAD_B                          ; 5                    ; Untyped                                                              ;
+; NUMWORDS_B                         ; 32                   ; Untyped                                                              ;
+; INDATA_REG_B                       ; CLOCK1               ; Untyped                                                              ;
+; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1               ; Untyped                                                              ;
+; RDCONTROL_REG_B                    ; CLOCK1               ; Untyped                                                              ;
+; ADDRESS_REG_B                      ; CLOCK0               ; Untyped                                                              ;
+; OUTDATA_REG_B                      ; UNREGISTERED         ; Untyped                                                              ;
+; BYTEENA_REG_B                      ; CLOCK1               ; Untyped                                                              ;
+; INDATA_ACLR_B                      ; NONE                 ; Untyped                                                              ;
+; WRCONTROL_ACLR_B                   ; NONE                 ; Untyped                                                              ;
+; ADDRESS_ACLR_B                     ; NONE                 ; Untyped                                                              ;
+; OUTDATA_ACLR_B                     ; NONE                 ; Untyped                                                              ;
+; RDCONTROL_ACLR_B                   ; NONE                 ; Untyped                                                              ;
+; BYTEENA_ACLR_B                     ; NONE                 ; Untyped                                                              ;
+; WIDTH_BYTEENA_A                    ; 1                    ; Untyped                                                              ;
+; WIDTH_BYTEENA_B                    ; 1                    ; Untyped                                                              ;
+; RAM_BLOCK_TYPE                     ; AUTO                 ; Untyped                                                              ;
+; BYTE_SIZE                          ; 8                    ; Untyped                                                              ;
+; READ_DURING_WRITE_MODE_MIXED_PORTS ; OLD_DATA             ; Untyped                                                              ;
+; READ_DURING_WRITE_MODE_PORT_A      ; NEW_DATA_NO_NBE_READ ; Untyped                                                              ;
+; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ ; Untyped                                                              ;
+; INIT_FILE                          ; UNUSED               ; Untyped                                                              ;
+; INIT_FILE_LAYOUT                   ; PORT_A               ; Untyped                                                              ;
+; MAXIMUM_DEPTH                      ; 0                    ; Untyped                                                              ;
+; CLOCK_ENABLE_INPUT_A               ; NORMAL               ; Untyped                                                              ;
+; CLOCK_ENABLE_INPUT_B               ; NORMAL               ; Untyped                                                              ;
+; CLOCK_ENABLE_OUTPUT_A              ; NORMAL               ; Untyped                                                              ;
+; CLOCK_ENABLE_OUTPUT_B              ; NORMAL               ; Untyped                                                              ;
+; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN      ; Untyped                                                              ;
+; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN      ; Untyped                                                              ;
+; ENABLE_ECC                         ; FALSE                ; Untyped                                                              ;
+; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                ; Untyped                                                              ;
+; WIDTH_ECCSTATUS                    ; 3                    ; Untyped                                                              ;
+; DEVICE_FAMILY                      ; Cyclone II           ; Untyped                                                              ;
+; CBXI_PARAMETER                     ; altsyncram_37i1      ; Untyped                                                              ;
++------------------------------------+----------------------+----------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------------------------------+
+; altsyncram Parameter Settings by Entity Instance                                                                            ;
++-------------------------------------------+---------------------------------------------------------------------------------+
+; Name                                      ; Value                                                                           ;
++-------------------------------------------+---------------------------------------------------------------------------------+
+; Number of entity instances                ; 2                                                                               ;
+; Entity Instance                           ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|altsyncram:rf_rtl_0 ;
+;     -- OPERATION_MODE                     ; DUAL_PORT                                                                       ;
+;     -- WIDTH_A                            ; 32                                                                              ;
+;     -- NUMWORDS_A                         ; 32                                                                              ;
+;     -- OUTDATA_REG_A                      ; UNREGISTERED                                                                    ;
+;     -- WIDTH_B                            ; 32                                                                              ;
+;     -- NUMWORDS_B                         ; 32                                                                              ;
+;     -- ADDRESS_REG_B                      ; CLOCK0                                                                          ;
+;     -- OUTDATA_REG_B                      ; UNREGISTERED                                                                    ;
+;     -- RAM_BLOCK_TYPE                     ; AUTO                                                                            ;
+;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; OLD_DATA                                                                        ;
+; Entity Instance                           ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|altsyncram:rf_rtl_1 ;
+;     -- OPERATION_MODE                     ; DUAL_PORT                                                                       ;
+;     -- WIDTH_A                            ; 32                                                                              ;
+;     -- NUMWORDS_A                         ; 32                                                                              ;
+;     -- OUTDATA_REG_A                      ; UNREGISTERED                                                                    ;
+;     -- WIDTH_B                            ; 32                                                                              ;
+;     -- NUMWORDS_B                         ; 32                                                                              ;
+;     -- ADDRESS_REG_B                      ; CLOCK0                                                                          ;
+;     -- OUTDATA_REG_B                      ; UNREGISTERED                                                                    ;
+;     -- RAM_BLOCK_TYPE                     ; AUTO                                                                            ;
+;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; OLD_DATA                                                                        ;
++-------------------------------------------+---------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------+
+; Port Connectivity Checks: "cpu_board:board|mem_dbg:memory" ;
++-------------+-------+----------+---------------------------+
+; Port        ; Type  ; Severity ; Details                   ;
++-------------+-------+----------+---------------------------+
+; dbg_word[5] ; Input ; Info     ; Stuck at GND              ;
++-------------+-------+----------+---------------------------+
+
+
++-------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux3:pcmux" ;
++----------+-------+----------+-------------------------------------------------------+
+; Port     ; Type  ; Severity ; Details                                               ;
++----------+-------+----------+-------------------------------------------------------+
+; d2[1..0] ; Input ; Info     ; Stuck at GND                                          ;
++----------+-------+----------+-------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux4:srcbmux" ;
++-----------+-------+----------+--------------------------------------------------------+
+; Port      ; Type  ; Severity ; Details                                                ;
++-----------+-------+----------+--------------------------------------------------------+
+; d1[31..3] ; Input ; Info     ; Stuck at GND                                           ;
+; d1[1..0]  ; Input ; Info     ; Stuck at GND                                           ;
+; d1[2]     ; Input ; Info     ; Stuck at VCC                                           ;
++-----------+-------+----------+--------------------------------------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:05     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 32-bit Analysis & Synthesis
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+    Info: Processing started: Tue Dec 01 15:17:57 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off DE2_CycloneII_CPU -c DE2_CycloneII_CPU
+Warning (20028): Parallel compilation is not licensed and has been disabled
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab6/dsd_lab_multicycle_de2_cycloneii/src/flopr.v
+    Info (12023): Found entity 1: flopr
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab6/dsd_lab_multicycle_de2_cycloneii/src/flopenr.v
+    Info (12023): Found entity 1: flopenr
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab6/dsd_lab_multicycle_de2_cycloneii/src/mux2.v
+    Info (12023): Found entity 1: mux2
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab6/dsd_lab_multicycle_de2_cycloneii/src/mux3.v
+    Info (12023): Found entity 1: mux3
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab6/dsd_lab_multicycle_de2_cycloneii/src/mux4.v
+    Info (12023): Found entity 1: mux4
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab6/dsd_lab_multicycle_de2_cycloneii/src/sl2.v
+    Info (12023): Found entity 1: sl2
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab6/dsd_lab_multicycle_de2_cycloneii/src/signext.v
+    Info (12023): Found entity 1: signext
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab6/dsd_lab_multicycle_de2_cycloneii/src/alu.v
+    Info (12023): Found entity 1: alu
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab6/dsd_lab_multicycle_de2_cycloneii/src/aludec.v
+    Info (12023): Found entity 1: aludec
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab6/dsd_lab_multicycle_de2_cycloneii/src/maindec.v
+    Info (12023): Found entity 1: maindec
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab6/dsd_lab_multicycle_de2_cycloneii/fpga/top_de2_cyclone_ii.v
+    Info (12023): Found entity 1: top_de2_cyclone_ii
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab6/dsd_lab_multicycle_de2_cycloneii/fpga/cpu_board.v
+    Info (12023): Found entity 1: cpu_board
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab6/dsd_lab_multicycle_de2_cycloneii/fpga/mips_dbg.v
+    Info (12023): Found entity 1: mips_dbg
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab6/dsd_lab_multicycle_de2_cycloneii/fpga/datapath_dbg.v
+    Info (12023): Found entity 1: datapath_dbg
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab6/dsd_lab_multicycle_de2_cycloneii/fpga/regfile_dbg.v
+    Info (12023): Found entity 1: regfile_dbg
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab6/dsd_lab_multicycle_de2_cycloneii/fpga/mem_dbg.v
+    Info (12023): Found entity 1: mem_dbg
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab6/dsd_lab_multicycle_de2_cycloneii/fpga/debounce.v
+    Info (12023): Found entity 1: debounce
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab6/dsd_lab_multicycle_de2_cycloneii/fpga/hex7seg.v
+    Info (12023): Found entity 1: hex7seg
+Info (12127): Elaborating entity "top_de2_cyclone_ii" for the top level hierarchy
+Info (12128): Elaborating entity "cpu_board" for hierarchy "cpu_board:board"
+Info (12128): Elaborating entity "debounce" for hierarchy "cpu_board:board|debounce:dbr"
+Info (12128): Elaborating entity "mips_dbg" for hierarchy "cpu_board:board|mips_dbg:cpu"
+Info (12128): Elaborating entity "maindec" for hierarchy "cpu_board:board|mips_dbg:cpu|maindec:md"
+Info (12128): Elaborating entity "aludec" for hierarchy "cpu_board:board|mips_dbg:cpu|aludec:ad"
+Info (12128): Elaborating entity "datapath_dbg" for hierarchy "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp"
+Info (12128): Elaborating entity "flopenr" for hierarchy "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenr:pcreg"
+Info (12128): Elaborating entity "mux2" for hierarchy "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:adrmux"
+Info (12128): Elaborating entity "flopr" for hierarchy "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopr:datareg"
+Info (12128): Elaborating entity "mux2" for hierarchy "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:regdstmux"
+Info (12128): Elaborating entity "regfile_dbg" for hierarchy "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf"
+Info (12128): Elaborating entity "signext" for hierarchy "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|signext:se"
+Info (12128): Elaborating entity "sl2" for hierarchy "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|sl2:immsh"
+Info (12128): Elaborating entity "mux4" for hierarchy "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux4:srcbmux"
+Info (12128): Elaborating entity "alu" for hierarchy "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|alu:alu"
+Info (12128): Elaborating entity "mux3" for hierarchy "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux3:pcmux"
+Info (12128): Elaborating entity "mem_dbg" for hierarchy "cpu_board:board|mem_dbg:memory"
+Warning (10850): Verilog HDL warning at mem_dbg.v(12): number of words (14) in memory file does not match the number of elements in the address range [0:63]
+Info (12128): Elaborating entity "hex7seg" for hierarchy "hex7seg:h0"
+Warning (19016): Clock multiplexers are found and protected
+    Warning (19017): Found clock multiplexer cpu_board:board|cpu_clk
+Warning (276020): Inferred RAM node "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0" from synchronous design logic.  Pass-through logic has been added to match the read-during-write behavior of the original design.
+Warning (276020): Inferred RAM node "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1" from synchronous design logic.  Pass-through logic has been added to match the read-during-write behavior of the original design.
+Info (276014): Found 1 instances of uninferred RAM logic
+    Info (276007): RAM logic "cpu_board:board|mem_dbg:memory|RAM" is uninferred due to asynchronous read logic
+Warning (127007): Memory Initialization File or Hexadecimal (Intel-Format) File "D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab6/DSD_Lab_MultiCycle_DE2_CycloneII/quartus/DE2_CycloneII_CPU/db/DE2_CycloneII_CPU.ram0_mem_dbg_23bb6ba3.hdl.mif" contains "don't care" values -- overwriting them with 0s
+Info (19000): Inferred 2 megafunctions from design logic
+    Info (276029): Inferred altsyncram megafunction from the following design logic: "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_0" 
+        Info (286033): Parameter OPERATION_MODE set to DUAL_PORT
+        Info (286033): Parameter WIDTH_A set to 32
+        Info (286033): Parameter WIDTHAD_A set to 5
+        Info (286033): Parameter NUMWORDS_A set to 32
+        Info (286033): Parameter WIDTH_B set to 32
+        Info (286033): Parameter WIDTHAD_B set to 5
+        Info (286033): Parameter NUMWORDS_B set to 32
+        Info (286033): Parameter ADDRESS_ACLR_A set to NONE
+        Info (286033): Parameter OUTDATA_REG_B set to UNREGISTERED
+        Info (286033): Parameter ADDRESS_ACLR_B set to NONE
+        Info (286033): Parameter OUTDATA_ACLR_B set to NONE
+        Info (286033): Parameter ADDRESS_REG_B set to CLOCK0
+        Info (286033): Parameter INDATA_ACLR_A set to NONE
+        Info (286033): Parameter WRCONTROL_ACLR_A set to NONE
+        Info (286033): Parameter READ_DURING_WRITE_MODE_MIXED_PORTS set to OLD_DATA
+    Info (276029): Inferred altsyncram megafunction from the following design logic: "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|rf_rtl_1" 
+        Info (286033): Parameter OPERATION_MODE set to DUAL_PORT
+        Info (286033): Parameter WIDTH_A set to 32
+        Info (286033): Parameter WIDTHAD_A set to 5
+        Info (286033): Parameter NUMWORDS_A set to 32
+        Info (286033): Parameter WIDTH_B set to 32
+        Info (286033): Parameter WIDTHAD_B set to 5
+        Info (286033): Parameter NUMWORDS_B set to 32
+        Info (286033): Parameter ADDRESS_ACLR_A set to NONE
+        Info (286033): Parameter OUTDATA_REG_B set to UNREGISTERED
+        Info (286033): Parameter ADDRESS_ACLR_B set to NONE
+        Info (286033): Parameter OUTDATA_ACLR_B set to NONE
+        Info (286033): Parameter ADDRESS_REG_B set to CLOCK0
+        Info (286033): Parameter INDATA_ACLR_A set to NONE
+        Info (286033): Parameter WRCONTROL_ACLR_A set to NONE
+        Info (286033): Parameter READ_DURING_WRITE_MODE_MIXED_PORTS set to OLD_DATA
+Info (12130): Elaborated megafunction instantiation "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|altsyncram:rf_rtl_0"
+Info (12133): Instantiated megafunction "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|altsyncram:rf_rtl_0" with the following parameter:
+    Info (12134): Parameter "OPERATION_MODE" = "DUAL_PORT"
+    Info (12134): Parameter "WIDTH_A" = "32"
+    Info (12134): Parameter "WIDTHAD_A" = "5"
+    Info (12134): Parameter "NUMWORDS_A" = "32"
+    Info (12134): Parameter "WIDTH_B" = "32"
+    Info (12134): Parameter "WIDTHAD_B" = "5"
+    Info (12134): Parameter "NUMWORDS_B" = "32"
+    Info (12134): Parameter "ADDRESS_ACLR_A" = "NONE"
+    Info (12134): Parameter "OUTDATA_REG_B" = "UNREGISTERED"
+    Info (12134): Parameter "ADDRESS_ACLR_B" = "NONE"
+    Info (12134): Parameter "OUTDATA_ACLR_B" = "NONE"
+    Info (12134): Parameter "ADDRESS_REG_B" = "CLOCK0"
+    Info (12134): Parameter "INDATA_ACLR_A" = "NONE"
+    Info (12134): Parameter "WRCONTROL_ACLR_A" = "NONE"
+    Info (12134): Parameter "READ_DURING_WRITE_MODE_MIXED_PORTS" = "OLD_DATA"
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_37i1.tdf
+    Info (12023): Found entity 1: altsyncram_37i1
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "LEDR[4]" is stuck at GND
+    Warning (13410): Pin "LEDR[5]" is stuck at GND
+    Warning (13410): Pin "LEDR[6]" is stuck at GND
+    Warning (13410): Pin "LEDR[10]" is stuck at GND
+    Warning (13410): Pin "LEDR[11]" is stuck at GND
+    Warning (13410): Pin "LEDR[12]" is stuck at GND
+    Warning (13410): Pin "LEDR[13]" is stuck at GND
+    Warning (13410): Pin "LEDR[14]" is stuck at GND
+    Warning (13410): Pin "LEDR[15]" is stuck at GND
+    Warning (13410): Pin "LEDR[16]" is stuck at GND
+    Warning (13410): Pin "LEDR[17]" is stuck at GND
+Info (144001): Generated suppressed messages file D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab6/DSD_Lab_MultiCycle_DE2_CycloneII/quartus/DE2_CycloneII_CPU/output_files/DE2_CycloneII_CPU.map.smsg
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Warning (21074): Design contains 9 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "SW[8]"
+    Warning (15610): No output dependent on input pin "SW[10]"
+    Warning (15610): No output dependent on input pin "SW[11]"
+    Warning (15610): No output dependent on input pin "SW[12]"
+    Warning (15610): No output dependent on input pin "SW[13]"
+    Warning (15610): No output dependent on input pin "SW[14]"
+    Warning (15610): No output dependent on input pin "SW[15]"
+    Warning (15610): No output dependent on input pin "SW[16]"
+    Warning (15610): No output dependent on input pin "SW[17]"
+Info (21057): Implemented 7027 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 21 input pins
+    Info (21059): Implemented 74 output pins
+    Info (21061): Implemented 6868 logic cells
+    Info (21064): Implemented 64 RAM segments
+Info: Quartus II 32-bit Analysis & Synthesis was successful. 0 errors, 29 warnings
+    Info: Peak virtual memory: 391 megabytes
+    Info: Processing ended: Tue Dec 01 15:18:05 2026
+    Info: Elapsed time: 00:00:08
+    Info: Total CPU time (on all processors): 00:00:08
+
+
++------------------------------------------+
+; Analysis & Synthesis Suppressed Messages ;
++------------------------------------------+
+The suppressed messages can be found in D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab6/DSD_Lab_MultiCycle_DE2_CycloneII/quartus/DE2_CycloneII_CPU/output_files/DE2_CycloneII_CPU.map.smsg.
+
+

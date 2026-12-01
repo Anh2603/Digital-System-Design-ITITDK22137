@@ -1,0 +1,56 @@
+--------------------------------------------------------------------------------------
+Timing Analyzer Summary
+--------------------------------------------------------------------------------------
+
+Type           : Worst-case tsu
+Slack          : N/A
+Required Time  : None
+Actual Time    : 1.714 ns
+From           : SW[0]
+To             : latch4_ng_pre_behav:dut|q[0]
+From Clock     : --
+To Clock       : SW[4]
+Failed Paths   : 0
+
+Type           : Worst-case tco
+Slack          : N/A
+Required Time  : None
+Actual Time    : 8.555 ns
+From           : latch4_ng_pre_behav:dut|q[1]
+To             : HEX0[0]
+From Clock     : SW[4]
+To Clock       : --
+Failed Paths   : 0
+
+Type           : Worst-case tpd
+Slack          : N/A
+Required Time  : None
+Actual Time    : 11.238 ns
+From           : KEY[3]
+To             : HEX0[3]
+From Clock     : --
+To Clock       : --
+Failed Paths   : 0
+
+Type           : Worst-case th
+Slack          : N/A
+Required Time  : None
+Actual Time    : 0.553 ns
+From           : SW[3]
+To             : latch4_ng_pre_behav:dut|q[3]
+From Clock     : --
+To Clock       : SW[4]
+Failed Paths   : 0
+
+Type           : Total number of failed paths
+Slack          : 
+Required Time  : 
+Actual Time    : 
+From           : 
+To             : 
+From Clock     : 
+To Clock       : 
+Failed Paths   : 0
+
+--------------------------------------------------------------------------------------
+

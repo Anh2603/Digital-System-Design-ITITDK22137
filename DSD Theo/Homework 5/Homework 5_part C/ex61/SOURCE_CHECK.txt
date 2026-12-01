@@ -1,0 +1,22 @@
+Checker: pyslang 12.1.0
+Top: de2_top_ex61
+Syntax/elaboration errors: 0
+Pin assignments: 106 unique ports and physical locations
+Quartus 13.0 SP1: Not compiled in Quartus
+Hardware: Not tested on DE2
+
+source:267:5: warning: 'case' missing 'default' label [-Wcase-default]
+    case (state)
+    ^~~~
+source:280:5: warning: 'case' missing 'default' label [-Wcase-default]
+    case (state)
+    ^~~~
+source:353:13: warning: comparison of differently signed types ('reg[31:0]' and 'integer') [-Wsign-compare]
+    if (cnt == DIV - 1) begin cnt <= 0; slow <= ~slow; end
+        ~~~ ^~ ~~~~~~~
+source:398:5: warning: 'case' missing 'default' label [-Wcase-default]
+    case (state)
+    ^~~~
+source:411:5: warning: 'case' missing 'default' label [-Wcase-default]
+    case (state)
+    ^~~~

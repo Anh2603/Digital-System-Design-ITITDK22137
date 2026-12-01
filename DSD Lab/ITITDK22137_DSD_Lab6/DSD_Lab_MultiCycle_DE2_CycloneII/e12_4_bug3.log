@@ -1,0 +1,52 @@
+WARNING: ../src/mem.v:12: $readmemh(memfile.dat): Not enough words in the file for the requested range [0:63].
+WARNING: ../tb/tb_top.v:25: $readmemh(cpu_expected.tv): Not enough words in the file for the requested range [0:1023].
+WARNING: ../tb/tb_top.v:27: $readmemh(cpu_mem.tv): Not enough words in the file for the requested range [0:63].
+ERROR instr 3: pc=00000010 expected 0000000c
+ERROR pc 0000000c: reg write $3=00000006, expected kind 1 $4=00000001
+ERROR instr 4: pc=00000014 expected 00000010
+ERROR pc 00000010: 3 cycles, expected 4
+ERROR pc 00000010: 0 writes, expected 1
+ERROR instr 5: pc=0000001c expected 00000014
+ERROR pc 00000014: reg write $5=00000000, expected kind 0 $0=00000000
+ERROR pc 00000014: 4 cycles, expected 3
+ERROR pc 00000014: 1 writes, expected 0
+ERROR instr 6: pc=00000020 expected 0000001c
+ERROR pc 0000001c: reg write $6=00000003, expected kind 1 $5=00000000
+ERROR instr 7: pc=00000024 expected 00000020
+ERROR pc 00000020: reg write $5=00000001, expected kind 1 $6=00000003
+ERROR instr 8: pc=00000028 expected 00000024
+ERROR pc 00000024: 3 cycles, expected 4
+ERROR pc 00000024: 0 writes, expected 1
+ERROR instr 9: pc=00000024 expected 00000028
+ERROR pc 00000028: reg write $5=00000002, expected kind 0 $0=00000000
+ERROR pc 00000028: 4 cycles, expected 3
+ERROR pc 00000028: 1 writes, expected 0
+ERROR instr 10: pc=00000028 expected 00000024
+ERROR pc 00000024: 3 cycles, expected 4
+ERROR pc 00000024: 0 writes, expected 1
+ERROR instr 11: pc=00000024 expected 00000028
+ERROR pc 00000028: reg write $5=00000003, expected kind 0 $0=00000000
+ERROR pc 00000028: 4 cycles, expected 3
+ERROR pc 00000028: 1 writes, expected 0
+ERROR instr 12: pc=00000028 expected 00000024
+ERROR pc 00000024: 3 cycles, expected 4
+ERROR pc 00000024: 0 writes, expected 1
+ERROR instr 13: pc=00000024 expected 00000028
+ERROR pc 00000028: reg write $5=00000004, expected kind 0 $0=00000000
+ERROR pc 00000028: 4 cycles, expected 3
+ERROR pc 00000028: 1 writes, expected 0
+ERROR instr 14: pc=00000028 expected 0000002c
+ERROR pc 0000002c: 3 cycles, expected 4
+ERROR pc 0000002c: 0 writes, expected 1
+ERROR instr 15: pc=00000024 expected 00000030
+ERROR pc 00000030: reg write $5=00000005, expected kind 2 $84=00000007
+ERROR: $2 = 00000005, expected 00000007
+ERROR: $4 = xxxxxxxx, expected 00000001
+ERROR: $5 = 00000005, expected 00000003
+ERROR: mem[84] = xxxxxxxx, expected 00000007
+16 instructions, 58 cycles, CPI = 3.625
+FSM coverage: state visits S0..S12:
+ S0:17 S1:16 S2:0 S3:0 S4:0 S5:0 S6:0 S7:0 S8:0 S9:10 S10:10 S11:0 S12:6
+states covered 5/13, transitions covered 5/19
+43 errors -> FAIL
+../tb/tb_top.v:88: $finish called at 605 (1s)

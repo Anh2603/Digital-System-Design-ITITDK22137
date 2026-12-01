@@ -1,0 +1,9 @@
+obj_dir_*/
+obj_dir/
+build_*.log
+sim.log
+sim_seed*.log
+sim.vvp
+*.vcd
+*.fst
+coverage.dat

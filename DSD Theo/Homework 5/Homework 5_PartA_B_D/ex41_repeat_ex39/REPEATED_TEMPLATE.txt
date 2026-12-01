@@ -1,0 +1,3 @@
+Example 41 repeats Example 39 according to Homework 5.
+The original ZIP has no separate Example 41 folder. This copy is included only to provide numbering 1 through 61.
+The design module names and original tests are retained; the banner and RESULT identify this numbered copy.
