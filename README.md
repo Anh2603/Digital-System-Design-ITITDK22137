@@ -15,7 +15,7 @@ Course portfolio containing laboratory projects, testbenches, reports, simulatio
 | Lab 5 | [Single-cycle processor projects and report](Labs/Lab5/) |
 | Lab 6 | [Multicycle processor projects and report](Labs/Lab6/) |
 
-Lab 7 and Lab 8 were not present in the supplied local course directory when this portfolio was assembled. The internal `lab8` directory under Lab 5 belongs to the supplied Lab 5 processor project; it is not a separate Lab 8 submission.
+Lab 7 and Lab 8 are being done in the next few days
 
 ## Theory homework
 
