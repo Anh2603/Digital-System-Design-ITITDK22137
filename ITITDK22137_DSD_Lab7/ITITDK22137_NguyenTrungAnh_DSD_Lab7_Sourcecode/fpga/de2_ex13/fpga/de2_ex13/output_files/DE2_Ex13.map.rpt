@@ -1,0 +1,1297 @@
+Analysis & Synthesis report for DE2_Ex13
+Wed Dec 02 03:05:29 2026
+Quartus II 32-bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Registers Removed During Synthesis
+  9. Removed Registers Triggering Further Register Optimizations
+ 10. General Register Statistics
+ 11. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 12. Parameter Settings for User Entity Instance: cpu_board:board
+ 13. Parameter Settings for User Entity Instance: cpu_board:board|debounce:dbr
+ 14. Parameter Settings for User Entity Instance: cpu_board:board|debounce:dbs
+ 15. Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|controller:c|floprc:regE
+ 16. Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|controller:c|flopr:regM
+ 17. Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|controller:c|flopr:regW
+ 18. Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:pcbrmux
+ 19. Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:pcmux
+ 20. Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenr:pcreg
+ 21. Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenrc:regD
+ 22. Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:fadmux
+ 23. Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:fbdmux
+ 24. Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|floprc:regE
+ 25. Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux3:faemux
+ 26. Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux3:fbemux
+ 27. Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:srcbmux
+ 28. Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:wrmux
+ 29. Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopr:regM
+ 30. Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopr:regW
+ 31. Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:resmux
+ 32. Parameter Settings for User Entity Instance: cpu_board:board|imem:imem
+ 33. Port Connectivity Checks: "hex7seg:h5"
+ 34. Port Connectivity Checks: "cpu_board:board|dmem_dbg:dmem"
+ 35. Port Connectivity Checks: "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|alu:alu"
+ 36. Port Connectivity Checks: "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|adder:pcadd"
+ 37. Port Connectivity Checks: "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:pcmux"
+ 38. Elapsed Time Per Partition
+ 39. Analysis & Synthesis Messages
+ 40. Analysis & Synthesis Suppressed Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++--------------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                         ;
++------------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Wed Dec 02 03:05:29 2026           ;
+; Quartus II 32-bit Version          ; 13.0.1 Build 232 06/12/2013 SP 1 SJ Web Edition ;
+; Revision Name                      ; DE2_Ex13                                        ;
+; Top-level Entity Name              ; top_de2_ex13                                    ;
+; Family                             ; Cyclone II                                      ;
+; Total logic elements               ; 6,250                                           ;
+;     Total combinational functions  ; 3,711                                           ;
+;     Dedicated logic registers      ; 2,940                                           ;
+; Total registers                    ; 2940                                            ;
+; Total pins                         ; 95                                              ;
+; Total virtual pins                 ; 0                                               ;
+; Total memory bits                  ; 0                                               ;
+; Embedded Multiplier 9-bit elements ; 0                                               ;
+; Total PLLs                         ; 0                                               ;
++------------------------------------+-------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                        ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                     ; Setting            ; Default Value      ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                     ; EP2C35F672C6       ;                    ;
+; Top-level entity name                                                      ; top_de2_ex13       ; DE2_Ex13           ;
+; Family name                                                                ; Cyclone II         ; Cyclone IV GX      ;
+; Use smart compilation                                                      ; Off                ; Off                ;
+; Enable parallel Assembler and TimeQuest Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                                ; Off                ; Off                ;
+; Restructure Multiplexers                                                   ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                                        ; Off                ; Off                ;
+; Preserve fewer node names                                                  ; On                 ; On                 ;
+; Disable OpenCore Plus hardware evaluation                                  ; Off                ; Off                ;
+; Verilog Version                                                            ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                               ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                   ; Auto               ; Auto               ;
+; Safe State Machine                                                         ; Off                ; Off                ;
+; Extract Verilog State Machines                                             ; On                 ; On                 ;
+; Extract VHDL State Machines                                                ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                          ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                 ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                             ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                    ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                  ; On                 ; On                 ;
+; Parallel Synthesis                                                         ; On                 ; On                 ;
+; DSP Block Balancing                                                        ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                         ; On                 ; On                 ;
+; Power-Up Don't Care                                                        ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                               ; Off                ; Off                ;
+; Remove Duplicate Registers                                                 ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                       ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                     ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                      ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                  ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                       ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                        ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                             ; Off                ; Off                ;
+; Optimization Technique                                                     ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                         ; 70                 ; 70                 ;
+; Auto Carry Chains                                                          ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                       ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                      ; Off                ; Off                ;
+; Auto ROM Replacement                                                       ; On                 ; On                 ;
+; Auto RAM Replacement                                                       ; On                 ; On                 ;
+; Auto Shift Register Replacement                                            ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                            ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                              ; On                 ; On                 ;
+; Strict RAM Replacement                                                     ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                          ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                     ; Off                ; Off                ;
+; Auto RAM to Logic Cell Conversion                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                      ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                         ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                         ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                              ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                        ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                          ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                    ; Off                ; Off                ;
+; Report Parameter Settings                                                  ; On                 ; On                 ;
+; Report Source Assignments                                                  ; On                 ; On                 ;
+; Report Connectivity Checks                                                 ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                         ; Off                ; Off                ;
+; Synchronization Register Chain Length                                      ; 2                  ; 2                  ;
+; PowerPlay Power Optimization                                               ; Normal compilation ; Normal compilation ;
+; HDL message level                                                          ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                            ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                   ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                         ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                  ; 100                ; 100                ;
+; Clock MUX Protection                                                       ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                ; Off                ; Off                ;
+; Block Design Naming                                                        ; Auto               ; Auto               ;
+; SDC constraint protection                                                  ; Off                ; Off                ;
+; Synthesis Effort                                                           ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal               ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                       ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                         ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                     ; On                 ; On                 ;
+; Synthesis Seed                                                             ; 1                  ; 1                  ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+
+
+Parallel compilation was disabled, but you have multiple processors available. Enable parallel compilation to reduce compilation time.
++-------------------------------------+
+; Parallel Compilation                ;
++----------------------------+--------+
+; Processors                 ; Number ;
++----------------------------+--------+
+; Number detected on machine ; 16     ;
+; Maximum allowed            ; 1      ;
++----------------------------+--------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                                                                       ;
++----------------------------------+-----------------+------------------------+--------------------------------------------------------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type              ; File Name with Absolute Path                                                                                                         ; Library ;
++----------------------------------+-----------------+------------------------+--------------------------------------------------------------------------------------------------------------------------------------+---------+
+; top_de2_ex13.v                   ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab7/ITITDK22137_NguyenTrungAnh_DSD_Lab7_Sourcecode/fpga/de2_ex13/fpga/de2_ex13/top_de2_ex13.v ;         ;
+; ../cpu_board.v                   ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab7/ITITDK22137_NguyenTrungAnh_DSD_Lab7_Sourcecode/fpga/de2_ex13/fpga/cpu_board.v             ;         ;
+; ../mips_dbg.v                    ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab7/ITITDK22137_NguyenTrungAnh_DSD_Lab7_Sourcecode/fpga/de2_ex13/fpga/mips_dbg.v              ;         ;
+; ../datapath_dbg.v                ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab7/ITITDK22137_NguyenTrungAnh_DSD_Lab7_Sourcecode/fpga/de2_ex13/fpga/datapath_dbg.v          ;         ;
+; ../regfile_dbg.v                 ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab7/ITITDK22137_NguyenTrungAnh_DSD_Lab7_Sourcecode/fpga/de2_ex13/fpga/regfile_dbg.v           ;         ;
+; ../dmem_dbg.v                    ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab7/ITITDK22137_NguyenTrungAnh_DSD_Lab7_Sourcecode/fpga/de2_ex13/fpga/dmem_dbg.v              ;         ;
+; ../debounce.v                    ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab7/ITITDK22137_NguyenTrungAnh_DSD_Lab7_Sourcecode/fpga/de2_ex13/fpga/debounce.v              ;         ;
+; ../hex7seg.v                     ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab7/ITITDK22137_NguyenTrungAnh_DSD_Lab7_Sourcecode/fpga/de2_ex13/fpga/hex7seg.v               ;         ;
+; ../../src/controller.v           ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab7/ITITDK22137_NguyenTrungAnh_DSD_Lab7_Sourcecode/fpga/de2_ex13/src/controller.v             ;         ;
+; ../../src/hazard.v               ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab7/ITITDK22137_NguyenTrungAnh_DSD_Lab7_Sourcecode/fpga/de2_ex13/src/hazard.v                 ;         ;
+; ../../src/maindec.v              ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab7/ITITDK22137_NguyenTrungAnh_DSD_Lab7_Sourcecode/fpga/de2_ex13/src/maindec.v                ;         ;
+; ../../src/aludec.v               ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab7/ITITDK22137_NguyenTrungAnh_DSD_Lab7_Sourcecode/fpga/de2_ex13/src/aludec.v                 ;         ;
+; ../../src/alu.v                  ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab7/ITITDK22137_NguyenTrungAnh_DSD_Lab7_Sourcecode/fpga/de2_ex13/src/alu.v                    ;         ;
+; ../../src/imem.v                 ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab7/ITITDK22137_NguyenTrungAnh_DSD_Lab7_Sourcecode/fpga/de2_ex13/src/imem.v                   ;         ;
+; ../../src/flopr.v                ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab7/ITITDK22137_NguyenTrungAnh_DSD_Lab7_Sourcecode/fpga/de2_ex13/src/flopr.v                  ;         ;
+; ../../src/flopenr.v              ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab7/ITITDK22137_NguyenTrungAnh_DSD_Lab7_Sourcecode/fpga/de2_ex13/src/flopenr.v                ;         ;
+; ../../src/floprc.v               ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab7/ITITDK22137_NguyenTrungAnh_DSD_Lab7_Sourcecode/fpga/de2_ex13/src/floprc.v                 ;         ;
+; ../../src/flopenrc.v             ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab7/ITITDK22137_NguyenTrungAnh_DSD_Lab7_Sourcecode/fpga/de2_ex13/src/flopenrc.v               ;         ;
+; ../../src/mux2.v                 ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab7/ITITDK22137_NguyenTrungAnh_DSD_Lab7_Sourcecode/fpga/de2_ex13/src/mux2.v                   ;         ;
+; ../../src/mux3.v                 ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab7/ITITDK22137_NguyenTrungAnh_DSD_Lab7_Sourcecode/fpga/de2_ex13/src/mux3.v                   ;         ;
+; ../../src/adder.v                ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab7/ITITDK22137_NguyenTrungAnh_DSD_Lab7_Sourcecode/fpga/de2_ex13/src/adder.v                  ;         ;
+; ../../src/sl2.v                  ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab7/ITITDK22137_NguyenTrungAnh_DSD_Lab7_Sourcecode/fpga/de2_ex13/src/sl2.v                    ;         ;
+; ../../src/signext.v              ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab7/ITITDK22137_NguyenTrungAnh_DSD_Lab7_Sourcecode/fpga/de2_ex13/src/signext.v                ;         ;
+; ../../src/eqcmp.v                ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab7/ITITDK22137_NguyenTrungAnh_DSD_Lab7_Sourcecode/fpga/de2_ex13/src/eqcmp.v                  ;         ;
++----------------------------------+-----------------+------------------------+--------------------------------------------------------------------------------------------------------------------------------------+---------+
+
+
++-----------------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                           ;
++---------------------------------------------+-------------------------+
+; Resource                                    ; Usage                   ;
++---------------------------------------------+-------------------------+
+; Estimated Total logic elements              ; 6,250                   ;
+;                                             ;                         ;
+; Total combinational functions               ; 3711                    ;
+; Logic element usage by number of LUT inputs ;                         ;
+;     -- 4 input functions                    ; 3028                    ;
+;     -- 3 input functions                    ; 362                     ;
+;     -- <=2 input functions                  ; 321                     ;
+;                                             ;                         ;
+; Logic elements by mode                      ;                         ;
+;     -- normal mode                          ; 3533                    ;
+;     -- arithmetic mode                      ; 178                     ;
+;                                             ;                         ;
+; Total registers                             ; 2940                    ;
+;     -- Dedicated logic registers            ; 2940                    ;
+;     -- I/O registers                        ; 0                       ;
+;                                             ;                         ;
+; I/O pins                                    ; 95                      ;
+; Embedded Multiplier 9-bit elements          ; 0                       ;
+; Maximum fan-out node                        ; cpu_board:board|cpu_clk ;
+; Maximum fan-out                             ; 2873                    ;
+; Total fan-out                               ; 22902                   ;
+; Average fan-out                             ; 3.39                    ;
++---------------------------------------------+-------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                 ;
++------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+---------------------------------------------------------------------------+--------------+
+; Compilation Hierarchy Node   ; LC Combinationals ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                                       ; Library Name ;
++------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+---------------------------------------------------------------------------+--------------+
+; |top_de2_ex13                ; 3711 (1130)       ; 2940 (0)     ; 0           ; 0            ; 0       ; 0         ; 95   ; 0            ; |top_de2_ex13                                                             ; work         ;
+;    |cpu_board:board|         ; 2537 (80)         ; 2940 (57)    ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|cpu_board:board                                             ; work         ;
+;       |debounce:dbr|         ; 28 (28)           ; 22 (22)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|cpu_board:board|debounce:dbr                                ; work         ;
+;       |debounce:dbs|         ; 28 (28)           ; 22 (22)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|cpu_board:board|debounce:dbs                                ; work         ;
+;       |dmem_dbg:dmem|        ; 1416 (1416)       ; 2048 (2048)  ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|cpu_board:board|dmem_dbg:dmem                               ; work         ;
+;       |imem:imem|            ; 18 (18)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|cpu_board:board|imem:imem                                   ; work         ;
+;       |mips_dbg:cpu|         ; 967 (0)           ; 791 (0)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu                                ; work         ;
+;          |controller:c|      ; 27 (11)           ; 13 (0)       ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|controller:c                   ; work         ;
+;             |aludec:ad|      ; 4 (4)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|controller:c|aludec:ad         ; work         ;
+;             |flopr:regM|     ; 0 (0)             ; 3 (3)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|controller:c|flopr:regM        ; work         ;
+;             |flopr:regW|     ; 0 (0)             ; 2 (2)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|controller:c|flopr:regW        ; work         ;
+;             |floprc:regE|    ; 5 (5)             ; 8 (8)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|controller:c|floprc:regE       ; work         ;
+;             |maindec:md|     ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|controller:c|maindec:md        ; work         ;
+;          |datapath_dbg:dp|   ; 908 (0)           ; 778 (0)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp                ; work         ;
+;             |adder:pcadd|    ; 30 (30)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|adder:pcadd    ; work         ;
+;             |adder:pcbradd|  ; 34 (34)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|adder:pcbradd  ; work         ;
+;             |alu:alu|        ; 130 (130)         ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|alu:alu        ; work         ;
+;             |eqcmp:comp|     ; 32 (32)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|eqcmp:comp     ; work         ;
+;             |flopenr:pcreg|  ; 26 (26)           ; 31 (31)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenr:pcreg  ; work         ;
+;             |flopenrc:regD|  ; 63 (63)           ; 51 (51)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenrc:regD  ; work         ;
+;             |flopr:regM|     ; 32 (32)           ; 68 (68)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopr:regM     ; work         ;
+;             |flopr:regW|     ; 0 (0)             ; 68 (68)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopr:regW     ; work         ;
+;             |floprc:regE|    ; 80 (80)           ; 80 (80)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|floprc:regE    ; work         ;
+;             |mux2:fadmux|    ; 32 (32)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:fadmux    ; work         ;
+;             |mux2:pcmux|     ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:pcmux     ; work         ;
+;             |mux2:resmux|    ; 32 (32)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:resmux    ; work         ;
+;             |mux2:wrmux|     ; 4 (4)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:wrmux     ; work         ;
+;             |mux3:faemux|    ; 64 (64)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux3:faemux    ; work         ;
+;             |mux3:fbemux|    ; 65 (65)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux3:fbemux    ; work         ;
+;             |regfile_dbg:rf| ; 283 (283)         ; 480 (480)    ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf ; work         ;
+;          |hazard:h|          ; 32 (32)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|hazard:h                       ; work         ;
+;    |hex7seg:h0|              ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|hex7seg:h0                                                  ; work         ;
+;    |hex7seg:h1|              ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|hex7seg:h1                                                  ; work         ;
+;    |hex7seg:h2|              ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|hex7seg:h2                                                  ; work         ;
+;    |hex7seg:h3|              ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|hex7seg:h3                                                  ; work         ;
+;    |hex7seg:h4|              ; 9 (9)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|hex7seg:h4                                                  ; work         ;
+;    |hex7seg:h5|              ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2_ex13|hex7seg:h5                                                  ; work         ;
++------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+---------------------------------------------------------------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                                                                                               ;
++-----------------------------------------------------------------------------------+------------------------------------------------------------------------------+
+; Register name                                                                     ; Reason for Removal                                                           ;
++-----------------------------------------------------------------------------------+------------------------------------------------------------------------------+
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|floprc:regE|q[16..31,36]             ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|floprc:regE|q[15]   ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|floprc:regE|q[35]                    ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|floprc:regE|q[14]   ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|floprc:regE|q[34]                    ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|floprc:regE|q[13]   ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|floprc:regE|q[33]                    ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|floprc:regE|q[12]   ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|floprc:regE|q[32]                    ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|floprc:regE|q[11]   ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenrc:regD|q[1]                   ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenrc:regD|q[0]  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenr:pcreg|q[1]                   ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenr:pcreg|q[0]  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenrc:regD|q[51,52,56,57,62]      ; Stuck at GND due to stuck port data_in                                       ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|floprc:regE|q[40,41,45,46]           ; Stuck at GND due to stuck port data_in                                       ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenrc:regD|q[63]                  ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenrc:regD|q[58] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenrc:regD|q[45]                  ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenrc:regD|q[37] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenrc:regD|q[40..42,46,47]        ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenrc:regD|q[39] ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|floprc:regE|q[7..10,14]              ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|floprc:regE|q[15]   ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|floprc:regE|q[5]                     ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|floprc:regE|q[13]   ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopr:regM|q[3]                      ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopr:regM|q[4]     ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopr:regW|q[3]                      ; Merged with cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopr:regW|q[4]     ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[16].data[0]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[17].data[0]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[18].data[0]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[19].data[0]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[20].data[0]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[21].data[0]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[22].data[0]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[23].data[0]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[8].data[0]   ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[9].data[0]   ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[10].data[0]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[11].data[0]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[12].data[0]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[13].data[0]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[14].data[0]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[15].data[0]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[16].data[16] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[17].data[16] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[18].data[16] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[19].data[16] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[20].data[16] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[21].data[16] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[22].data[16] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[23].data[16] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[8].data[16]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[9].data[16]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[10].data[16] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[11].data[16] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[12].data[16] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[13].data[16] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[14].data[16] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[15].data[16] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[16].data[1]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[17].data[1]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[18].data[1]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[19].data[1]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[20].data[1]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[21].data[1]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[22].data[1]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[23].data[1]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[8].data[1]   ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[9].data[1]   ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[10].data[1]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[11].data[1]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[12].data[1]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[13].data[1]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[14].data[1]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[15].data[1]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[16].data[17] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[17].data[17] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[18].data[17] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[19].data[17] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[20].data[17] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[21].data[17] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[22].data[17] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[23].data[17] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[8].data[17]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[9].data[17]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[10].data[17] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[11].data[17] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[12].data[17] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[13].data[17] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[14].data[17] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[15].data[17] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[16].data[2]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[17].data[2]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[18].data[2]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[19].data[2]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[20].data[2]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[21].data[2]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[22].data[2]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[23].data[2]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[8].data[2]   ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[9].data[2]   ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[10].data[2]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[11].data[2]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[12].data[2]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[13].data[2]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[14].data[2]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[15].data[2]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[16].data[18] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[17].data[18] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[18].data[18] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[19].data[18] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[20].data[18] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[21].data[18] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[22].data[18] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[23].data[18] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[8].data[18]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[9].data[18]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[10].data[18] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[11].data[18] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[12].data[18] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[13].data[18] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[14].data[18] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[15].data[18] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[16].data[19] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[17].data[19] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[18].data[19] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[19].data[19] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[20].data[19] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[21].data[19] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[22].data[19] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[23].data[19] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[8].data[19]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[9].data[19]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[10].data[19] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[11].data[19] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[12].data[19] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[13].data[19] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[14].data[19] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[15].data[19] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[16].data[3]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[17].data[3]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[18].data[3]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[19].data[3]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[20].data[3]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[21].data[3]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[22].data[3]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[23].data[3]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[8].data[3]   ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[9].data[3]   ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[10].data[3]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[11].data[3]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[12].data[3]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[13].data[3]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[14].data[3]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[15].data[3]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[16].data[20] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[17].data[20] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[18].data[20] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[19].data[20] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[20].data[20] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[21].data[20] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[22].data[20] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[23].data[20] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[8].data[20]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[9].data[20]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[10].data[20] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[11].data[20] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[12].data[20] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[13].data[20] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[14].data[20] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[15].data[20] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[16].data[4]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[17].data[4]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[18].data[4]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[19].data[4]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[20].data[4]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[21].data[4]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[22].data[4]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[23].data[4]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[8].data[4]   ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[9].data[4]   ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[10].data[4]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[11].data[4]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[12].data[4]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[13].data[4]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[14].data[4]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[15].data[4]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[16].data[5]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[17].data[5]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[18].data[5]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[19].data[5]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[20].data[5]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[21].data[5]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[22].data[5]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[23].data[5]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[8].data[5]   ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[9].data[5]   ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[10].data[5]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[11].data[5]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[12].data[5]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[13].data[5]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[14].data[5]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[15].data[5]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[16].data[21] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[17].data[21] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[18].data[21] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[19].data[21] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[20].data[21] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[21].data[21] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[22].data[21] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[23].data[21] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[8].data[21]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[9].data[21]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[10].data[21] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[11].data[21] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[12].data[21] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[13].data[21] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[14].data[21] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[15].data[21] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[16].data[6]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[17].data[6]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[18].data[6]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[19].data[6]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[20].data[6]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[21].data[6]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[22].data[6]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[23].data[6]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[8].data[6]   ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[9].data[6]   ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[10].data[6]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[11].data[6]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[12].data[6]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[13].data[6]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[14].data[6]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[15].data[6]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[16].data[22] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[17].data[22] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[18].data[22] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[19].data[22] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[20].data[22] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[21].data[22] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[22].data[22] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[23].data[22] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[8].data[22]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[9].data[22]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[10].data[22] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[11].data[22] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[12].data[22] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[13].data[22] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[14].data[22] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[15].data[22] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[16].data[7]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[17].data[7]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[18].data[7]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[19].data[7]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[20].data[7]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[21].data[7]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[22].data[7]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[23].data[7]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[8].data[7]   ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[9].data[7]   ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[10].data[7]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[11].data[7]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[12].data[7]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[13].data[7]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[14].data[7]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[15].data[7]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[16].data[23] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[17].data[23] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[18].data[23] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[19].data[23] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[20].data[23] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[21].data[23] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[22].data[23] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[23].data[23] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[8].data[23]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[9].data[23]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[10].data[23] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[11].data[23] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[12].data[23] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[13].data[23] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[14].data[23] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[15].data[23] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[16].data[24] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[17].data[24] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[18].data[24] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[19].data[24] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[20].data[24] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[21].data[24] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[22].data[24] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[23].data[24] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[8].data[24]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[9].data[24]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[10].data[24] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[11].data[24] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[12].data[24] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[13].data[24] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[14].data[24] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[15].data[24] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[16].data[8]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[17].data[8]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[18].data[8]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[19].data[8]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[20].data[8]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[21].data[8]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[22].data[8]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[23].data[8]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[8].data[8]   ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[9].data[8]   ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[10].data[8]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[11].data[8]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[12].data[8]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[13].data[8]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[14].data[8]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[15].data[8]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[16].data[25] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[17].data[25] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[18].data[25] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[19].data[25] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[20].data[25] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[21].data[25] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[22].data[25] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[23].data[25] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[8].data[25]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[9].data[25]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[10].data[25] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[11].data[25] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[12].data[25] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[13].data[25] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[14].data[25] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[15].data[25] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[16].data[9]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[17].data[9]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[18].data[9]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[19].data[9]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[20].data[9]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[21].data[9]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[22].data[9]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[23].data[9]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[8].data[9]   ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[9].data[9]   ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[10].data[9]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[11].data[9]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[12].data[9]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[13].data[9]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[14].data[9]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[15].data[9]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[16].data[10] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[17].data[10] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[18].data[10] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[19].data[10] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[20].data[10] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[21].data[10] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[22].data[10] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[23].data[10] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[8].data[10]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[9].data[10]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[10].data[10] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[11].data[10] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[12].data[10] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[13].data[10] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[14].data[10] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[15].data[10] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[16].data[26] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[17].data[26] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[18].data[26] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[19].data[26] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[20].data[26] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[21].data[26] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[22].data[26] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[23].data[26] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[8].data[26]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[9].data[26]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[10].data[26] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[11].data[26] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[12].data[26] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[13].data[26] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[14].data[26] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[15].data[26] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[16].data[11] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[17].data[11] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[18].data[11] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[19].data[11] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[20].data[11] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[21].data[11] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[22].data[11] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[23].data[11] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[8].data[11]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[9].data[11]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[10].data[11] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[11].data[11] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[12].data[11] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[13].data[11] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[14].data[11] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[15].data[11] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[16].data[27] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[17].data[27] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[18].data[27] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[19].data[27] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[20].data[27] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[21].data[27] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[22].data[27] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[23].data[27] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[8].data[27]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[9].data[27]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[10].data[27] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[11].data[27] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[12].data[27] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[13].data[27] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[14].data[27] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[15].data[27] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[16].data[12] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[17].data[12] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[18].data[12] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[19].data[12] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[20].data[12] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[21].data[12] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[22].data[12] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[23].data[12] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[8].data[12]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[9].data[12]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[10].data[12] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[11].data[12] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[12].data[12] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[13].data[12] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[14].data[12] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[15].data[12] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[16].data[28] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[17].data[28] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[18].data[28] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[19].data[28] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[20].data[28] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[21].data[28] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[22].data[28] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[23].data[28] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[8].data[28]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[9].data[28]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[10].data[28] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[11].data[28] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[12].data[28] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[13].data[28] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[14].data[28] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[15].data[28] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[16].data[13] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[17].data[13] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[18].data[13] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[19].data[13] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[20].data[13] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[21].data[13] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[22].data[13] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[23].data[13] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[8].data[13]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[9].data[13]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[10].data[13] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[11].data[13] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[12].data[13] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[13].data[13] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[14].data[13] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[15].data[13] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[16].data[29] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[17].data[29] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[18].data[29] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[19].data[29] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[20].data[29] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[21].data[29] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[22].data[29] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[23].data[29] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[8].data[29]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[9].data[29]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[10].data[29] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[11].data[29] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[12].data[29] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[13].data[29] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[14].data[29] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[15].data[29] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[16].data[30] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[17].data[30] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[18].data[30] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[19].data[30] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[20].data[30] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[21].data[30] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[22].data[30] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[23].data[30] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[8].data[30]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[9].data[30]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[10].data[30] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[11].data[30] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[12].data[30] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[13].data[30] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[14].data[30] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[15].data[30] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[16].data[14] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[17].data[14] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[18].data[14] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[19].data[14] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[20].data[14] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[21].data[14] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[22].data[14] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[23].data[14] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[8].data[14]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[9].data[14]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[10].data[14] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[11].data[14] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[12].data[14] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[13].data[14] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[14].data[14] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[15].data[14] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[16].data[15] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[17].data[15] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[18].data[15] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[19].data[15] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[20].data[15] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[21].data[15] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[22].data[15] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[23].data[15] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[8].data[15]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[9].data[15]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[10].data[15] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[11].data[15] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[12].data[15] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[13].data[15] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[14].data[15] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[15].data[15] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[16].data[31] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[17].data[31] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[18].data[31] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[19].data[31] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[20].data[31] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[21].data[31] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[22].data[31] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[23].data[31] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[8].data[31]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[9].data[31]  ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[10].data[31] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[11].data[31] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[12].data[31] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[13].data[31] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[14].data[31] ; Stuck at GND due to stuck port clock_enable                                  ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|gpr_bank[15].data[31] ; Stuck at GND due to stuck port clock_enable                                  ;
+; Total Number of Removed Registers = 559                                           ;                                                                              ;
++-----------------------------------------------------------------------------------+------------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Removed Registers Triggering Further Register Optimizations                                                                                                   ;
++------------------------------------------------------------------+---------------------------+----------------------------------------------------------------+
+; Register name                                                    ; Reason for Removal        ; Registers Removed due to This Register                         ;
++------------------------------------------------------------------+---------------------------+----------------------------------------------------------------+
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenrc:regD|q[57] ; Stuck at GND              ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|floprc:regE|q[46] ;
+;                                                                  ; due to stuck port data_in ;                                                                ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenrc:regD|q[56] ; Stuck at GND              ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|floprc:regE|q[45] ;
+;                                                                  ; due to stuck port data_in ;                                                                ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenrc:regD|q[52] ; Stuck at GND              ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|floprc:regE|q[41] ;
+;                                                                  ; due to stuck port data_in ;                                                                ;
+; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenrc:regD|q[51] ; Stuck at GND              ; cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|floprc:regE|q[40] ;
+;                                                                  ; due to stuck port data_in ;                                                                ;
++------------------------------------------------------------------+---------------------------+----------------------------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 2940  ;
+; Number of registers using Synchronous Clear  ; 74    ;
+; Number of registers using Synchronous Load   ; 57    ;
+; Number of registers using Asynchronous Clear ; 344   ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 2610  ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                                ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                      ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------------------------------+
+; 3:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenr:pcreg|q[26]  ;
+; 3:1                ; 26 bits   ; 52 LEs        ; 52 LEs               ; 0 LEs                  ; Yes        ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenr:pcreg|q[2]   ;
+; 4:1                ; 31 bits   ; 62 LEs        ; 62 LEs               ; 0 LEs                  ; Yes        ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopr:regM|q[42]     ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; Yes        ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|controller:c|floprc:regE|q[0]        ;
+; 64:1               ; 32 bits   ; 1344 LEs      ; 1344 LEs             ; 0 LEs                  ; Yes        ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopr:regW|q[22]     ;
+; 8:1                ; 32 bits   ; 160 LEs       ; 128 LEs              ; 32 LEs                 ; No         ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux23 ;
+; 8:1                ; 32 bits   ; 160 LEs       ; 128 LEs              ; 32 LEs                 ; No         ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf|Mux57 ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 64 LEs               ; 0 LEs                  ; No         ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux3:faemux|y[23]    ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 64 LEs               ; 0 LEs                  ; No         ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux3:fbemux|y[19]    ;
+; 4:1                ; 32 bits   ; 64 LEs        ; 64 LEs               ; 0 LEs                  ; No         ; |top_de2_ex13|cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|alu:alu|bb[11]       ;
+; 140:1              ; 5 bits    ; 465 LEs       ; 450 LEs              ; 15 LEs                 ; No         ; |top_de2_ex13|half[14]                                                          ;
+; 140:1              ; 11 bits   ; 1023 LEs      ; 990 LEs              ; 33 LEs                 ; No         ; |top_de2_ex13|half[12]                                                          ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board ;
++----------------+--------------+------------------------------+
+; Parameter Name ; Value        ; Type                         ;
++----------------+--------------+------------------------------+
+; DIV            ; 23           ; Signed Integer               ;
+; DB             ; 19           ; Signed Integer               ;
+; MEMFILE        ; mipstest.hex ; String                       ;
++----------------+--------------+------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|debounce:dbr ;
++----------------+-------+--------------------------------------------------+
+; Parameter Name ; Value ; Type                                             ;
++----------------+-------+--------------------------------------------------+
+; N              ; 19    ; Signed Integer                                   ;
++----------------+-------+--------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|debounce:dbs ;
++----------------+-------+--------------------------------------------------+
+; Parameter Name ; Value ; Type                                             ;
++----------------+-------+--------------------------------------------------+
+; N              ; 19    ; Signed Integer                                   ;
++----------------+-------+--------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|controller:c|floprc:regE ;
++----------------+-------+---------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                      ;
++----------------+-------+---------------------------------------------------------------------------+
+; WIDTH          ; 8     ; Signed Integer                                                            ;
++----------------+-------+---------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|controller:c|flopr:regM ;
++----------------+-------+--------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                     ;
++----------------+-------+--------------------------------------------------------------------------+
+; WIDTH          ; 3     ; Signed Integer                                                           ;
++----------------+-------+--------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|controller:c|flopr:regW ;
++----------------+-------+--------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                     ;
++----------------+-------+--------------------------------------------------------------------------+
+; WIDTH          ; 2     ; Signed Integer                                                           ;
++----------------+-------+--------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:pcbrmux ;
++----------------+-------+-------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                          ;
++----------------+-------+-------------------------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                                                ;
++----------------+-------+-------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:pcmux ;
++----------------+-------+-----------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                        ;
++----------------+-------+-----------------------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                                              ;
++----------------+-------+-----------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenr:pcreg ;
++----------------+-------+--------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                           ;
++----------------+-------+--------------------------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                                                 ;
++----------------+-------+--------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenrc:regD ;
++----------------+-------+--------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                           ;
++----------------+-------+--------------------------------------------------------------------------------+
+; WIDTH          ; 64    ; Signed Integer                                                                 ;
++----------------+-------+--------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:fadmux ;
++----------------+-------+------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                         ;
++----------------+-------+------------------------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                                               ;
++----------------+-------+------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:fbdmux ;
++----------------+-------+------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                         ;
++----------------+-------+------------------------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                                               ;
++----------------+-------+------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|floprc:regE ;
++----------------+-------+------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                         ;
++----------------+-------+------------------------------------------------------------------------------+
+; WIDTH          ; 111   ; Signed Integer                                                               ;
++----------------+-------+------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux3:faemux ;
++----------------+-------+------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                         ;
++----------------+-------+------------------------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                                               ;
++----------------+-------+------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux3:fbemux ;
++----------------+-------+------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                         ;
++----------------+-------+------------------------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                                               ;
++----------------+-------+------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:srcbmux ;
++----------------+-------+-------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                          ;
++----------------+-------+-------------------------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                                                ;
++----------------+-------+-------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:wrmux ;
++----------------+-------+-----------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                        ;
++----------------+-------+-----------------------------------------------------------------------------+
+; WIDTH          ; 5     ; Signed Integer                                                              ;
++----------------+-------+-----------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopr:regM ;
++----------------+-------+-----------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                        ;
++----------------+-------+-----------------------------------------------------------------------------+
+; WIDTH          ; 69    ; Signed Integer                                                              ;
++----------------+-------+-----------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopr:regW ;
++----------------+-------+-----------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                        ;
++----------------+-------+-----------------------------------------------------------------------------+
+; WIDTH          ; 69    ; Signed Integer                                                              ;
++----------------+-------+-----------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:resmux ;
++----------------+-------+------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                         ;
++----------------+-------+------------------------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                                               ;
++----------------+-------+------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cpu_board:board|imem:imem ;
++----------------+--------------+----------------------------------------+
+; Parameter Name ; Value        ; Type                                   ;
++----------------+--------------+----------------------------------------+
+; MEMFILE        ; mipstest.hex ; String                                 ;
++----------------+--------------+----------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------+
+; Port Connectivity Checks: "hex7seg:h5" ;
++------+-------+----------+--------------+
+; Port ; Type  ; Severity ; Details      ;
++------+-------+----------+--------------+
+; x[3] ; Input ; Info     ; Stuck at GND ;
++------+-------+----------+--------------+
+
+
++-----------------------------------------------------------+
+; Port Connectivity Checks: "cpu_board:board|dmem_dbg:dmem" ;
++-----------+-------+----------+----------------------------+
+; Port      ; Type  ; Severity ; Details                    ;
++-----------+-------+----------+----------------------------+
+; dbg_wa[5] ; Input ; Info     ; Stuck at GND               ;
++-----------+-------+----------+----------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|alu:alu"                               ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Port ; Type   ; Severity ; Details                                                                             ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; zero ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|adder:pcadd" ;
++----------+-------+----------+--------------------------------------------------------+
+; Port     ; Type  ; Severity ; Details                                                ;
++----------+-------+----------+--------------------------------------------------------+
+; b[31..3] ; Input ; Info     ; Stuck at GND                                           ;
+; b[1..0]  ; Input ; Info     ; Stuck at GND                                           ;
+; b[2]     ; Input ; Info     ; Stuck at VCC                                           ;
++----------+-------+----------+--------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:pcmux" ;
++----------+-------+----------+-------------------------------------------------------+
+; Port     ; Type  ; Severity ; Details                                               ;
++----------+-------+----------+-------------------------------------------------------+
+; d1[1..0] ; Input ; Info     ; Stuck at GND                                          ;
++----------+-------+----------+-------------------------------------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:07     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 32-bit Analysis & Synthesis
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+    Info: Processing started: Wed Dec 02 03:05:19 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off DE2_Ex13 -c DE2_Ex13
+Warning (20028): Parallel compilation is not licensed and has been disabled
+Info (12021): Found 1 design units, including 1 entities, in source file top_de2_ex13.v
+    Info (12023): Found entity 1: top_de2_ex13
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab7/ititdk22137_nguyentrunganh_dsd_lab7_sourcecode/fpga/de2_ex13/fpga/cpu_board.v
+    Info (12023): Found entity 1: cpu_board
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab7/ititdk22137_nguyentrunganh_dsd_lab7_sourcecode/fpga/de2_ex13/fpga/mips_dbg.v
+    Info (12023): Found entity 1: mips_dbg
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab7/ititdk22137_nguyentrunganh_dsd_lab7_sourcecode/fpga/de2_ex13/fpga/datapath_dbg.v
+    Info (12023): Found entity 1: datapath_dbg
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab7/ititdk22137_nguyentrunganh_dsd_lab7_sourcecode/fpga/de2_ex13/fpga/regfile_dbg.v
+    Info (12023): Found entity 1: regfile_dbg
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab7/ititdk22137_nguyentrunganh_dsd_lab7_sourcecode/fpga/de2_ex13/fpga/dmem_dbg.v
+    Info (12023): Found entity 1: dmem_dbg
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab7/ititdk22137_nguyentrunganh_dsd_lab7_sourcecode/fpga/de2_ex13/fpga/debounce.v
+    Info (12023): Found entity 1: debounce
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab7/ititdk22137_nguyentrunganh_dsd_lab7_sourcecode/fpga/de2_ex13/fpga/hex7seg.v
+    Info (12023): Found entity 1: hex7seg
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab7/ititdk22137_nguyentrunganh_dsd_lab7_sourcecode/fpga/de2_ex13/src/controller.v
+    Info (12023): Found entity 1: controller
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab7/ititdk22137_nguyentrunganh_dsd_lab7_sourcecode/fpga/de2_ex13/src/hazard.v
+    Info (12023): Found entity 1: hazard
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab7/ititdk22137_nguyentrunganh_dsd_lab7_sourcecode/fpga/de2_ex13/src/maindec.v
+    Info (12023): Found entity 1: maindec
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab7/ititdk22137_nguyentrunganh_dsd_lab7_sourcecode/fpga/de2_ex13/src/aludec.v
+    Info (12023): Found entity 1: aludec
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab7/ititdk22137_nguyentrunganh_dsd_lab7_sourcecode/fpga/de2_ex13/src/alu.v
+    Info (12023): Found entity 1: alu
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab7/ititdk22137_nguyentrunganh_dsd_lab7_sourcecode/fpga/de2_ex13/src/imem.v
+    Info (12023): Found entity 1: imem
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab7/ititdk22137_nguyentrunganh_dsd_lab7_sourcecode/fpga/de2_ex13/src/flopr.v
+    Info (12023): Found entity 1: flopr
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab7/ititdk22137_nguyentrunganh_dsd_lab7_sourcecode/fpga/de2_ex13/src/flopenr.v
+    Info (12023): Found entity 1: flopenr
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab7/ititdk22137_nguyentrunganh_dsd_lab7_sourcecode/fpga/de2_ex13/src/floprc.v
+    Info (12023): Found entity 1: floprc
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab7/ititdk22137_nguyentrunganh_dsd_lab7_sourcecode/fpga/de2_ex13/src/flopenrc.v
+    Info (12023): Found entity 1: flopenrc
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab7/ititdk22137_nguyentrunganh_dsd_lab7_sourcecode/fpga/de2_ex13/src/mux2.v
+    Info (12023): Found entity 1: mux2
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab7/ititdk22137_nguyentrunganh_dsd_lab7_sourcecode/fpga/de2_ex13/src/mux3.v
+    Info (12023): Found entity 1: mux3
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab7/ititdk22137_nguyentrunganh_dsd_lab7_sourcecode/fpga/de2_ex13/src/adder.v
+    Info (12023): Found entity 1: adder
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab7/ititdk22137_nguyentrunganh_dsd_lab7_sourcecode/fpga/de2_ex13/src/sl2.v
+    Info (12023): Found entity 1: sl2
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab7/ititdk22137_nguyentrunganh_dsd_lab7_sourcecode/fpga/de2_ex13/src/signext.v
+    Info (12023): Found entity 1: signext
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab7/ititdk22137_nguyentrunganh_dsd_lab7_sourcecode/fpga/de2_ex13/src/eqcmp.v
+    Info (12023): Found entity 1: eqcmp
+Info (12127): Elaborating entity "top_de2_ex13" for the top level hierarchy
+Info (12128): Elaborating entity "cpu_board" for hierarchy "cpu_board:board"
+Info (12128): Elaborating entity "debounce" for hierarchy "cpu_board:board|debounce:dbr"
+Info (12128): Elaborating entity "mips_dbg" for hierarchy "cpu_board:board|mips_dbg:cpu"
+Info (12128): Elaborating entity "controller" for hierarchy "cpu_board:board|mips_dbg:cpu|controller:c"
+Info (12128): Elaborating entity "maindec" for hierarchy "cpu_board:board|mips_dbg:cpu|controller:c|maindec:md"
+Info (12128): Elaborating entity "aludec" for hierarchy "cpu_board:board|mips_dbg:cpu|controller:c|aludec:ad"
+Info (12128): Elaborating entity "floprc" for hierarchy "cpu_board:board|mips_dbg:cpu|controller:c|floprc:regE"
+Info (12128): Elaborating entity "flopr" for hierarchy "cpu_board:board|mips_dbg:cpu|controller:c|flopr:regM"
+Info (12128): Elaborating entity "flopr" for hierarchy "cpu_board:board|mips_dbg:cpu|controller:c|flopr:regW"
+Info (12128): Elaborating entity "datapath_dbg" for hierarchy "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp"
+Info (12128): Elaborating entity "mux2" for hierarchy "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:pcbrmux"
+Info (12128): Elaborating entity "flopenr" for hierarchy "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenr:pcreg"
+Info (12128): Elaborating entity "adder" for hierarchy "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|adder:pcadd"
+Info (12128): Elaborating entity "flopenrc" for hierarchy "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopenrc:regD"
+Info (12128): Elaborating entity "regfile_dbg" for hierarchy "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|regfile_dbg:rf"
+Warning (10230): Verilog HDL assignment warning at regfile_dbg.v(28): truncated value with size 32 to match size of target (5)
+Info (12128): Elaborating entity "eqcmp" for hierarchy "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|eqcmp:comp"
+Info (12128): Elaborating entity "signext" for hierarchy "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|signext:se"
+Info (12128): Elaborating entity "sl2" for hierarchy "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|sl2:immsh"
+Info (12128): Elaborating entity "floprc" for hierarchy "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|floprc:regE"
+Info (12128): Elaborating entity "mux3" for hierarchy "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux3:faemux"
+Info (12128): Elaborating entity "alu" for hierarchy "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|alu:alu"
+Info (12128): Elaborating entity "mux2" for hierarchy "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|mux2:wrmux"
+Info (12128): Elaborating entity "flopr" for hierarchy "cpu_board:board|mips_dbg:cpu|datapath_dbg:dp|flopr:regM"
+Info (12128): Elaborating entity "hazard" for hierarchy "cpu_board:board|mips_dbg:cpu|hazard:h"
+Info (12128): Elaborating entity "imem" for hierarchy "cpu_board:board|imem:imem"
+Warning (10030): Net "RAM.data_a" at imem.v(5) has no driver or initial value, using a default initial value '0'
+Warning (10030): Net "RAM.waddr_a" at imem.v(5) has no driver or initial value, using a default initial value '0'
+Warning (10030): Net "RAM.we_a" at imem.v(5) has no driver or initial value, using a default initial value '0'
+Info (12128): Elaborating entity "dmem_dbg" for hierarchy "cpu_board:board|dmem_dbg:dmem"
+Warning (10230): Verilog HDL assignment warning at dmem_dbg.v(21): truncated value with size 32 to match size of target (6)
+Info (12128): Elaborating entity "hex7seg" for hierarchy "hex7seg:h0"
+Warning (19016): Clock multiplexers are found and protected
+    Warning (19017): Found clock multiplexer cpu_board:board|cpu_clk
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "LEDR[4]" is stuck at GND
+    Warning (13410): Pin "LEDR[5]" is stuck at GND
+    Warning (13410): Pin "LEDR[6]" is stuck at GND
+    Warning (13410): Pin "LEDR[10]" is stuck at GND
+    Warning (13410): Pin "LEDR[11]" is stuck at GND
+    Warning (13410): Pin "LEDR[12]" is stuck at GND
+    Warning (13410): Pin "LEDR[13]" is stuck at GND
+    Warning (13410): Pin "LEDR[14]" is stuck at GND
+    Warning (13410): Pin "LEDR[15]" is stuck at GND
+    Warning (13410): Pin "LEDR[16]" is stuck at GND
+    Warning (13410): Pin "LEDR[17]" is stuck at GND
+    Warning (13410): Pin "HEX6[0]" is stuck at VCC
+    Warning (13410): Pin "HEX6[1]" is stuck at VCC
+    Warning (13410): Pin "HEX6[2]" is stuck at VCC
+    Warning (13410): Pin "HEX6[3]" is stuck at VCC
+    Warning (13410): Pin "HEX6[4]" is stuck at VCC
+    Warning (13410): Pin "HEX6[5]" is stuck at VCC
+    Warning (13410): Pin "HEX6[6]" is stuck at VCC
+    Warning (13410): Pin "HEX7[0]" is stuck at VCC
+    Warning (13410): Pin "HEX7[1]" is stuck at VCC
+    Warning (13410): Pin "HEX7[2]" is stuck at VCC
+    Warning (13410): Pin "HEX7[3]" is stuck at VCC
+    Warning (13410): Pin "HEX7[4]" is stuck at VCC
+    Warning (13410): Pin "HEX7[5]" is stuck at VCC
+    Warning (13410): Pin "HEX7[6]" is stuck at VCC
+Info (144001): Generated suppressed messages file D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab7/ITITDK22137_NguyenTrungAnh_DSD_Lab7_Sourcecode/fpga/de2_ex13/fpga/de2_ex13/output_files/DE2_Ex13.map.smsg
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Warning (21074): Design contains 8 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "SW[10]"
+    Warning (15610): No output dependent on input pin "SW[11]"
+    Warning (15610): No output dependent on input pin "SW[12]"
+    Warning (15610): No output dependent on input pin "SW[13]"
+    Warning (15610): No output dependent on input pin "SW[14]"
+    Warning (15610): No output dependent on input pin "SW[15]"
+    Warning (15610): No output dependent on input pin "SW[16]"
+    Warning (15610): No output dependent on input pin "SW[17]"
+Info (21057): Implemented 6414 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 21 input pins
+    Info (21059): Implemented 74 output pins
+    Info (21061): Implemented 6319 logic cells
+Info: Quartus II 32-bit Analysis & Synthesis was successful. 0 errors, 43 warnings
+    Info: Peak virtual memory: 380 megabytes
+    Info: Processing ended: Wed Dec 02 03:05:29 2026
+    Info: Elapsed time: 00:00:10
+    Info: Total CPU time (on all processors): 00:00:09
+
+
++------------------------------------------+
+; Analysis & Synthesis Suppressed Messages ;
++------------------------------------------+
+The suppressed messages can be found in D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab7/ITITDK22137_NguyenTrungAnh_DSD_Lab7_Sourcecode/fpga/de2_ex13/fpga/de2_ex13/output_files/DE2_Ex13.map.smsg.
+
+
