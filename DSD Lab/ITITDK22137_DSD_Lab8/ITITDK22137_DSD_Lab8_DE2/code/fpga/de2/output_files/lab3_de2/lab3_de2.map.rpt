@@ -1,0 +1,493 @@
+Analysis & Synthesis report for lab3_de2
+Mon Dec 07 15:14:28 2026
+Quartus II 32-bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Analysis & Synthesis Default Parameter Settings
+  5. Parallel Compilation
+  6. Analysis & Synthesis Source Files Read
+  7. Analysis & Synthesis Resource Usage Summary
+  8. Analysis & Synthesis Resource Utilization by Entity
+  9. General Register Statistics
+ 10. Parameter Settings for User Entity Instance: Top-level Entity: |top_de2
+ 11. Parameter Settings for User Entity Instance: debounce:g_demo.dbr
+ 12. Parameter Settings for User Entity Instance: debounce:g_demo.dbs
+ 13. Port Connectivity Checks: "hex7seg:h5"
+ 14. Port Connectivity Checks: "hex7seg:h4"
+ 15. Port Connectivity Checks: "lab3_demo:g_demo.g_lab3.d|alu:u"
+ 16. Port Connectivity Checks: "debounce:g_demo.dbs"
+ 17. Port Connectivity Checks: "debounce:g_demo.dbr"
+ 18. Elapsed Time Per Partition
+ 19. Analysis & Synthesis Messages
+ 20. Analysis & Synthesis Suppressed Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++--------------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                         ;
++------------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Mon Dec 07 15:14:28 2026           ;
+; Quartus II 32-bit Version          ; 13.0.1 Build 232 06/12/2013 SP 1 SJ Web Edition ;
+; Revision Name                      ; lab3_de2                                        ;
+; Top-level Entity Name              ; top_de2                                         ;
+; Family                             ; Cyclone II                                      ;
+; Total logic elements               ; 26                                              ;
+;     Total combinational functions  ; 26                                              ;
+;     Dedicated logic registers      ; 0                                               ;
+; Total registers                    ; 0                                               ;
+; Total pins                         ; 106                                             ;
+; Total virtual pins                 ; 0                                               ;
+; Total memory bits                  ; 0                                               ;
+; Embedded Multiplier 9-bit elements ; 0                                               ;
+; Total PLLs                         ; 0                                               ;
++------------------------------------+-------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                        ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                     ; Setting            ; Default Value      ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                     ; EP2C35F672C6       ;                    ;
+; Top-level entity name                                                      ; top_de2            ; lab3_de2           ;
+; Family name                                                                ; Cyclone II         ; Cyclone IV GX      ;
+; Maximum processors allowed for parallel compilation                        ; 1                  ;                    ;
+; Use smart compilation                                                      ; Off                ; Off                ;
+; Enable parallel Assembler and TimeQuest Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                                ; Off                ; Off                ;
+; Restructure Multiplexers                                                   ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                                        ; Off                ; Off                ;
+; Preserve fewer node names                                                  ; On                 ; On                 ;
+; Disable OpenCore Plus hardware evaluation                                  ; Off                ; Off                ;
+; Verilog Version                                                            ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                               ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                   ; Auto               ; Auto               ;
+; Safe State Machine                                                         ; Off                ; Off                ;
+; Extract Verilog State Machines                                             ; On                 ; On                 ;
+; Extract VHDL State Machines                                                ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                          ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                 ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                             ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                    ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                  ; On                 ; On                 ;
+; Parallel Synthesis                                                         ; On                 ; On                 ;
+; DSP Block Balancing                                                        ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                         ; On                 ; On                 ;
+; Power-Up Don't Care                                                        ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                               ; Off                ; Off                ;
+; Remove Duplicate Registers                                                 ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                       ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                     ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                      ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                  ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                       ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                        ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                             ; Off                ; Off                ;
+; Optimization Technique                                                     ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                         ; 70                 ; 70                 ;
+; Auto Carry Chains                                                          ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                       ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                      ; Off                ; Off                ;
+; Auto ROM Replacement                                                       ; On                 ; On                 ;
+; Auto RAM Replacement                                                       ; On                 ; On                 ;
+; Auto Shift Register Replacement                                            ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                            ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                              ; On                 ; On                 ;
+; Strict RAM Replacement                                                     ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                          ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                     ; Off                ; Off                ;
+; Auto RAM to Logic Cell Conversion                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                      ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                         ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                         ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                              ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                        ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                          ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                    ; Off                ; Off                ;
+; Report Parameter Settings                                                  ; On                 ; On                 ;
+; Report Source Assignments                                                  ; On                 ; On                 ;
+; Report Connectivity Checks                                                 ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                         ; Off                ; Off                ;
+; Synchronization Register Chain Length                                      ; 2                  ; 2                  ;
+; PowerPlay Power Optimization                                               ; Normal compilation ; Normal compilation ;
+; HDL message level                                                          ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                            ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                   ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                         ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                  ; 100                ; 100                ;
+; Clock MUX Protection                                                       ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                ; Off                ; Off                ;
+; Block Design Naming                                                        ; Auto               ; Auto               ;
+; SDC constraint protection                                                  ; Off                ; Off                ;
+; Synthesis Effort                                                           ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal               ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                       ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                         ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                     ; On                 ; On                 ;
+; Synthesis Seed                                                             ; 1                  ; 1                  ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+
+
++-------------------------------------------------+
+; Analysis & Synthesis Default Parameter Settings ;
++------+------------------------------------------+
+; Name ; Setting                                  ;
++------+------------------------------------------+
+; LAB  ; 3                                        ;
++------+------------------------------------------+
+
+
+Parallel compilation was disabled, but you have multiple processors available. Enable parallel compilation to reduce compilation time.
++-------------------------------------+
+; Parallel Compilation                ;
++----------------------------+--------+
+; Processors                 ; Number ;
++----------------------------+--------+
+; Number detected on machine ; 16     ;
+; Maximum allowed            ; 1      ;
++----------------------------+--------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                              ;
++----------------------------------+-----------------+------------------------+---------------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type              ; File Name with Absolute Path                                                                ; Library ;
++----------------------------------+-----------------+------------------------+---------------------------------------------------------------------------------------------+---------+
+; ../../src/alu.v                  ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab8/ITITDK22137_DSD_Lab8_DE2/code/src/alu.v          ;         ;
+; ../debounce.v                    ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab8/ITITDK22137_DSD_Lab8_DE2/code/fpga/debounce.v    ;         ;
+; ../lab_demos.v                   ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab8/ITITDK22137_DSD_Lab8_DE2/code/fpga/lab_demos.v   ;         ;
+; ../hex7seg.v                     ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab8/ITITDK22137_DSD_Lab8_DE2/code/fpga/hex7seg.v     ;         ;
+; top_de2.v                        ; yes             ; User Verilog HDL File  ; D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab8/ITITDK22137_DSD_Lab8_DE2/code/fpga/de2/top_de2.v ;         ;
++----------------------------------+-----------------+------------------------+---------------------------------------------------------------------------------------------+---------+
+
+
++---------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                                           ;
++---------------------------------------------+-----------------------------------------+
+; Resource                                    ; Usage                                   ;
++---------------------------------------------+-----------------------------------------+
+; Estimated Total logic elements              ; 26                                      ;
+;                                             ;                                         ;
+; Total combinational functions               ; 26                                      ;
+; Logic element usage by number of LUT inputs ;                                         ;
+;     -- 4 input functions                    ; 14                                      ;
+;     -- 3 input functions                    ; 7                                       ;
+;     -- <=2 input functions                  ; 5                                       ;
+;                                             ;                                         ;
+; Logic elements by mode                      ;                                         ;
+;     -- normal mode                          ; 22                                      ;
+;     -- arithmetic mode                      ; 4                                       ;
+;                                             ;                                         ;
+; Total registers                             ; 0                                       ;
+;     -- Dedicated logic registers            ; 0                                       ;
+;     -- I/O registers                        ; 0                                       ;
+;                                             ;                                         ;
+; I/O pins                                    ; 106                                     ;
+; Embedded Multiplier 9-bit elements          ; 0                                       ;
+; Maximum fan-out node                        ; lab3_demo:g_demo.g_lab3.d|alu:u|Mux28~0 ;
+; Maximum fan-out                             ; 19                                      ;
+; Total fan-out                               ; 110                                     ;
+; Average fan-out                             ; 0.83                                    ;
++---------------------------------------------+-----------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                  ;
++--------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------------+--------------+
+; Compilation Hierarchy Node     ; LC Combinationals ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                      ; Library Name ;
++--------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------------+--------------+
+; |top_de2                       ; 26 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 106  ; 0            ; |top_de2                                 ; work         ;
+;    |hex7seg:h0|                ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2|hex7seg:h0                      ; work         ;
+;    |lab3_demo:g_demo.g_lab3.d| ; 19 (0)            ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2|lab3_demo:g_demo.g_lab3.d       ; work         ;
+;       |alu:u|                  ; 19 (19)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_de2|lab3_demo:g_demo.g_lab3.d|alu:u ; work         ;
++--------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 0     ;
+; Number of registers using Synchronous Clear  ; 0     ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 0     ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 0     ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++-------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: Top-level Entity: |top_de2 ;
++----------------+-----------------+--------------------------------------+
+; Parameter Name ; Value           ; Type                                 ;
++----------------+-----------------+--------------------------------------+
+; LAB            ; 3               ; Untyped                              ;
+; DIV            ; 23              ; Signed Integer                       ;
+; DB             ; 19              ; Signed Integer                       ;
+; MEMFILE        ; riscvtest64.txt ; String                               ;
++----------------+-----------------+--------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: debounce:g_demo.dbr ;
++----------------+-------+-----------------------------------------+
+; Parameter Name ; Value ; Type                                    ;
++----------------+-------+-----------------------------------------+
+; N              ; 19    ; Signed Integer                          ;
++----------------+-------+-----------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: debounce:g_demo.dbs ;
++----------------+-------+-----------------------------------------+
+; Parameter Name ; Value ; Type                                    ;
++----------------+-------+-----------------------------------------+
+; N              ; 19    ; Signed Integer                          ;
++----------------+-------+-----------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------+
+; Port Connectivity Checks: "hex7seg:h5" ;
++------+-------+----------+--------------+
+; Port ; Type  ; Severity ; Details      ;
++------+-------+----------+--------------+
+; x    ; Input ; Info     ; Stuck at GND ;
++------+-------+----------+--------------+
+
+
++----------------------------------------+
+; Port Connectivity Checks: "hex7seg:h4" ;
++------+-------+----------+--------------+
+; Port ; Type  ; Severity ; Details      ;
++------+-------+----------+--------------+
+; x    ; Input ; Info     ; Stuck at GND ;
++------+-------+----------+--------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "lab3_demo:g_demo.g_lab3.d|alu:u"                                                              ;
++----------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port           ; Type   ; Severity ; Details                                                                             ;
++----------------+--------+----------+-------------------------------------------------------------------------------------+
+; result[31..16] ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++----------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "debounce:g_demo.dbs"                                                                ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Port ; Type   ; Severity ; Details                                                                             ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; q    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "debounce:g_demo.dbr"                                                                ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Port ; Type   ; Severity ; Details                                                                             ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; q    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:00     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 32-bit Analysis & Synthesis
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+    Info: Processing started: Mon Dec 07 15:14:27 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off lab3_de2 -c lab3_de2
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab8/ititdk22137_dsd_lab8_de2/code/src/flopr.v
+    Info (12023): Found entity 1: flopr
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab8/ititdk22137_dsd_lab8_de2/code/src/flopenr.v
+    Info (12023): Found entity 1: flopenr
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab8/ititdk22137_dsd_lab8_de2/code/src/floprc.v
+    Info (12023): Found entity 1: floprc
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab8/ititdk22137_dsd_lab8_de2/code/src/flopenrc.v
+    Info (12023): Found entity 1: flopenrc
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab8/ititdk22137_dsd_lab8_de2/code/src/mux2.v
+    Info (12023): Found entity 1: mux2
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab8/ititdk22137_dsd_lab8_de2/code/src/mux3.v
+    Info (12023): Found entity 1: mux3
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab8/ititdk22137_dsd_lab8_de2/code/src/adder.v
+    Info (12023): Found entity 1: adder
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab8/ititdk22137_dsd_lab8_de2/code/src/extend.v
+    Info (12023): Found entity 1: extend
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab8/ititdk22137_dsd_lab8_de2/code/src/alu.v
+    Info (12023): Found entity 1: alu
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab8/ititdk22137_dsd_lab8_de2/code/src/maindec.v
+    Info (12023): Found entity 1: maindec
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab8/ititdk22137_dsd_lab8_de2/code/src/aludec.v
+    Info (12023): Found entity 1: aludec
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab8/ititdk22137_dsd_lab8_de2/code/src/hazard.v
+    Info (12023): Found entity 1: hazard
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab8/ititdk22137_dsd_lab8_de2/code/src/controller.v
+    Info (12023): Found entity 1: controller
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab8/ititdk22137_dsd_lab8_de2/code/fpga/debounce.v
+    Info (12023): Found entity 1: debounce
+Info (12021): Found 5 design units, including 5 entities, in source file /university/dsd lab/ititdk22137_dsd_lab8/ititdk22137_dsd_lab8_de2/code/fpga/lab_demos.v
+    Info (12023): Found entity 1: lab0_demo
+    Info (12023): Found entity 2: lab1_demo
+    Info (12023): Found entity 3: lab2_demo
+    Info (12023): Found entity 4: lab3_demo
+    Info (12023): Found entity 5: lab5_demo
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab8/ititdk22137_dsd_lab8_de2/code/fpga/hex7seg.v
+    Info (12023): Found entity 1: hex7seg
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab8/ititdk22137_dsd_lab8_de2/code/fpga/regfile_dbg.v
+    Info (12023): Found entity 1: regfile_dbg
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab8/ititdk22137_dsd_lab8_de2/code/fpga/dmem_dbg.v
+    Info (12023): Found entity 1: dmem_dbg
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab8/ititdk22137_dsd_lab8_de2/code/fpga/datapath_dbg.v
+    Info (12023): Found entity 1: datapath_dbg
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab8/ititdk22137_dsd_lab8_de2/code/fpga/riscv_dbg.v
+    Info (12023): Found entity 1: riscv_dbg
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab8/ititdk22137_dsd_lab8_de2/code/fpga/cpu_board.v
+    Info (12023): Found entity 1: cpu_board
+Info (12021): Found 1 design units, including 1 entities, in source file /university/dsd lab/ititdk22137_dsd_lab8/ititdk22137_dsd_lab8_de2/code/fpga/imem_rom.v
+    Info (12023): Found entity 1: imem_rom
+Info (12021): Found 1 design units, including 1 entities, in source file top_de2.v
+    Info (12023): Found entity 1: top_de2
+Info (12127): Elaborating entity "top_de2" for the top level hierarchy
+Info (12128): Elaborating entity "debounce" for hierarchy "debounce:g_demo.dbr"
+Info (12128): Elaborating entity "lab3_demo" for hierarchy "lab3_demo:g_demo.g_lab3.d"
+Info (12128): Elaborating entity "alu" for hierarchy "lab3_demo:g_demo.g_lab3.d|alu:u"
+Info (12128): Elaborating entity "hex7seg" for hierarchy "hex7seg:h0"
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "LEDR[3]" is stuck at GND
+    Warning (13410): Pin "LEDR[4]" is stuck at GND
+    Warning (13410): Pin "LEDR[5]" is stuck at GND
+    Warning (13410): Pin "LEDR[6]" is stuck at GND
+    Warning (13410): Pin "LEDR[7]" is stuck at GND
+    Warning (13410): Pin "LEDR[8]" is stuck at GND
+    Warning (13410): Pin "LEDR[10]" is stuck at GND
+    Warning (13410): Pin "LEDR[11]" is stuck at GND
+    Warning (13410): Pin "LEDR[12]" is stuck at GND
+    Warning (13410): Pin "LEDR[13]" is stuck at GND
+    Warning (13410): Pin "LEDR[14]" is stuck at GND
+    Warning (13410): Pin "LEDR[15]" is stuck at GND
+    Warning (13410): Pin "LEDR[16]" is stuck at GND
+    Warning (13410): Pin "LEDR[17]" is stuck at GND
+    Warning (13410): Pin "LEDG[0]" is stuck at GND
+    Warning (13410): Pin "LEDG[1]" is stuck at GND
+    Warning (13410): Pin "LEDG[2]" is stuck at GND
+    Warning (13410): Pin "LEDG[3]" is stuck at GND
+    Warning (13410): Pin "LEDG[4]" is stuck at GND
+    Warning (13410): Pin "LEDG[5]" is stuck at GND
+    Warning (13410): Pin "LEDG[6]" is stuck at GND
+    Warning (13410): Pin "LEDG[7]" is stuck at GND
+    Warning (13410): Pin "LEDG[8]" is stuck at GND
+    Warning (13410): Pin "HEX1[0]" is stuck at GND
+    Warning (13410): Pin "HEX1[4]" is stuck at GND
+    Warning (13410): Pin "HEX1[5]" is stuck at GND
+    Warning (13410): Pin "HEX2[0]" is stuck at GND
+    Warning (13410): Pin "HEX2[4]" is stuck at GND
+    Warning (13410): Pin "HEX2[5]" is stuck at GND
+    Warning (13410): Pin "HEX3[0]" is stuck at GND
+    Warning (13410): Pin "HEX3[4]" is stuck at GND
+    Warning (13410): Pin "HEX3[5]" is stuck at GND
+    Warning (13410): Pin "HEX4[0]" is stuck at GND
+    Warning (13410): Pin "HEX4[1]" is stuck at GND
+    Warning (13410): Pin "HEX4[2]" is stuck at GND
+    Warning (13410): Pin "HEX4[3]" is stuck at GND
+    Warning (13410): Pin "HEX4[4]" is stuck at GND
+    Warning (13410): Pin "HEX4[5]" is stuck at GND
+    Warning (13410): Pin "HEX4[6]" is stuck at VCC
+    Warning (13410): Pin "HEX5[0]" is stuck at GND
+    Warning (13410): Pin "HEX5[1]" is stuck at GND
+    Warning (13410): Pin "HEX5[2]" is stuck at GND
+    Warning (13410): Pin "HEX5[3]" is stuck at GND
+    Warning (13410): Pin "HEX5[4]" is stuck at GND
+    Warning (13410): Pin "HEX5[5]" is stuck at GND
+    Warning (13410): Pin "HEX5[6]" is stuck at VCC
+    Warning (13410): Pin "HEX6[0]" is stuck at VCC
+    Warning (13410): Pin "HEX6[1]" is stuck at VCC
+    Warning (13410): Pin "HEX6[2]" is stuck at VCC
+    Warning (13410): Pin "HEX6[3]" is stuck at VCC
+    Warning (13410): Pin "HEX6[4]" is stuck at VCC
+    Warning (13410): Pin "HEX6[5]" is stuck at VCC
+    Warning (13410): Pin "HEX6[6]" is stuck at VCC
+    Warning (13410): Pin "HEX7[0]" is stuck at VCC
+    Warning (13410): Pin "HEX7[1]" is stuck at VCC
+    Warning (13410): Pin "HEX7[2]" is stuck at VCC
+    Warning (13410): Pin "HEX7[3]" is stuck at VCC
+    Warning (13410): Pin "HEX7[4]" is stuck at VCC
+    Warning (13410): Pin "HEX7[5]" is stuck at VCC
+    Warning (13410): Pin "HEX7[6]" is stuck at VCC
+Info (144001): Generated suppressed messages file D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab8/ITITDK22137_DSD_Lab8_DE2/code/fpga/de2/output_files/lab3_de2/lab3_de2.map.smsg
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Warning (21074): Design contains 14 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "CLOCK_50"
+    Warning (15610): No output dependent on input pin "KEY[0]"
+    Warning (15610): No output dependent on input pin "KEY[1]"
+    Warning (15610): No output dependent on input pin "KEY[2]"
+    Warning (15610): No output dependent on input pin "KEY[3]"
+    Warning (15610): No output dependent on input pin "SW[9]"
+    Warning (15610): No output dependent on input pin "SW[10]"
+    Warning (15610): No output dependent on input pin "SW[11]"
+    Warning (15610): No output dependent on input pin "SW[12]"
+    Warning (15610): No output dependent on input pin "SW[13]"
+    Warning (15610): No output dependent on input pin "SW[14]"
+    Warning (15610): No output dependent on input pin "SW[15]"
+    Warning (15610): No output dependent on input pin "SW[16]"
+    Warning (15610): No output dependent on input pin "SW[17]"
+Info (21057): Implemented 132 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 23 input pins
+    Info (21059): Implemented 83 output pins
+    Info (21061): Implemented 26 logic cells
+Info: Quartus II 32-bit Analysis & Synthesis was successful. 0 errors, 76 warnings
+    Info: Peak virtual memory: 375 megabytes
+    Info: Processing ended: Mon Dec 07 15:14:28 2026
+    Info: Elapsed time: 00:00:01
+    Info: Total CPU time (on all processors): 00:00:01
+
+
++------------------------------------------+
+; Analysis & Synthesis Suppressed Messages ;
++------------------------------------------+
+The suppressed messages can be found in D:/UNIVERSITY/DSD Lab/ITITDK22137_DSD_Lab8/ITITDK22137_DSD_Lab8_DE2/code/fpga/de2/output_files/lab3_de2/lab3_de2.map.smsg.
+
+

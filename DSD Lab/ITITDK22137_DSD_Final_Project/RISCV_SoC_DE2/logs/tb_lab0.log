@@ -1,0 +1,12 @@
+VCD info: dumpfile sim/tb_lab0.vcd opened for output.
+ok  sw = 00f1  led = 00f1
+ok  sw = 00f2  led = 00f2
+ok  sw = 00f4  led = 00f4
+ok  sw = 00f8  led = 00f8
+ok  sw = 00f0  led = 80f0
+ok  sw = 00f0  led = 80f0
+ok  sw = 00f0  led = 80f0
+ok  sw = 00f0  led = 80f0
+LED 15 changed 2 times in 160 ns (DIV = 4: once every 8 clock cycles)
+PASS tb_lab0
+tb/tb_lab0.v:18: $finish called at 161000 (1ps)

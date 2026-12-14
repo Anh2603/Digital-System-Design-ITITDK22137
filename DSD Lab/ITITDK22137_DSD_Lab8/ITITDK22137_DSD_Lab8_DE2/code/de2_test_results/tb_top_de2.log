@@ -1,0 +1,8 @@
+PASS DE2 LAB0: 1024 switch combinations
+PASS DE2 LAB1: active-low reset/STEP, load, hold, clear priority
+PASS DE2 LAB2: 64 selector/format combinations
+PASS DE2 LAB3: 320 signed calculator cases
+PASS DE2 LAB5: 16 instruction selectors
+PASS DE2 LAB17: STEP count, forwarding, stalls, flushes, both display halves, registers, memory, run, reset
+PASS tb_top_de2: 3017 checks
+tb/tb_top_de2.v:172: $finish called at 22727000 (1ps)

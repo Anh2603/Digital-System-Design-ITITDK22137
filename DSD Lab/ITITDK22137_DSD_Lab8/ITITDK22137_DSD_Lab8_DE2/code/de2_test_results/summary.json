@@ -1,0 +1,80 @@
+[
+  {
+    "test": "tb_flops",
+    "passed": true,
+    "compile_exit": 0,
+    "simulation_exit": 0
+  },
+  {
+    "test": "tb_mux",
+    "passed": true,
+    "compile_exit": 0,
+    "simulation_exit": 0
+  },
+  {
+    "test": "tb_extend",
+    "passed": true,
+    "compile_exit": 0,
+    "simulation_exit": 0
+  },
+  {
+    "test": "tb_alu",
+    "passed": true,
+    "compile_exit": 0,
+    "simulation_exit": 0
+  },
+  {
+    "test": "tb_regfile",
+    "passed": true,
+    "compile_exit": 0,
+    "simulation_exit": 0
+  },
+  {
+    "test": "tb_mem",
+    "passed": true,
+    "compile_exit": 0,
+    "simulation_exit": 0
+  },
+  {
+    "test": "tb_decoders",
+    "passed": true,
+    "compile_exit": 0,
+    "simulation_exit": 0
+  },
+  {
+    "test": "tb_controller",
+    "passed": true,
+    "compile_exit": 0,
+    "simulation_exit": 0
+  },
+  {
+    "test": "tb_hazard",
+    "passed": true,
+    "compile_exit": 0,
+    "simulation_exit": 0
+  },
+  {
+    "test": "tb_demos",
+    "passed": true,
+    "compile_exit": 0,
+    "simulation_exit": 0
+  },
+  {
+    "test": "tb_board",
+    "passed": true,
+    "compile_exit": 0,
+    "simulation_exit": 0
+  },
+  {
+    "test": "testbench",
+    "passed": true,
+    "compile_exit": 0,
+    "simulation_exit": 0
+  },
+  {
+    "test": "tb_top_de2",
+    "passed": true,
+    "compile_exit": 0,
+    "simulation_exit": 0
+  }
+]

@@ -1,0 +1,16 @@
+I2 — Original tutorial testbench
+
+1. Use the tutorial's original BCD counter and tb_seq.v. Run its original
+   compile and simulation command with the counter unmodified.
+2. With the tutorial's module name and ports unchanged, change only the
+   terminal count from 9 to 10. Rerun the same original testbench and
+   compare the log and rollover coverage with the baseline.
+3. After the tenth enabled counting edge following reset, a correct
+   counter outputs 0 and the faulty counter outputs 10. Check whether
+   tb_seq.v reaches this edge and asserts the expected output.
+4. The replacement tb_bcd.v supplied here tests 20 counting edges and
+   explicitly compares each output with the expected modulo-10 count.
+   Run its baseline and faulty commands from the top-level README.
+
+The tutorial's tb_seq.v and original counter sources are course materials
+needed for steps 1–3.

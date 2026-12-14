@@ -1,0 +1,71 @@
+Verification of the reconstructed DE2 package
+
+Icarus Verilog — Lab 0–13 (reference assembly firmware), 26 test runs:
+
+=== LAB 0 ===
+PASS tb_lab0
+
+=== LAB 1 ===
+PASS tb_alu
+PASS tb_brcmp
+PASS tb_lab1_demo
+
+=== LAB 2 ===
+PASS tb_regfile
+PASS tb_imm_gen
+
+=== LAB 3 ===
+PASS tb_lsu
+PASS tb_ram
+
+=== LAB 4 ===
+PASS tb_control
+
+=== LAB 5 ===
+PASS tb_core
+PASS tb_core
+
+=== LAB 6 ===
+PASS tb_l6
+
+=== LAB 7 ===
+PASS tb_l7
+
+=== LAB 8 ===
+PASS tb_timer
+PASS tb_l8
+
+=== LAB 9 ===
+PASS tb_uart
+PASS tb_l9
+
+=== LAB 10 ===
+PASS tb_popcount
+PASS tb_soc
+
+=== LAB 11 ===
+PASS tb_soc
+PASS tb_soc
+
+=== LAB 12 ===
+PASS tb_apb
+PASS tb_axil
+
+=== LAB 13 ===
+PASS tb_dma
+PASS tb_arbiter
+PASS tb_l13
+
+Icarus Verilog — QSF source lists and top-level board behavior:
+PASS DE2 Lab 0
+PASS DE2 Lab 1
+PASS DE2 Lab 7
+PASS DE2 Lab 8
+PASS DE2 Lab 9
+PASS DE2 Lab 10
+PASS DE2 Lab 11
+PASS DE2 Lab 13
+
+Lab 8 board simulation advances the timer near the first deadline after verifying the programmed half-period.
+
+The GCC build script was shell-checked and the C sources were syntax-checked. A RISC-V GCC build, Quartus fitting, bitstream generation, and physical-board testing were not run in this environment.

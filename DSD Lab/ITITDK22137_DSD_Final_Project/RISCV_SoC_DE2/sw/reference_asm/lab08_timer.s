@@ -1,0 +1,33 @@
+li s0,0x10000000
+li s1,0x10001000
+li s2,0x10002000
+li s3,25000000
+addi s4,zero,0
+addi s5,zero,1
+addi s6,zero,8
+lw t0,0(s1)
+addi t1,zero,100
+measurement:
+addi t1,t1,-1
+bne t1,zero,measurement
+lw t1,0(s1)
+sub t0,t1,t0
+li t2,0x3000
+sw t0,0(t2)
+sw s5,8(s1)
+lw t0,0(s1)
+add s7,t0,s3
+sw s7,4(s1)
+wait_timer:
+lw t0,8(s1)
+andi t0,t0,1
+beq t0,zero,wait_timer
+sw s5,8(s1)
+add s7,s7,s3
+sw s7,4(s1)
+xori s4,s4,1
+lw t0,4(s0)
+andi t0,t0,-2
+or t0,t0,s4
+sw t0,0(s0)
+j wait_timer
